@@ -66,22 +66,22 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | Simulate and recover a burst rate | [`D1_1_simulate_burst_counts.ipynb`](labs/D1_1_simulate_burst_counts.ipynb) |
-| 1.2 | Day 1 · Session 2 | Prior predictive checks | [`D1_2_run_prior_predictive.ipynb`](labs/D1_2_run_prior_predictive.ipynb) |
-| 1.3 | Day 1 · Session 3 | A Poisson model with an offset | [`D1_3_fit_poisson_model.ipynb`](labs/D1_3_fit_poisson_model.ipynb) |
-| 1.4 | Day 1 · Session 4 | Four fits, two untrustworthy | [`D1_4_flag_two_untrustworthy.ipynb`](labs/D1_4_flag_two_untrustworthy.ipynb) |
-| 2.1 | Day 2 · Session 1 | Three poolings and the rural districts | [`D2_1_fit_all_three.ipynb`](labs/D2_1_fit_all_three.ipynb) |
-| 2.2 | Day 2 · Session 2 | Material and age at the district level | [`D2_2_add_pipe_material.ipynb`](labs/D2_2_add_pipe_material.ipynb) |
-| 2.3 | Day 2 · Session 3 | Repair a divergent model | [`D2_3_repair_divergent_model.ipynb`](labs/D2_3_repair_divergent_model.ipynb) |
-| 2.4 | Day 2 · Session 4 | A reporting rate for districts without sensors | [`D2_4_add_reporting_rate.ipynb`](labs/D2_4_add_reporting_rate.ipynb) |
-| 3.1 | Day 3 · Session 1 | Zeros and dispersion | [`D3_1_expose_poisson_misfit.ipynb`](labs/D3_1_expose_poisson_misfit.ipynb) |
-| 3.2 | Day 3 · Session 2 | Three models by leave-one-out | [`D3_2_compare_three_models.ipynb`](labs/D3_2_compare_three_models.ipynb) |
-| 3.3 | Day 3 · Session 3 | Simulation-based calibration | [`D3_3_locate_seeded_error.ipynb`](labs/D3_3_locate_seeded_error.ipynb) |
-| 3.4 | Day 3 · Session 4 | Prior sensitivity | [`D3_4_run_prior_sensitivity.ipynb`](labs/D3_4_run_prior_sensitivity.ipynb) |
-| 4.1 | Day 4 · Session 1 | Replace, repair or wait | [`D4_1_compute_expected_utility.ipynb`](labs/D4_1_compute_expected_utility.ipynb) |
-| 4.2 | Day 4 · Session 2 | A plan within the budget | [`D4_2_choose_districts_re.ipynb`](labs/D4_2_choose_districts_re.ipynb) |
-| 4.3 | Day 4 · Session 3 | The price of the leak survey | [`D4_3_price_leak_survey.ipynb`](labs/D4_3_price_leak_survey.ipynb) |
-| 4.4 | Day 4 · Session 4 | Review an analysis, choose a brief | [`D4_4_review_supplied_analysis.ipynb`](labs/D4_4_review_supplied_analysis.ipynb) |
+| 1.1 | Day 1 · Session 1 | Simulate and recover a burst rate | [`D1_1_simulate_burst_counts.ipynb`](labs/D1_1_simulate_burst_counts.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D1_1_simulate_burst_counts.ipynb) |
+| 1.2 | Day 1 · Session 2 | Prior predictive checks | [`D1_2_run_prior_predictive.ipynb`](labs/D1_2_run_prior_predictive.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D1_2_run_prior_predictive.ipynb) |
+| 1.3 | Day 1 · Session 3 | A Poisson model with an offset | [`D1_3_fit_poisson_model.ipynb`](labs/D1_3_fit_poisson_model.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D1_3_fit_poisson_model.ipynb) |
+| 1.4 | Day 1 · Session 4 | Four fits, two untrustworthy | [`D1_4_flag_two_untrustworthy.ipynb`](labs/D1_4_flag_two_untrustworthy.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D1_4_flag_two_untrustworthy.ipynb) |
+| 2.1 | Day 2 · Session 1 | Three poolings and the rural districts | [`D2_1_fit_all_three.ipynb`](labs/D2_1_fit_all_three.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D2_1_fit_all_three.ipynb) |
+| 2.2 | Day 2 · Session 2 | Material and age at the district level | [`D2_2_add_pipe_material.ipynb`](labs/D2_2_add_pipe_material.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D2_2_add_pipe_material.ipynb) |
+| 2.3 | Day 2 · Session 3 | Repair a divergent model | [`D2_3_repair_divergent_model.ipynb`](labs/D2_3_repair_divergent_model.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D2_3_repair_divergent_model.ipynb) |
+| 2.4 | Day 2 · Session 4 | A reporting rate for districts without sensors | [`D2_4_add_reporting_rate.ipynb`](labs/D2_4_add_reporting_rate.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D2_4_add_reporting_rate.ipynb) |
+| 3.1 | Day 3 · Session 1 | Zeros and dispersion | [`D3_1_expose_poisson_misfit.ipynb`](labs/D3_1_expose_poisson_misfit.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D3_1_expose_poisson_misfit.ipynb) |
+| 3.2 | Day 3 · Session 2 | Three models by leave-one-out | [`D3_2_compare_three_models.ipynb`](labs/D3_2_compare_three_models.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D3_2_compare_three_models.ipynb) |
+| 3.3 | Day 3 · Session 3 | Simulation-based calibration | [`D3_3_locate_seeded_error.ipynb`](labs/D3_3_locate_seeded_error.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D3_3_locate_seeded_error.ipynb) |
+| 3.4 | Day 3 · Session 4 | Prior sensitivity | [`D3_4_run_prior_sensitivity.ipynb`](labs/D3_4_run_prior_sensitivity.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D3_4_run_prior_sensitivity.ipynb) |
+| 4.1 | Day 4 · Session 1 | Replace, repair or wait | [`D4_1_compute_expected_utility.ipynb`](labs/D4_1_compute_expected_utility.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_1_compute_expected_utility.ipynb) |
+| 4.2 | Day 4 · Session 2 | A plan within the budget | [`D4_2_choose_districts_re.ipynb`](labs/D4_2_choose_districts_re.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_2_choose_districts_re.ipynb) |
+| 4.3 | Day 4 · Session 3 | The price of the leak survey | [`D4_3_price_leak_survey.ipynb`](labs/D4_3_price_leak_survey.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_3_price_leak_survey.ipynb) |
+| 4.4 | Day 4 · Session 4 | Review an analysis, choose a brief | [`D4_4_review_supplied_analysis.ipynb`](labs/D4_4_review_supplied_analysis.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_4_review_supplied_analysis.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone

@@ -165,7 +165,7 @@ Lab 1.1 · 25 min
 
 Simulate burst counts from a rate you choose, recover it on a grid, then compare the posteriors of a small and a large district.
 
-[D1_1_simulate_burst_counts.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D1_1_simulate_burst_counts.ipynb)
+[D1_1_simulate_burst_counts.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D1_1_simulate_burst_counts.ipynb)
 
 - [ ] The generative story as a simulator (6 min)
 - [ ] The log likelihood on a grid of rates (5 min)
@@ -262,7 +262,7 @@ Lab 1.2 · 25 min
 
 Simulate a year of bursts in all 140 districts from three candidate priors, compare with the engineers’ statements, keep one and reject two with reasons.
 
-[D1_2_run_prior_predictive.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D1_2_run_prior_predictive.ipynb)
+[D1_2_run_prior_predictive.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D1_2_run_prior_predictive.ipynb)
 
 - [ ] Three priors in bursts per km-year (5 min)
 - [ ] Simulate a year in every district from each prior (6 min)
@@ -371,7 +371,7 @@ Lab 1.3 · 25 min
 
 Write the burst model with network length as exposure in NumPyro, run four chains, and read material and age effects as rate ratios with intervals.
 
-[D1_3_fit_poisson_model.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D1_3_fit_poisson_model.ipynb)
+[D1_3_fit_poisson_model.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D1_3_fit_poisson_model.ipynb)
 
 - [ ] Write the model (8 min)
 - [ ] Run four chains (4 min)
@@ -476,7 +476,7 @@ Lab 1.4 · 25 min
 
 Compute the diagnostics of four supplied fits, flag the two that cannot be trusted and write the reason for each verdict.
 
-[D1_4_flag_two_untrustworthy.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D1_4_flag_two_untrustworthy.ipynb)
+[D1_4_flag_two_untrustworthy.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D1_4_flag_two_untrustworthy.ipynb)
 
 - [ ] Load the fits and read the run log (3 min)
 - [ ] R-hat and effective sample sizes (6 min)

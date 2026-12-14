@@ -181,7 +181,7 @@ Lab 1.1 · 25 min
 
 Simulate burst counts from a rate you choose, recover it on a grid, then compare the posteriors of a small and a large district.
 
-[D1_1_simulate_burst_counts.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D1_1_simulate_burst_counts.ipynb)
+[D1_1_simulate_burst_counts.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D1_1_simulate_burst_counts.ipynb)
 
 - [ ] The generative story as a simulator (6 min)
 - [ ] The log likelihood on a grid of rates (5 min)
@@ -278,7 +278,7 @@ Lab 1.2 · 25 min
 
 Simulate a year of bursts in all 140 districts from three candidate priors, compare with the engineers’ statements, keep one and reject two with reasons.
 
-[D1_2_run_prior_predictive.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D1_2_run_prior_predictive.ipynb)
+[D1_2_run_prior_predictive.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D1_2_run_prior_predictive.ipynb)
 
 - [ ] Three priors in bursts per km-year (5 min)
 - [ ] Simulate a year in every district from each prior (6 min)
@@ -387,7 +387,7 @@ Lab 1.3 · 25 min
 
 Write the burst model with network length as exposure in NumPyro, run four chains, and read material and age effects as rate ratios with intervals.
 
-[D1_3_fit_poisson_model.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D1_3_fit_poisson_model.ipynb)
+[D1_3_fit_poisson_model.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D1_3_fit_poisson_model.ipynb)
 
 - [ ] Write the model (8 min)
 - [ ] Run four chains (4 min)
@@ -492,7 +492,7 @@ Lab 1.4 · 25 min
 
 Compute the diagnostics of four supplied fits, flag the two that cannot be trusted and write the reason for each verdict.
 
-[D1_4_flag_two_untrustworthy.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D1_4_flag_two_untrustworthy.ipynb)
+[D1_4_flag_two_untrustworthy.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D1_4_flag_two_untrustworthy.ipynb)
 
 - [ ] Load the fits and read the run log (3 min)
 - [ ] R-hat and effective sample sizes (6 min)
@@ -638,7 +638,7 @@ Lab 2.1 · 25 min
 
 Fit the three models, plot how far each district’s estimate moves, and test whether partial pooling pulls rural districts towards the urban average.
 
-[D2_1_fit_all_three.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D2_1_fit_all_three.ipynb)
+[D2_1_fit_all_three.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D2_1_fit_all_three.ipynb)
 
 - [ ] Three models from one function (5 min)
 - [ ] Fit no, complete and partial pooling (6 min)
@@ -726,7 +726,7 @@ Lab 2.2 · 25 min
 
 Add pipe material and age to the hierarchical model and compare the spread between districts and the rural shrinkage with Lab 2.1.
 
-[D2_2_add_pipe_material.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D2_2_add_pipe_material.ipynb)
+[D2_2_add_pipe_material.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D2_2_add_pipe_material.ipynb)
 
 - [ ] District-level predictors in the mean (6 min)
 - [ ] Fit and diagnose (5 min)
@@ -827,7 +827,7 @@ Lab 2.3 · 25 min
 
 Reproduce the divergences of the centred model on the small districts, locate them in the funnel, and repair the model by non-centred parameterisation.
 
-[D2_3_repair_divergent_model.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D2_3_repair_divergent_model.ipynb)
+[D2_3_repair_divergent_model.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D2_3_repair_divergent_model.ipynb)
 
 - [ ] Reproduce the divergences (5 min)
 - [ ] Where they sit: the spread against one district (5 min)
@@ -922,7 +922,7 @@ Lab 2.4 · 25 min
 
 Add a reporting-rate term with an audit-based prior for districts without sensors and compare their corrected rates with the uncorrected ones.
 
-[D2_4_add_reporting_rate.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D2_4_add_reporting_rate.ipynb)
+[D2_4_add_reporting_rate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D2_4_add_reporting_rate.ipynb)
 
 - [ ] Reported bursts with and without sensors (4 min)
 - [ ] The audit prior on the reporting share (5 min)
@@ -1046,7 +1046,7 @@ Lab 3.1 · 25 min
 
 Expose the Poisson model’s misfit on district-years without a burst and on dispersion, then fit a negative binomial and check it the same way.
 
-[D3_1_expose_poisson_misfit.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D3_1_expose_poisson_misfit.ipynb)
+[D3_1_expose_poisson_misfit.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D3_1_expose_poisson_misfit.ipynb)
 
 - [ ] Replicated data from the Poisson model (6 min)
 - [ ] Share of zeros and dispersion (6 min)
@@ -1114,7 +1114,7 @@ Lab 3.2 · 25 min
 
 Compare three candidate models by approximate leave-one-out, inspect the influential district-years, and choose one for the decision.
 
-[D3_2_compare_three_models.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D3_2_compare_three_models.ipynb)
+[D3_2_compare_three_models.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D3_2_compare_three_models.ipynb)
 
 - [ ] Three candidates and their log likelihoods (5 min)
 - [ ] Approximate leave-one-out for each (5 min)
@@ -1193,7 +1193,7 @@ Lab 3.3 · 25 min
 
 Run a short simulation-based calibration of a supplied model, locate its seeded coding error from the ranks, fix it and show the corrected model passes.
 
-[D3_3_locate_seeded_error.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D3_3_locate_seeded_error.ipynb)
+[D3_3_locate_seeded_error.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D3_3_locate_seeded_error.ipynb)
 
 - [ ] Parameter recovery on one dataset (5 min)
 - [ ] The calibration loop (8 min)
@@ -1259,7 +1259,7 @@ Lab 3.4 · 25 min
 
 Run a power-scaling diagnostic, refit with two other priors on the district spread, and summarise what changes for the rural rates and the ranking of districts.
 
-[D3_4_run_prior_sensitivity.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D3_4_run_prior_sensitivity.ipynb)
+[D3_4_run_prior_sensitivity.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D3_4_run_prior_sensitivity.ipynb)
 
 - [ ] The base fit and the power-scaling diagnostic (6 min)
 - [ ] Two alternative priors on the spread (7 min)
@@ -1379,7 +1379,7 @@ Lab 4.1 · 25 min
 
 Compute the expected 20-year cost of replacing, repairing or waiting for every district over the supplied posterior and compare with decisions made on the posterior mean.
 
-[D4_1_compute_expected_utility.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D4_1_compute_expected_utility.ipynb)
+[D4_1_compute_expected_utility.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_1_compute_expected_utility.ipynb)
 
 - [ ] Load the posterior and the costs (3 min)
 - [ ] The cost of each action in each draw (7 min)
@@ -1443,7 +1443,7 @@ Lab 4.2 · 25 min
 
 Choose the districts to re-pipe or repair within the capital budget, with avoided bursts and their uncertainty, and name the districts the model knows least about.
 
-[D4_2_choose_districts_re.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D4_2_choose_districts_re.ipynb)
+[D4_2_choose_districts_re.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_2_choose_districts_re.ipynb)
 
 - [ ] The plan without a budget, and its cost (4 min)
 - [ ] Benefit per riyal (5 min)
@@ -1501,7 +1501,7 @@ Lab 4.3 · 25 min
 
 Price the acoustic leak survey offered for districts without sensors by its value of information and give a verdict on the offer.
 
-[D4_3_price_leak_survey.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D4_3_price_leak_survey.ipynb)
+[D4_3_price_leak_survey.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_3_price_leak_survey.ipynb)
 
 - [ ] The districts the survey covers (3 min)
 - [ ] Perfect information, district by district (6 min)
@@ -1571,7 +1571,7 @@ Lab 4.4 · 25 min
 
 Review a consultant’s Bayesian analysis of Yanabi’s bursts by checklist, rank the flaws you find by their effect on the decision, and choose your capstone brief.
 
-[D4_4_review_supplied_analysis.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D4_4_review_supplied_analysis.ipynb)
+[D4_4_review_supplied_analysis.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_4_review_supplied_analysis.ipynb)
 
 - [ ] Read the analysis (6 min)
 - [ ] The checklist, item by item (8 min)

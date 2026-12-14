@@ -109,7 +109,7 @@ Lab 4.1 · 25 min
 
 Compute the expected 20-year cost of replacing, repairing or waiting for every district over the supplied posterior and compare with decisions made on the posterior mean.
 
-[D4_1_compute_expected_utility.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D4_1_compute_expected_utility.ipynb)
+[D4_1_compute_expected_utility.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_1_compute_expected_utility.ipynb)
 
 - [ ] Load the posterior and the costs (3 min)
 - [ ] The cost of each action in each draw (7 min)
@@ -173,7 +173,7 @@ Lab 4.2 · 25 min
 
 Choose the districts to re-pipe or repair within the capital budget, with avoided bursts and their uncertainty, and name the districts the model knows least about.
 
-[D4_2_choose_districts_re.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D4_2_choose_districts_re.ipynb)
+[D4_2_choose_districts_re.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_2_choose_districts_re.ipynb)
 
 - [ ] The plan without a budget, and its cost (4 min)
 - [ ] Benefit per riyal (5 min)
@@ -231,7 +231,7 @@ Lab 4.3 · 25 min
 
 Price the acoustic leak survey offered for districts without sensors by its value of information and give a verdict on the offer.
 
-[D4_3_price_leak_survey.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D4_3_price_leak_survey.ipynb)
+[D4_3_price_leak_survey.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_3_price_leak_survey.ipynb)
 
 - [ ] The districts the survey covers (3 min)
 - [ ] Perfect information, district by district (6 min)
@@ -301,7 +301,7 @@ Lab 4.4 · 25 min
 
 Review a consultant’s Bayesian analysis of Yanabi’s bursts by checklist, rank the flaws you find by their effect on the decision, and choose your capstone brief.
 
-[D4_4_review_supplied_analysis.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D4_4_review_supplied_analysis.ipynb)
+[D4_4_review_supplied_analysis.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_4_review_supplied_analysis.ipynb)
 
 - [ ] Read the analysis (6 min)
 - [ ] The checklist, item by item (8 min)

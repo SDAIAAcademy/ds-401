@@ -112,7 +112,7 @@ Lab 3.1 · 25 min
 
 Expose the Poisson model’s misfit on district-years without a burst and on dispersion, then fit a negative binomial and check it the same way.
 
-[D3_1_expose_poisson_misfit.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D3_1_expose_poisson_misfit.ipynb)
+[D3_1_expose_poisson_misfit.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D3_1_expose_poisson_misfit.ipynb)
 
 - [ ] Replicated data from the Poisson model (6 min)
 - [ ] Share of zeros and dispersion (6 min)
@@ -180,7 +180,7 @@ Lab 3.2 · 25 min
 
 Compare three candidate models by approximate leave-one-out, inspect the influential district-years, and choose one for the decision.
 
-[D3_2_compare_three_models.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D3_2_compare_three_models.ipynb)
+[D3_2_compare_three_models.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D3_2_compare_three_models.ipynb)
 
 - [ ] Three candidates and their log likelihoods (5 min)
 - [ ] Approximate leave-one-out for each (5 min)
@@ -259,7 +259,7 @@ Lab 3.3 · 25 min
 
 Run a short simulation-based calibration of a supplied model, locate its seeded coding error from the ranks, fix it and show the corrected model passes.
 
-[D3_3_locate_seeded_error.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D3_3_locate_seeded_error.ipynb)
+[D3_3_locate_seeded_error.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D3_3_locate_seeded_error.ipynb)
 
 - [ ] Parameter recovery on one dataset (5 min)
 - [ ] The calibration loop (8 min)
@@ -325,7 +325,7 @@ Lab 3.4 · 25 min
 
 Run a power-scaling diagnostic, refit with two other priors on the district spread, and summarise what changes for the rural rates and the ranking of districts.
 
-[D3_4_run_prior_sensitivity.ipynb](https://sdaiaacademy.github.io/ds-401/labs/D3_4_run_prior_sensitivity.ipynb)
+[D3_4_run_prior_sensitivity.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D3_4_run_prior_sensitivity.ipynb)
 
 - [ ] The base fit and the power-scaling diagnostic (6 min)
 - [ ] Two alternative priors on the spread (7 min)

@@ -1,0 +1,13 @@
+# Changes
+
+## 2027.2.0 (2026-12-14)
+
+Source: the 2027 track alignment of the Data Science path (concept ownership, pace and exam-style practice).
+
+- Re-titled: day 4 is now "Bayesian decisions: expected loss and the value of information"; session 1 "Expected loss and the Bayes action", session 3 "The value of information".
+- Re-aimed: day 4 session 2, from "Choosing under a budget" to "Rankings and the optimiser's curse". Removed `budget-bind`, `the-plan` and `check-budget`; added `rank-every-draw`, `p-worst`, `two-plans`, `promise-vs-delivery`, `optimisers-curse`, `curse-not-reporting` and `check-curse`. Lab 4.2 rewritten: probability of being among the 10 worst, plans on raw rates and on the posterior with one greedy budget cut-off, promise against delivery; the dynamic-programming stretch replaced by a reporting-bias stretch.
+- Added on day 4: `recall-ev` (one slide recalling expected value from DS-201), `bayes-action`, `three-rules`, `evpi-by-hand`, `evpi-settles`, `evsi-steps`, `reweight-code`, `where-value-sits`, `voi-budget`, `finding-form`, `rerun-claim`, `capstone-brief`.
+- Day 2 session 1 now builds partial pooling from first principles: `recap-random-intercepts` replaced by `recall-clustered` (DS-301's clustered standard errors); added `population`, `shrinkage-factor` and `share-between`.
+- Added on day 3: `ppc-pvalue`, `statistics-for-decision`, `elpd-meaning`, `psis-how`, `when-k-high`, `recovery-vs-sbc`, `rank-shapes`, `prior-vs-likelihood`, `sensitivity-in-memo`.
+- Notes: neighbouring courses are cited by course and topic, not by day or session (`recap-glm`, `recall-clustered`, `ppc-idea`, `recall-ev`).
+- Questions: 20 exam-style practice items added (two of them "Choose TWO"); `q-budget-increment` replaced by `q-curse-cause`; `q-plan-interval` now points to `promise-vs-delivery`; options of 14 earlier items reworded so that the key is no longer the longest option.

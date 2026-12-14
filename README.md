@@ -33,7 +33,7 @@ Participants build Bayesian models that support decisions and judge models built
 | Day 1 | From priors to posteriors | Models that generate data; Priors you can defend; Fitting with Hamiltonian Monte Carlo; Reading the computation | [`slides/day1.html`](slides/day1.html) |
 | Day 2 | Pooling across districts | No, complete and partial pooling; Group-level predictors; The funnel and non-centred models; Under-reporting as measurement error | [`slides/day2.html`](slides/day2.html) |
 | Day 3 | Is the model good enough | Posterior predictive checks; Comparing models by predictive accuracy; Is the code right; How much the priors matter | [`slides/day3.html`](slides/day3.html) |
-| Day 4 | From posterior to decision | Loss, utility and the decision table; Choosing under a budget; What more data is worth; Reviewing a Bayesian analysis | [`slides/day4.html`](slides/day4.html) |
+| Day 4 | Bayesian decisions: expected loss and the value of information | Expected loss and the Bayes action; Rankings and the optimiser’s curse; The value of information; Reviewing a Bayesian analysis | [`slides/day4.html`](slides/day4.html) |
 | Capstone | Capstone project presentations |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
 
@@ -79,7 +79,7 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 3.3 | Day 3 · Session 3 | Simulation-based calibration | [`D3_3_locate_seeded_error.ipynb`](labs/D3_3_locate_seeded_error.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D3_3_locate_seeded_error.ipynb) |
 | 3.4 | Day 3 · Session 4 | Prior sensitivity | [`D3_4_run_prior_sensitivity.ipynb`](labs/D3_4_run_prior_sensitivity.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D3_4_run_prior_sensitivity.ipynb) |
 | 4.1 | Day 4 · Session 1 | Replace, repair or wait | [`D4_1_compute_expected_utility.ipynb`](labs/D4_1_compute_expected_utility.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_1_compute_expected_utility.ipynb) |
-| 4.2 | Day 4 · Session 2 | A plan within the budget | [`D4_2_choose_districts_re.ipynb`](labs/D4_2_choose_districts_re.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_2_choose_districts_re.ipynb) |
+| 4.2 | Day 4 · Session 2 | Which districts are worst, and what a plan promises | [`D4_2_choose_districts_re.ipynb`](labs/D4_2_choose_districts_re.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_2_choose_districts_re.ipynb) |
 | 4.3 | Day 4 · Session 3 | The price of the leak survey | [`D4_3_price_leak_survey.ipynb`](labs/D4_3_price_leak_survey.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_3_price_leak_survey.ipynb) |
 | 4.4 | Day 4 · Session 4 | Review an analysis, choose a brief | [`D4_4_review_supplied_analysis.ipynb`](labs/D4_4_review_supplied_analysis.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_4_review_supplied_analysis.ipynb) |
 <!-- /academy:labs -->

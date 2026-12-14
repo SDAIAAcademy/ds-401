@@ -611,15 +611,15 @@
     {
       "id": "day4",
       "kind": "day",
-      "title": "From posterior to decision",
+      "title": "Bayesian decisions: expected loss and the value of information",
       "deck": "slides/day4.html",
       "sessions": [
         {
-          "title": "Loss, utility and the decision table",
-          "summary": "Actions, costs and outcomes, and expected utility computed over posterior draws",
+          "title": "Expected loss and the Bayes action",
+          "summary": "Actions and their losses, and the Bayes action that minimises expected loss over posterior draws",
           "outcomes": [
             "Write a decision table of actions, costs and consequences",
-            "Compute expected cost over posterior draws for each action",
+            "Find the Bayes action by averaging each action’s loss over posterior draws",
             "Show where a decision on the posterior mean differs from one on the whole posterior"
           ],
           "lo": [
@@ -657,11 +657,11 @@
           }
         },
         {
-          "title": "Choosing under a budget",
-          "summary": "A plan for the capital budget with avoided bursts and their uncertainty",
+          "title": "Rankings and the optimiser’s curse",
+          "summary": "The probability that a district is among the worst, and why a plan chosen on raw estimates promises more than it delivers",
           "outcomes": [
-            "Rank actions by expected benefit per riyal",
-            "Choose a plan that fits a capital budget",
+            "Compute each district’s probability of being among the worst from posterior draws",
+            "Compare what a plan promises with what the posterior expects it to deliver",
             "Report avoided bursts with an interval, and who carries the remaining risk"
           ],
           "lo": [
@@ -669,25 +669,25 @@
           ],
           "lab": {
             "id": "4.2",
-            "title": "A plan within the budget",
-            "summary": "Choose the districts to re-pipe or repair within the capital budget, with avoided bursts and their uncertainty, and name the districts the model knows least about.",
+            "title": "Which districts are worst, and what a plan promises",
+            "summary": "Rank districts by their probability of being among the 10 worst, build plans on raw rates and on the posterior with the same simple budget cut-off, and compare each plan’s promise with what it delivers.",
             "minutes": 25,
             "href": "D4_2_choose_districts_re.ipynb",
             "steps": [
               {
-                "text": "The plan without a budget, and its cost",
-                "minutes": 4
-              },
-              {
-                "text": "Benefit per riyal",
+                "text": "Raw rates and the posterior’s ranks",
                 "minutes": 5
               },
               {
-                "text": "Fill the budget",
+                "text": "The probability of being among the 10 worst",
+                "minutes": 4
+              },
+              {
+                "text": "Two plans for one budget",
                 "minutes": 6
               },
               {
-                "text": "Avoided bursts with an interval",
+                "text": "What each plan promises and what it delivers",
                 "minutes": 6
               },
               {
@@ -695,12 +695,12 @@
                 "minutes": 4
               }
             ],
-            "stretch": "Solve the budget exactly by dynamic programming and compare with the greedy plan"
+            "stretch": "Correct the raw rates for under-reporting and check whether the curse goes away"
           }
         },
         {
-          "title": "What more data is worth",
-          "summary": "Expected value of perfect and of sample information, against the price of the data",
+          "title": "The value of information",
+          "summary": "Expected value of perfect information, and of a survey by preposterior simulation, against the price of the data",
           "outcomes": [
             "Compute the expected value of perfect information for a decision",
             "Compute the expected value of a survey by preposterior simulation",
@@ -779,7 +779,7 @@
           }
         }
       ],
-      "subtitle": "Turn the posterior into a re-piping plan within budget, price the survey that would sharpen it, and review someone else’s analysis"
+      "subtitle": "Choose each district’s action by expected loss, rank districts without the optimiser’s curse, price the survey that would sharpen the plan, and review someone else’s analysis"
     },
     {
       "id": "capstone",

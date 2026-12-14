@@ -37,9 +37,9 @@ Before Day 1, run `00_setup_check.ipynb` (a few minutes) and work through the pr
 | Day 3 | Session 2 · Comparing models by predictive accuracy | [`D3_2_compare_three_models.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D3_2_compare_three_models.ipynb) |
 | Day 3 | Session 3 · Is the code right | [`D3_3_locate_seeded_error.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D3_3_locate_seeded_error.ipynb) |
 | Day 3 | Session 4 · How much the priors matter | [`D3_4_run_prior_sensitivity.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D3_4_run_prior_sensitivity.ipynb) |
-| Day 4 | Session 1 · Loss, utility and the decision table | [`D4_1_compute_expected_utility.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_1_compute_expected_utility.ipynb) |
-| Day 4 | Session 2 · Choosing under a budget | [`D4_2_choose_districts_re.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_2_choose_districts_re.ipynb) |
-| Day 4 | Session 3 · What more data is worth | [`D4_3_price_leak_survey.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_3_price_leak_survey.ipynb) |
+| Day 4 | Session 1 · Expected loss and the Bayes action | [`D4_1_compute_expected_utility.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_1_compute_expected_utility.ipynb) |
+| Day 4 | Session 2 · Rankings and the optimiser’s curse | [`D4_2_choose_districts_re.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_2_choose_districts_re.ipynb) |
+| Day 4 | Session 3 · The value of information | [`D4_3_price_leak_survey.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_3_price_leak_survey.ipynb) |
 | Day 4 | Session 4 · Reviewing a Bayesian analysis | [`D4_4_review_supplied_analysis.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_4_review_supplied_analysis.ipynb) |
 
 Each lab starts from a supplied reference state (the data files, and for some labs supplied fits or a posterior), so a participant who did not finish an earlier lab starts level. If an exercise is left unfinished, the lab prints a notice and continues with a reference version: recomputed by the helper module, or read from the course's reference values in `data/reference/`. Each lab ends with a self-check, a checkpoint with answers, and a stretch item marked ✱.

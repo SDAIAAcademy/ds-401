@@ -265,10 +265,10 @@
       "sessions": [
         {
           "title": "No, complete and partial pooling",
-          "summary": "Three ways to treat 140 districts, and the shrinkage a hierarchy implies",
+          "summary": "Three ways to treat 140 districts, the shrinkage a hierarchy implies, and how much of the variation lies between districts",
           "outcomes": [
             "Fit no-pooling, complete-pooling and partial-pooling models of the same counts",
-            "Read shrinkage as a function of how much data a district has",
+            "Compute a district’s shrinkage from its data and the spread between districts",
             "Check whether pooling pulls one group of districts towards another’s average"
           ],
           "lo": [

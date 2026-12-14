@@ -9,7 +9,7 @@
 #
 # Districts with sensors record every burst. In the 76 districts without sensors, a burst is recorded only when someone reports it. In 2024 the leak detection manager's team listened to six districts without sensors for a season: of the bursts they found, 70% had been reported. You turn that audit into a prior on the share reported, add a reporting term to the model, and see what changes for the districts without sensors.
 #
-# **AI policy.** The tutor Mirsad may explain; it writes no model code.
+# **AI policy.** The tutor may explain; it writes no model code.
 #
 # **Reference state.** `data/districts.csv` and `data/bursts.csv`, loaded fresh; the model of Lab 2.2 is available as `U.burst_model`, so Lab 2.2 need not be finished.
 #
@@ -33,7 +33,7 @@ if IN_COLAB:
     os.chdir("/content/ds-401/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yanabi.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -43,7 +43,7 @@ from scipy import stats
 import jax.numpy as jnp
 import numpyro
 import numpyro.distributions as dist
-import yanabi as U
+import water as U
 print("mode:", U.MODE)
 
 D = U.design()

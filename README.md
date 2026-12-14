@@ -39,9 +39,9 @@ Participants build Bayesian models that support decisions and judge models built
 
 ## Case study
 
-**Yanabi Water Authority** is a fictional water utility with 140 districts, from 200 km urban networks to rural networks of one or two kilometres. Most rural districts have no burst sensors, so some of their bursts go unrecorded. Participants work on five years of synthetic burst records (2021 to 2025) written by `labs/prepare_data.py` with a fixed seed and known generating values, so every estimate can be checked against the truth.
+**The case organisation: a water authority (هيئة للمياه).** It is a fictional water utility with 140 districts, from 200 km urban networks to rural networks of one or two kilometres. Most rural districts have no burst sensors, so some of their bursts go unrecorded. Participants work on five years of synthetic burst records (2021 to 2025) written by `labs/prepare_data.py` with a fixed seed and known generating values, so every estimate can be checked against the truth.
 
-The roles of the case: the director of asset management owns the decision; the pipe network engineer owns the burst records; the capital planning lead owns the costs and the budget; the leak detection manager brings an acoustic survey offer; the data protection officer signs off before data leave Yanabi; a consultant analyst's analysis is reviewed on Day 4. Participants play the senior data scientist.
+The roles of the case: the director of asset management owns the decision; the pipe network engineer owns the burst records; the capital planning lead owns the costs and the budget; the leak detection manager brings an acoustic survey offer; the data protection officer signs off before data leave the water authority; a consultant analyst's analysis is reviewed on Day 4. Participants play the senior data scientist.
 
 Planted in the data, each found by a named lab: an implausible prior (Lab 1.2), two untrustworthy fits (Lab 1.4), rural districts pulled towards the urban average (Labs 2.1 and 2.2), a funnel in the small districts (Lab 2.3), under-reporting where no sensors listen (Lab 2.4), extra year-to-year variation (Lab 3.1), a trunk-main failure year (Lab 3.2), a seeded coding error (Lab 3.3) and a consultant analysis with six flaws (Lab 4.4). Costs, the budget and the survey price in `labs/data/costs.json` are synthetic planning numbers.
 
@@ -49,7 +49,7 @@ Planted in the data, each found by a named lab: an implausible prior (Lab 1.2), 
 
 - **Pre-work (three hours):** likelihoods and simulation, and a decision on whether real asset and customer records may enter a hosted notebook under the data classification levels and the Personal Data Protection Law (`labs/P0_prework_likelihood_simulation.ipynb`); an entry quiz checks it.
 - **Four teaching days** of four sessions; each session ends with a 25-minute lab that starts from supplied files, so no lab depends on another. Day 4 starts from a supplied posterior.
-- **AI policy:** the supervised check and the first model of each day (Labs 1.1, 2.1, 3.1, 4.1) are done without AI. In the other labs the tutor Mirsad (`labs/tutor_instruction.md`) explains diagnostics and errors and writes no model code. The capstone may use AI fully and is defended orally.
+- **AI policy:** the supervised check and the first model of each day (Labs 1.1, 2.1, 3.1, 4.1) are done without AI. In the other labs the tutor (`labs/tutor_instruction.md`) explains diagnostics and errors and writes no model code. The capstone may use AI fully and is defended orally.
 - **Follow-up (within three weeks):** a review of one workplace or public uncertainty analysis with the Day 4 checklist (`labs/followup/README.md`).
 
 ## Assessment

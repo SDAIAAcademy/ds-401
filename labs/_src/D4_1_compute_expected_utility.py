@@ -33,13 +33,13 @@ if IN_COLAB:
     os.chdir("/content/ds-401/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yanabi.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import yanabi as U
+import water as U
 print("mode:", U.MODE)
 
 ACTIONS = ["wait", "repair", "replace"]
@@ -189,7 +189,7 @@ U.check((dis["mean_over_median"] > 1).all(), "they are districts whose posterior
 # %% [markdown]
 # ## ✱ Stretch · A cautious decision maker
 #
-# Choose, for each district, the action with the lowest 90th percentile of cost. Who in Yanabi would want that rule, and what does it cost on average?
+# Choose, for each district, the action with the lowest 90th percentile of cost. Who in the water authority (the case organisation) would want that rule, and what does it cost on average?
 
 # %%
 def stretch():

@@ -221,7 +221,7 @@ eta = mu + tau * z             # district effect around it</code></pre>
   <h2>A good group-level predictor is known for every group and plausibly causal</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Material, age</h4><p class="small mb0">Known for all 140; engineering reasons to expect an effect.</p></div>
-    <div class="card c-amber"><h4>Pressure, soil</h4><p class="small mb0">Plausible; Yanabi has them for the urban districts only. A missing value is a modelling problem of its own.</p></div>
+    <div class="card c-amber"><h4>Pressure, soil</h4><p class="small mb0">Plausible; the case organisation, a water authority, has them for urban districts only. A missing value is a modelling problem of its own.</p></div>
     <div class="card c-coral"><h4>District kind</h4><p class="small mb0">Known for all, but stands for several things at once, including how bursts are recorded.</p></div>
   </div>
   <aside class="notes"><p>Pressure and soil are not in the course data: they are examples of the questions a capstone README should answer for its own predictors.</p></aside>
@@ -244,7 +244,7 @@ eta = mu + tau * z             # district effect around it</code></pre>
 </section>
 
 <section class="slide lab" id="lab-2-2" data-auto="lab" data-lab="2.2">
-  <aside class="notes"><p>Mirsad may explain; it writes no model code. Usual problems: forgetting to_event on beta (a shape error); comparing τ from a centred and a non-centred model as if the forms changed it (they do not); reading the rural row without the true rates. Fallback: the baseline model is refitted inside the lab.</p></aside>
+  <aside class="notes"><p>The tutor may explain; it writes no model code. Usual problems: forgetting to_event on beta (a shape error); comparing τ from a centred and a non-centred model as if the forms changed it (they do not); reading the rural row without the true rates. Fallback: the baseline model is refitted inside the lab.</p></aside>
 </section>
 
 <!-- Session 3 -->
@@ -331,7 +331,7 @@ eta = deterministic("eta", mu + tau * z)</code></pre>
     <div class="card c-coral flat"><h4>49 small districts, centred</h4><p class="small mb0">59 divergences: little data per district, the prior's funnel dominates.</p></div>
   </div>
   <div class="callout tip small mt"><b>Choose the form by the data, then check.</b> The diagnostics, not a habit, decide.</div>
-  <aside class="notes"><p>When every group has a lot of data, the non-centred form can show the opposite geometry and sample worse. The course defaults to non-centred because Yanabi's districts are mostly thin, and checks every fit.</p></aside>
+  <aside class="notes"><p>When every group has a lot of data, the non-centred form can show the opposite geometry and sample worse. The course defaults to non-centred because the water authority's districts are mostly thin, and checks every fit.</p></aside>
 </section>
 
 <section class="slide" id="check-funnel" data-lo="LO1 LO2">
@@ -351,7 +351,7 @@ eta = deterministic("eta", mu + tau * z)</code></pre>
 </section>
 
 <section class="slide lab" id="lab-2-3" data-auto="lab" data-lab="2.3">
-  <aside class="notes"><p>Mirsad may explain the funnel. Usual problems: plotting τ instead of log τ (the neck is invisible); forgetting to keep eta as a deterministic site, so the two models cannot be compared; refitting the non-centred model with different priors. The stretch takes about a minute.</p></aside>
+  <aside class="notes"><p>The tutor may explain the funnel. Usual problems: plotting τ instead of log τ (the neck is invisible); forgetting to keep eta as a deterministic site, so the two models cannot be compared; refitting the non-centred model with different priors. The stretch takes about a minute.</p></aside>
 </section>
 
 <!-- Session 4 -->
@@ -448,7 +448,7 @@ y ~ Poisson(exp(log_km + eta[d] + log(p)[d]))</code></pre>
 </section>
 
 <section class="slide lab" id="lab-2-4" data-auto="lab" data-lab="2.4">
-  <aside class="notes"><p>Mirsad may explain. Usual problems: applying the reporting share to districts with sensors too; putting p on the rate instead of on the mean of the reported count, so the deterministic "rate" is already thinned; comparing interval widths on the absolute instead of the relative scale. The stretch needs two extra fits, about two minutes.</p></aside>
+  <aside class="notes"><p>The tutor may explain. Usual problems: applying the reporting share to districts with sensors too; putting p on the rate instead of on the mean of the reported count, so the deterministic "rate" is already thinned; comparing interval widths on the absolute instead of the relative scale. The stretch needs two extra fits, about two minutes.</p></aside>
 </section>
 
 <section class="slide" id="wrap-up">

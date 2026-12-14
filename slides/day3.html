@@ -38,7 +38,7 @@
 
 <section class="slide" id="two-statistics" data-label="Two statistics" data-lo="LO3">
   <div class="kicker">Lab 3.1, task 2</div>
-  <h2>The Poisson model cannot produce the year-to-year variation Yanabi records</h2>
+  <h2>The Poisson model cannot produce the year-to-year variation in the burst records</h2>
   <table class="t small">
     <tr><th>Districts over 10 km</th><th class="num">Observed</th><th class="num">Poisson replicates, 90%</th><th class="num">p</th></tr>
     <tr class="hl"><td>Dispersion: variance of the five yearly counts over their mean</td><td class="num">2.32</td><td class="num">0.87 to 1.13</td><td class="num">0.000</td></tr>
@@ -230,7 +230,7 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
 </section>
 
 <section class="slide lab" id="lab-3-2" data-auto="lab" data-lab="3.2">
-  <aside class="notes"><p>Mirsad may explain the output; the choice is the participant's. Usual problems: fitting without log_likelihood=True (az.loo then fails; U.sample keeps it); reading az.compare's rounded table; deleting D017 2023 to make the warning go away. Three fits take about four minutes on a laptop.</p></aside>
+  <aside class="notes"><p>The tutor may explain the output; the choice is the participant's. Usual problems: fitting without log_likelihood=True (az.loo then fails; U.sample keeps it); reading az.compare's rounded table; deleting D017 2023 to make the warning go away. Three fits take about four minutes on a laptop.</p></aside>
 </section>
 
 <!-- Session 3 -->
@@ -308,7 +308,7 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
   <h2>Calibration tests the code against the simulator, not the model against the world</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>It finds</h4><p class="small mb0">Coding errors, wrong parameterisations, a sampler that cannot fit the model.</p></div>
-    <div class="card c-coral"><h4>It misses</h4><p class="small mb0">The same mistake in both the simulator and the model; a model that is wrong about Yanabi.</p></div>
+    <div class="card c-coral"><h4>It misses</h4><p class="small mb0">The same mistake in both the simulator and the model; a model that is wrong about the case organisation, the water authority.</p></div>
     <div class="card c-purple"><h4>It costs</h4><p class="small mb0">100 fits per calibration. Small models and short chains make it a few minutes on a laptop.</p></div>
   </div>
   <aside class="notes"><p>Session 1's checks test the model against the data; this session tests the code against its own assumptions. The capstone asks for both. The stretch item calibrates a derived quantity, the rate at age 40, which participants report to the director of asset management.</p></aside>
@@ -331,7 +331,7 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
 </section>
 
 <section class="slide lab" id="lab-3-3" data-auto="lab" data-lab="3.3">
-  <aside class="notes"><p>Mirsad may explain ranks; it does not point at the line. The calibration loop takes a few minutes; start it, then read the code while it runs. Usual problems: ranking against the prior instead of the posterior; refitting with a new compiled sampler per simulation (slow; the lab gives make_fitter); fixing alpha's prior too, which changes nothing.</p></aside>
+  <aside class="notes"><p>The tutor may explain ranks; it does not point at the line. The calibration loop takes a few minutes; start it, then read the code while it runs. Usual problems: ranking against the prior instead of the posterior; refitting with a new compiled sampler per simulation (slow; the lab gives make_fitter); fixing alpha's prior too, which changes nothing.</p></aside>
 </section>
 
 <!-- Session 4 -->
@@ -418,7 +418,7 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
 </section>
 
 <section class="slide lab" id="lab-3-4" data-auto="lab" data-lab="3.4">
-  <aside class="notes"><p>Mirsad may explain power-scaling; the summary is the participant's. Usual problems: forgetting that the log prior of a vector is a sum; dividing weights without subtracting the maximum (overflow); comparing τ across priors without checking each fit. Three fits take about five minutes.</p></aside>
+  <aside class="notes"><p>The tutor may explain power-scaling; the summary is the participant's. Usual problems: forgetting that the log prior of a vector is a sum; dividing weights without subtracting the maximum (overflow); comparing τ across priors without checking each fit. Three fits take about five minutes.</p></aside>
 </section>
 
 <section class="slide" id="wrap-up">

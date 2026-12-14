@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["numpy>=2.0"]
 # ///
-"""Write the synthetic data of Yanabi Water Authority into labs/data/.
+"""Write the synthetic data of the case organisation, a water authority, into labs/data/.
 
     uv run prepare_data.py
 
@@ -135,7 +135,7 @@ def _capstone(rng):
     briefs["water_losses"] = {
         "title": "Water losses: which metered zones get pressure management",
         "file": "data/water_losses.csv",
-        "question": "Yanabi can fit pressure-reducing valves in 12 of 60 metered zones this year. Each valve costs SAR 150,000 and is expected to cut night-flow losses by 20%. Water lost costs SAR 4 per cubic metre. Which zones, and what is the expected saving and its uncertainty?",
+        "question": "The water authority can fit pressure-reducing valves in 12 of 60 metered zones this year. Each valve costs SAR 150,000 and is expected to cut night-flow losses by 20%. Water lost costs SAR 4 per cubic metre. Which zones, and what is the expected saving and its uncertainty?",
         "decision": "12 zones out of 60, or fewer if the expected saving does not cover the cost",
     }
     # 2 school inspections: number of serious findings per inspection, schools in 8 regions

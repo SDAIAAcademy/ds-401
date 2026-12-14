@@ -9,7 +9,7 @@
 #
 # A colleague sent a small burst model for the 20 districts of the northern zone and a simulator that "generates data exactly as the model assumes". The model fits, the diagnostics are clean and one parameter-recovery run looks fine. Somewhere in the model code is one wrong line. You find it with a short simulation-based calibration, fix it, and show that the corrected model passes.
 #
-# **AI policy.** The tutor Mirsad may explain ranks and histograms; it writes no model code and does not point at the line.
+# **AI policy.** The tutor may explain ranks and histograms; it writes no model code and does not point at the line.
 #
 # **Reference state.** The model, the simulator and the 20 districts below. Nothing from earlier labs is needed.
 #
@@ -33,7 +33,7 @@ if IN_COLAB:
     os.chdir("/content/ds-401/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yanabi.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -48,7 +48,7 @@ import numpyro.distributions as dist
 from numpyro.infer import MCMC, NUTS
 import matplotlib
 import matplotlib.pyplot as plt
-import yanabi as U
+import water as U
 print("mode:", U.MODE)
 if not IN_COLAB:
     matplotlib.use("Agg")

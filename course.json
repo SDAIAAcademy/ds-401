@@ -66,8 +66,8 @@
     }
   ],
   "case_study": {
-    "name": "Yanabi Water Authority",
-    "summary": "Yanabi Water Authority is a fictional water utility with 140 districts, from 200 km urban networks to rural networks of one or two kilometres, some with burst sensors and most rural ones without. Participants model five years of synthetic burst records with known generating parameters (seed 401), with planted problems to find: very unequal districts, under-reporting where no sensors listen, extra year-to-year variation, a trunk-main failure year, a seeded coding error and a consultant analysis with six flaws; the posterior then decides a re-piping plan within a capital budget and the price of an acoustic leak survey."
+    "name": "A water authority with 140 districts",
+    "summary": "The case organisation is a fictional water authority with 140 districts, from 200 km urban networks to rural networks of one or two kilometres, some with burst sensors and most rural ones without. Participants model five years of synthetic burst records with known generating parameters (seed 401), with planted problems to find: very unequal districts, under-reporting where no sensors listen, extra year-to-year variation, a trunk-main failure year, a seeded coding error and a consultant analysis with six flaws; the posterior then decides a re-piping plan within a capital budget and the price of an acoustic leak survey."
   },
   "format": "intensive",
   "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
@@ -754,7 +754,7 @@
           "lab": {
             "id": "4.4",
             "title": "Review an analysis, choose a brief",
-            "summary": "Review a consultant’s Bayesian analysis of Yanabi’s bursts by checklist, rank the flaws you find by their effect on the decision, and choose your capstone brief.",
+            "summary": "Review a consultant’s Bayesian analysis of the water authority’s bursts by checklist, rank the flaws you find by their effect on the decision, and choose your capstone brief.",
             "minutes": 25,
             "href": "D4_4_review_supplied_analysis.ipynb",
             "steps": [

@@ -33,7 +33,7 @@ if IN_COLAB:
     os.chdir("/content/ds-401/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yanabi.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -44,7 +44,7 @@ import numpyro
 import numpyro.distributions as dist
 import matplotlib
 import matplotlib.pyplot as plt
-import yanabi as U
+import water as U
 print("mode:", U.MODE)
 if not IN_COLAB:
     matplotlib.use("Agg")

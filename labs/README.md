@@ -1,6 +1,6 @@
 # Bayesian Modelling and Decisions under Uncertainty: labs
 
-Sixteen labs, one per session, on Yanabi Water Authority, a fictional water utility with 140 districts and five years of burst records. Every lab runs on a laptop CPU or in Google Colab. No language model is called and nothing is downloaded beyond the Python packages.
+Sixteen labs, one per session, on the case organisation, a fictional water authority with 140 districts and five years of burst records. Every lab runs on a laptop CPU or in Google Colab. No language model is called and nothing is downloaded beyond the Python packages.
 
 ## Quick start
 
@@ -62,7 +62,7 @@ All data are synthetic, written with a fixed seed (401) by `prepare_data.py`. No
 
 ## The helper module
 
-`yanabi.py` holds what every lab shares: data loading (`districts`, `bursts`, `panel`, `design`), the burst model with its options (`burst_model`: pooling, predictors, Poisson or negative binomial, reporting term, centred or non-centred), sampling and diagnostics (`sample`, `diagnose`, `trustworthy`), and the self-checks (`check`, `note`). Two environment variables change how labs run:
+`water.py` holds what every lab shares: data loading (`districts`, `bursts`, `panel`, `design`), the burst model with its options (`burst_model`: pooling, predictors, Poisson or negative binomial, reporting term, centred or non-centred), sampling and diagnostics (`sample`, `diagnose`, `trustworthy`), and the self-checks (`check`, `note`). Two environment variables change how labs run:
 
 | Variable | Effect |
 |---|---|
@@ -71,7 +71,7 @@ All data are synthetic, written with a fixed seed (401) by `prepare_data.py`. No
 
 ## AI tutor
 
-Where a lab allows it, the tutor Mirsad explains diagnostics and errors; it writes no model code. `tutor_instruction.md` holds its instructions, to paste into an assistant your Academy has approved. The first lab of each day, the pre-work entry quiz and the supervised check are done without it.
+Where a lab allows it, the tutor explains diagnostics and errors; it writes no model code. `tutor_instruction.md` holds its instructions, to paste into an assistant your Academy has approved. The first lab of each day, the pre-work entry quiz and the supervised check are done without it.
 
 ## After the course
 

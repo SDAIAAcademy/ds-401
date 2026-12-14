@@ -7,7 +7,7 @@
 #
 # Day 1 · Session 1 (Models that generate data) · 25 min.
 #
-# Yanabi's pipe network engineer keeps the burst records of 140 districts. Before any sampler, you write the story that produces a district's bursts as code, simulate five years from a rate you choose, and recover that rate on a grid of candidate values. Then you do the same for two real districts, one small and one large, and see how much five years of data can say.
+# The pipe network engineer of a water authority (the case organisation) keeps the burst records of 140 districts. Before any sampler, you write the story that produces a district's bursts as code, simulate five years from a rate you choose, and recover that rate on a grid of candidate values. Then you do the same for two real districts, one small and one large, and see how much five years of data can say.
 #
 # **AI policy.** AI-off: this is the day's first model. Write it yourself.
 #
@@ -33,14 +33,14 @@ if IN_COLAB:
     os.chdir("/content/ds-401/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yanabi.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
 from scipy import stats
-import yanabi as U
+import water as U
 print("mode:", U.MODE)
 
 dist_tbl = U.districts()

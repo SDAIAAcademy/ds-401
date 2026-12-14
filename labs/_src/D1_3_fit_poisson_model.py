@@ -7,9 +7,9 @@
 #
 # Day 1 · Session 3 (Fitting with Hamiltonian Monte Carlo) · 25 min.
 #
-# Yanabi's director of asset management wants to know how much material and pipe age change the burst rate. You write the model in NumPyro with network length as the exposure, run four chains of the No-U-Turn sampler, and read the posterior as rate ratios with intervals. Because the data are synthetic, you can also check the answer against the generating values.
+# The director of asset management of a water authority (the case organisation) wants to know how much material and pipe age change the burst rate. You write the model in NumPyro with network length as the exposure, run four chains of the No-U-Turn sampler, and read the posterior as rate ratios with intervals. Because the data are synthetic, you can also check the answer against the generating values.
 #
-# **AI policy.** The tutor Mirsad may explain NumPyro errors; it writes no model code.
+# **AI policy.** The tutor may explain NumPyro errors; it writes no model code.
 #
 # **Reference state.** `data/districts.csv` and `data/bursts.csv`, loaded fresh; the priors of Lab 1.2 are written in below.
 #
@@ -33,7 +33,7 @@ if IN_COLAB:
     os.chdir("/content/ds-401/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yanabi.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -43,7 +43,7 @@ import jax.numpy as jnp
 import numpyro
 import numpyro.distributions as dist
 import arviz as az
-import yanabi as U
+import water as U
 print("mode:", U.MODE)
 
 D = U.design()

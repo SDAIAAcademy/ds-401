@@ -23,7 +23,7 @@ import jax  # noqa: E402
 import numpyro  # noqa: E402
 from numpyro.infer import MCMC, NUTS, init_to_value  # noqa: E402
 
-import yanabi as U  # noqa: E402
+import water as U  # noqa: E402
 
 FITS = U.DATA / "fits"
 POST = U.DATA / "posterior"

@@ -9,7 +9,7 @@
 #
 # Before the director of asset management signs a plan, she asks: "would another reasonable analyst, with other priors, have told me something different?" You answer in two ways: a power-scaling diagnostic that weakens and strengthens the priors of the chosen model without refitting, and two refits with other priors on the spread between districts that someone could defend. Then you write what changes for the decision and what does not.
 #
-# **AI policy.** The tutor Mirsad may explain power-scaling; the summary is yours.
+# **AI policy.** The tutor may explain power-scaling; the summary is yours.
 #
 # **Reference state.** `data/districts.csv` and `data/bursts.csv`; the chosen model is `U.burst_model(family="negbin", reporting=True)`, so earlier labs need not be finished.
 #
@@ -32,14 +32,14 @@ if IN_COLAB:
     os.chdir("/content/ds-401/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yanabi.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
 from scipy import stats
-import yanabi as U
+import water as U
 print("mode:", U.MODE)
 
 D = U.design()

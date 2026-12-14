@@ -9,7 +9,7 @@
 #
 # A contractor proposed a "harmless" flat prior for the log burst rate; a vendor's template came with a very tight one. You simulate a year of bursts in all 140 districts from each candidate prior, before looking at any burst count, and compare what each prior predicts with what the pipe network engineer knows about pipes. You keep one prior and write a reason for it, and you write the prior of the age effect.
 #
-# **AI policy.** The tutor Mirsad may explain; it writes no model code.
+# **AI policy.** The tutor may explain; it writes no model code.
 #
 # **Reference state.** `data/districts.csv` only: a prior predictive check uses no outcome data.
 #
@@ -33,13 +33,13 @@ if IN_COLAB:
     os.chdir("/content/ds-401/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yanabi.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import yanabi as U
+import water as U
 print("mode:", U.MODE)
 
 dist_tbl = U.districts()

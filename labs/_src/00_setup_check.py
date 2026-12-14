@@ -19,7 +19,7 @@ if IN_COLAB:
     os.chdir("/content/ds-401/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yanabi.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")
 sys.path.insert(0, os.getcwd())
 
@@ -34,7 +34,7 @@ for name in ["numpy", "pandas", "scipy", "matplotlib", "jax", "numpyro", "arviz"
 
 # %%
 import time
-import yanabi as U
+import water as U
 
 p = U.panel()
 print(f"✅ data: {p['district_id'].nunique()} districts, {len(p)} district-years")

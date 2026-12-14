@@ -7,9 +7,9 @@
 #
 # Day 4 · Session 4 (Reviewing a Bayesian analysis) · 25 min.
 #
-# Before the course, Yanabi paid a consultant analyst for a burst analysis and a re-piping list. The director of asset management asks you to review it. You read it, go through the course's checklist item by item, and rank what you find by its effect on the decision: a flaw that changes which districts are re-piped matters more than one that only makes a table less tidy. Then you choose your capstone brief.
+# Before the course, the case organisation, a water authority, paid a consultant analyst for a burst analysis and a re-piping list. The director of asset management asks you to review it. You read it, go through the course's checklist item by item, and rank what you find by its effect on the decision: a flaw that changes which districts are re-piped matters more than one that only makes a table less tidy. Then you choose your capstone brief.
 #
-# **AI policy.** The tutor Mirsad may explain a checklist item; the review is yours.
+# **AI policy.** The tutor may explain a checklist item; the review is yours.
 #
 # **Reference state.** `data/review/consultant_analysis.md`, `data/bursts.csv`, `data/districts.csv` and the supplied posterior `data/posterior/rates.npz` (to compare with); `capstone/briefs.json`.
 #
@@ -32,14 +32,14 @@ if IN_COLAB:
     os.chdir("/content/ds-401/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yanabi.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import json
 import numpy as np
 import pandas as pd
-import yanabi as U
+import water as U
 print("mode:", U.MODE)
 
 report = (U.DATA / "review" / "consultant_analysis.md").read_text(encoding="utf-8")
@@ -145,7 +145,7 @@ U.check(set(ranking) == set(found) and len(ranking) == len(found), "every flaw f
 #
 # ## 4 · Choose your capstone brief (5')
 #
-# Three briefs, each with synthetic data and known generating values: water losses (Yanabi's metered zones), school inspections and clinic waiting times.
+# Three briefs, each with synthetic data and known generating values: water losses (the water authority's metered zones), school inspections and clinic waiting times.
 #
 # ✏️ **Exercise** · Print each brief's title, question and decision, then set `choice` to the key of the brief you will take and `why` to one sentence on the modelling problem you expect it to raise.
 

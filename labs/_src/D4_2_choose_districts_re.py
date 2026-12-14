@@ -9,7 +9,7 @@
 #
 # The consultant ranked districts by their raw burst rates and called the ranking the decision. You rank them from the posterior instead: for each district, the probability that it is among the 10 worst. Then you build two plans for the same capital budget, one on the raw rates and one on the posterior, and compare what each plan promises with what the posterior expects it to deliver. In this synthetic course you can also check both against the true rates, which real data never gives you.
 #
-# **AI policy.** The tutor Mirsad may explain; it writes no code for the ranking or the plans.
+# **AI policy.** The tutor may explain; it writes no code for the ranking or the plans.
 #
 # **Reference state.** `data/posterior/rates.npz`, `data/costs.json`, `data/bursts.csv` and `data/districts.csv`; the costs of Lab 4.1 are recomputed below, so Lab 4.1 need not be finished.
 #
@@ -33,13 +33,13 @@ if IN_COLAB:
     os.chdir("/content/ds-401/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yanabi.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import yanabi as U
+import water as U
 print("mode:", U.MODE)
 
 ACTIONS = ["wait", "repair", "replace"]

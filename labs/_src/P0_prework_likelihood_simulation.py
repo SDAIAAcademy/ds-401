@@ -7,7 +7,7 @@
 #
 # About three hours before Day 1, at your own pace. An entry quiz at the start of Day 1 checks it.
 #
-# Part A refreshes what the course assumes: simulating from a distribution, computing a likelihood and finding its maximum. Part B asks a data-handling question you will meet at work: may Yanabi's real burst and customer records be analysed in a hosted notebook?
+# Part A refreshes what the course assumes: simulating from a distribution, computing a likelihood and finding its maximum. Part B asks a data-handling question you will meet at work: may the real burst and customer records of a water authority (the case organisation) be analysed in a hosted notebook?
 #
 # **Tasks**
 # - [ ] A1 · Simulate counts and check their mean and variance (30')
@@ -28,13 +28,13 @@ if IN_COLAB:
     os.chdir("/content/ds-401/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yanabi.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 from scipy import stats, optimize
-import yanabi as U
+import water as U
 print("mode:", U.MODE)
 
 # %% [markdown]
@@ -114,7 +114,7 @@ U.check(abs(num - closed) < 1e-3, "the numerical maximum matches total bursts ov
 # %% [markdown]
 # ## B1 · Classify four files and decide where each may be processed (50')
 #
-# Read the national Data Classification Policy and the Personal Data Protection Law (addresses in the course README). Then, for each of Yanabi's real files below, give the classification level you would propose and say whether it may be uploaded to a hosted notebook service outside Yanabi, with one sentence of reason. Discuss your answers with Yanabi's data protection officer in the entry session; there is no automatic check.
+# Read the national Data Classification Policy and the Personal Data Protection Law (addresses in the course README). Then, for each of the water authority's real files below, give the classification level you would propose and say whether it may be uploaded to a hosted notebook service outside the water authority, with one sentence of reason. Discuss your answers with the water authority's data protection officer in the entry session; there is no automatic check.
 #
 # 1. Burst counts per district and year, with network length and pipe material.
 # 2. Burst tickets: date, address of the burst, name and phone number of the caller.
@@ -125,9 +125,9 @@ U.check(abs(num - closed) < 1e-3, "the numerical maximum matches total bursts ov
 def classify():
     # BEGIN SOLUTION
     return {
-        "burst counts per district": "internal operational data: process inside Yanabi's approved environment unless the data owner approves release",
-        "burst tickets with callers": "contains personal data (names, phones, addresses): personal data law applies; never to a hosted notebook outside Yanabi without a lawful basis and approval",
-        "capital plan before approval": "restricted until the board decides: inside Yanabi only",
+        "burst counts per district": "internal operational data: process inside the water authority's approved environment unless the data owner approves release",
+        "burst tickets with callers": "contains personal data (names, phones, addresses): personal data law applies; never to a hosted notebook outside the water authority without a lawful basis and approval",
+        "capital plan before approval": "restricted until the board decides: inside the water authority only",
         "course synthetic files": "invented data with no real person or asset: may be used in Colab",
     }
     # END SOLUTION

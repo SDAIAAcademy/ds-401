@@ -7,9 +7,9 @@
 #
 # Day 1 · Session 4 (Reading the computation) · 25 min.
 #
-# Four fits of Yanabi's burst rates reached the analytics team, two from your own runs as the senior data scientist and two from a contractor. Each has a run log. Before anyone reads a posterior from them, you compute the diagnostics of each, find the two that cannot be trusted, and write the reason in one sentence each. One fit looks alarming in one diagnostic and is still sound: say why.
+# Four fits of the burst rates of a water authority (the case organisation) reached the analytics team, two from your own runs as the senior data scientist and two from a contractor. Each has a run log. Before anyone reads a posterior from them, you compute the diagnostics of each, find the two that cannot be trusted, and write the reason in one sentence each. One fit looks alarming in one diagnostic and is still sound: say why.
 #
-# **AI policy.** The tutor Mirsad may explain what a diagnostic measures; the verdicts are yours.
+# **AI policy.** The tutor may explain what a diagnostic measures; the verdicts are yours.
 #
 # **Reference state.** `data/fits/fit_A.npz` to `fit_D.npz` and `data/fits/run_log.json`, written by the course's reference run. Nothing from another lab is needed.
 #
@@ -33,7 +33,7 @@ if IN_COLAB:
     os.chdir("/content/ds-401/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yanabi.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -43,7 +43,7 @@ import pandas as pd
 import matplotlib
 import matplotlib.pyplot as plt
 import arviz as az
-import yanabi as U
+import water as U
 print("mode:", U.MODE)
 if not IN_COLAB:
     matplotlib.use("Agg")  # a script run writes files; in a notebook the plots show inline

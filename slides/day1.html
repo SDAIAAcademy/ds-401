@@ -5,15 +5,15 @@
 <section class="slide" id="agenda" data-auto="agenda"></section>
 
 <section class="slide" id="the-decision" data-label="The decision" data-lo="LO1 LO5">
-  <div class="kicker">Yanabi Water Authority</div>
+  <div class="kicker">The case organisation: a water authority</div>
   <h2>Every model this week ends in one decision about pipes</h2>
   <div class="cols cols-3">
-    <div class="card c-navy"><h4>The question</h4><p class="small mb0">Yanabi's director of asset management must choose which of 140 districts to re-pipe or repair within a capital budget.</p></div>
+    <div class="card c-navy"><h4>The question</h4><p class="small mb0">The water authority's director of asset management must choose which of 140 districts to re-pipe or repair within a capital budget.</p></div>
     <div class="card c-teal"><h4>The data</h4><p class="small mb0">Five years of reported bursts, 2021 to 2025, from networks of 1.2 km to 198 km. Synthetic, with known generating values.</p></div>
     <div class="card c-coral"><h4>The difficulty</h4><p class="small mb0">A third of the districts recorded fewer than five bursts in five years, and most rural districts have no sensors.</p></div>
   </div>
   <p class="small mt">Day 1 builds the workflow on one model. Day 2 pools districts, Day 3 checks the models, Day 4 decides.</p>
-  <aside class="notes"><p>Introduce the roles once: the director of asset management owns the decision; the pipe network engineer owns the burst records; the capital planning lead owns the costs and the budget; the leak detection manager brings an acoustic survey offer on Day 4; the data protection officer signs off before data leave Yanabi. Participants play the senior data scientist.</p><p>Everything is synthetic: labs/prepare_data.py writes the files with seed 401, and data/truth.json holds the values that generated them. Real data never has that file, which is why the course keeps asking "how would you know without it?"</p></aside>
+  <aside class="notes"><p>Introduce the roles once: the director of asset management owns the decision; the pipe network engineer owns the burst records; the capital planning lead owns the costs and the budget; the leak detection manager brings an acoustic survey offer on Day 4; the data protection officer signs off before data leave the water authority. Participants play the senior data scientist.</p><p>Everything is synthetic: labs/prepare_data.py writes the files with seed 401, and data/truth.json holds the values that generated them. Real data never has that file, which is why the course keeps asking "how would you know without it?"</p></aside>
 </section>
 
 <section class="slide" id="prework-classification" data-label="Pre-work" data-lo="LO1">
@@ -21,11 +21,11 @@
   <h2>Real asset and customer records stay out of a hosted notebook until classified</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>The pre-work asked you to classify Yanabi's real burst and customer files under the national data classification levels.</li>
+      <li>The pre-work asked you to classify the water authority's real burst and customer files under the national data classification levels.</li>
       <li>Burst counts per district: an internal record. Customer addresses on a burst ticket: personal data under the Personal Data Protection Law.</li>
       <li>This course uses only synthetic files, so Colab is allowed here. At work, the classification decides where a notebook may run.</li>
     </ul>
-    <div class="card c-purple flat"><h4>Ask data protection first</h4><p class="small mb0">The data protection officer signs off before a real extract leaves Yanabi's systems.</p></div>
+    <div class="card c-purple flat"><h4>Ask data protection first</h4><p class="small mb0">The data protection officer signs off before a real extract leaves the water authority's systems.</p></div>
   </div>
   <aside class="notes"><p>Take two answers from the pre-work's entry quiz on this point. The usual mistake is treating burst counts as harmless while the ticket text holds names and addresses.</p><p>Sources: NDMO Data Classification Policy; Personal Data Protection Law and its implementing regulation (addresses in the README). Do not quote clauses from memory.</p></aside>
 </section>
@@ -43,8 +43,8 @@ uv run jupyter execute 00_setup_check.ipynb</code></pre>
       <li>Everything runs on a laptop processor. No model is downloaded and no key is needed.</li>
     </ul>
   </div>
-  <div class="callout note small mt"><b>AI policy.</b> The first model of each day (Labs 1.1, 2.1, 3.1, 4.1) is written without AI. In the other labs the tutor Mirsad explains diagnostics and errors; it writes no model code.</div>
-  <aside class="notes"><p>The first fit compiles: half a minute is normal. On Windows with a deep folder, set UV_PROJECT_ENVIRONMENT to a short path before uv sync (labs/README.md). Mirsad is a set of instructions in labs/tutor_instruction.md that participants paste into an approved assistant; it runs on no service of its own.</p></aside>
+  <div class="callout note small mt"><b>AI policy.</b> The first model of each day (Labs 1.1, 2.1, 3.1, 4.1) is written without AI. In the other labs the tutor explains diagnostics and errors; it writes no model code.</div>
+  <aside class="notes"><p>The first fit compiles: half a minute is normal. On Windows with a deep folder, set UV_PROJECT_ENVIRONMENT to a short path before uv sync (labs/README.md). The tutor is a set of instructions in labs/tutor_instruction.md that participants paste into an approved assistant; it runs on no service of its own.</p></aside>
 </section>
 
 <!-- Session 1 -->
@@ -256,7 +256,7 @@ w = w / w.sum()   # posterior weights on the grid</code></pre>
 </section>
 
 <section class="slide lab" id="lab-1-2" data-auto="lab" data-lab="1.2">
-  <aside class="notes"><p>Mirsad may explain. Usual problems: forgetting to clip the Poisson mean (NumPy overflows under the flat prior); sharing one rate across districts and then wondering why totals are so variable (that is right here: no district effects yet). Ask two participants to read their reason for the age prior.</p></aside>
+  <aside class="notes"><p>The tutor may explain. Usual problems: forgetting to clip the Poisson mean (NumPy overflows under the flat prior); sharing one rate across districts and then wondering why totals are so variable (that is right here: no district effects yet). Ask two participants to read their reason for the age prior.</p></aside>
 </section>
 
 <!-- Session 3 -->
@@ -357,7 +357,7 @@ np.quantile(mu, [0.5, 0.05, 0.95])</code></pre>
 </section>
 
 <section class="slide lab" id="lab-1-3" data-auto="lab" data-lab="1.3">
-  <aside class="notes"><p>Mirsad may explain NumPyro errors; it writes no model code. Usual problems: the shape error from a beta prior without to_event; passing km instead of log km; reading the posterior before the diagnostics. The first run compiles for about half a minute; a second run is faster.</p></aside>
+  <aside class="notes"><p>The tutor may explain NumPyro errors; it writes no model code. Usual problems: the shape error from a beta prior without to_event; passing km instead of log km; reading the posterior before the diagnostics. The first run compiles for about half a minute; a second run is faster.</p></aside>
 </section>
 
 <!-- Session 4 -->
@@ -463,7 +463,7 @@ pc.savefig("artifacts/rank_fit_C.png")</code></pre>
 </section>
 
 <section class="slide lab" id="lab-1-4" data-auto="lab" data-lab="1.4">
-  <aside class="notes"><p>Mirsad may explain diagnostics; the verdicts are the participant's. Usual problems: reading the 0.x ArviZ tutorials (ess with a different signature); calling fit D untrustworthy because of the capped trees; missing fit C because they only looked at divergences. Collect the verdicts by show of hands: most rooms split on D, which is the discussion you want.</p></aside>
+  <aside class="notes"><p>The tutor may explain diagnostics; the verdicts are the participant's. Usual problems: reading the 0.x ArviZ tutorials (ess with a different signature); calling fit D untrustworthy because of the capped trees; missing fit C because they only looked at divergences. Collect the verdicts by show of hands: most rooms split on D, which is the discussion you want.</p></aside>
 </section>
 
 <section class="slide" id="wrap-up">
@@ -481,5 +481,5 @@ pc.savefig("artifacts/rank_fit_C.png")</code></pre>
   <div class="kicker">Next</div>
   <h2>Day 2: Pooling across districts</h2>
   <p class="lead">Finish any lab you did not complete; each one starts from the supplied files. Read the run log of fit B again: tomorrow you repair it.</p>
-  <aside class="notes"><p>Nothing to install. Participants who struggled with NumPyro syntax can read U.burst_model in labs/yanabi.py: every Day 2 model is a keyword of that function.</p></aside>
+  <aside class="notes"><p>Nothing to install. Participants who struggled with NumPyro syntax can read U.burst_model in labs/water.py: every Day 2 model is a keyword of that function.</p></aside>
 </section>

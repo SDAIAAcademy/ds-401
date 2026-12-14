@@ -11,3 +11,4 @@ Source: the 2027 track alignment of the Data Science path (concept ownership, pa
 - Added on day 3: `ppc-pvalue`, `statistics-for-decision`, `elpd-meaning`, `psis-how`, `when-k-high`, `recovery-vs-sbc`, `rank-shapes`, `prior-vs-likelihood`, `sensitivity-in-memo`.
 - Notes: neighbouring courses are cited by course and topic, not by day or session (`recap-glm`, `recall-clustered`, `ppc-idea`, `recall-ev`).
 - Questions: 20 exam-style practice items added (two of them "Choose TWO"); `q-budget-increment` replaced by `q-curse-cause`; `q-plan-interval` now points to `promise-vs-delivery`; options of 14 earlier items reworded so that the key is no longer the longest option.
+- Changed: the case organisation is described rather than named (a water authority with 140 districts); the lab helper module is now `labs/water.py` and the tutor has no name.

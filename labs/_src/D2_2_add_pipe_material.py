@@ -9,7 +9,7 @@
 #
 # Lab 2.1 shrank every district towards one common rate, which the urban networks dominate. Here each district is shrunk towards the rate predicted for its pipe material and mean age. You compare the spread between districts and the rural pull with and without the predictors.
 #
-# **AI policy.** The tutor Mirsad may explain; it writes no model code.
+# **AI policy.** The tutor may explain; it writes no model code.
 #
 # **Reference state.** `data/districts.csv` and `data/bursts.csv`, loaded fresh; the Lab 2.1 model without predictors is refitted here from `U.burst_model`, so Lab 2.1 need not be finished.
 #
@@ -33,7 +33,7 @@ if IN_COLAB:
     os.chdir("/content/ds-401/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yanabi.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("water.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -42,7 +42,7 @@ import pandas as pd
 import jax.numpy as jnp
 import numpyro
 import numpyro.distributions as dist
-import yanabi as U
+import water as U
 print("mode:", U.MODE)
 
 D = U.design()

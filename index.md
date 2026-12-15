@@ -207,4 +207,4 @@ A Bayesian model and decision memo for one of three synthetic briefs (water loss
 
 SDAIA Academy · Data Science Track · Bayesian Modelling and Decisions under Uncertainty
 
-Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit dc6abd8
+Course version 2027.1.0 · engine 1.0.4 · built 2026-12-14 · commit dc6abd8

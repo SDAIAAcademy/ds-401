@@ -1,7 +1,7 @@
 ---
 course: "Bayesian Modelling and Decisions under Uncertainty"
 code: "DS-401"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -27,7 +27,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Today*
 
-- **Session 1 · No, complete and partial pooling**: Three ways to treat 140 districts, and the shrinkage a hierarchy implies
+- **Session 1 · No, complete and partial pooling**: Three ways to treat 140 districts, the shrinkage a hierarchy implies, and how much of the variation lies between districts
 - **Session 2 · Group-level predictors**: Shrinking towards a prediction instead of towards one grand mean
 - **Session 3 · The funnel and non-centred models**: Why hierarchical models diverge when data are thin, and the reparameterisation that repairs them
 - **Session 4 · Under-reporting as measurement error**: Bursts that happen but are not recorded, modelled instead of ignored
@@ -50,16 +50,16 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 *Session 1*
 
 - Fit no-pooling, complete-pooling and partial-pooling models of the same counts
-- Read shrinkage as a function of how much data a district has
+- Compute a district’s shrinkage from its data and the spread between districts
 - Check whether pooling pulls one group of districts towards another’s average
 
-#### [day2#recap-random-intercepts] You met random intercepts in DS-301; today they get priors and a defence
+#### [day2#recall-clustered] DS-301 corrected the standard errors for grouping; today we model the groups
 
-*Recap from DS-301*
+*Recall from DS-301*
 
-- DS-301 Day 4 fitted random intercepts by maximum likelihood for 30 districts.
-- Here: 140 districts, a prior on the spread τ, the whole posterior of every district.
-- New today: predictors at the district level, the funnel, and measurement error.
+- DS-301: years of one district are alike, so clustered standard errors widen the intervals. The estimates stay the same.
+- That correction says nothing about each district's own rate.
+- Today: 140 district rates, each estimated, with how far districts differ as a parameter of the model.
 
 - **The question LO2 asks.** Not "is pooling allowed?" but "what does this pooling do to which districts, and can you defend it?"
 
@@ -70,6 +70,21 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **No pooling.** One rate per district, each from its own record. Tiny districts get wild estimates; 13 with no recorded burst look perfectly safe.
 - **Complete pooling.** One rate for all (Lab 1.3). Every district is average, including the old asbestos-cement ones.
 - **Partial pooling.** District rates drawn from a common distribution with spread τ. The data decide how much each district borrows.
+
+#### [day2#population] Each district's rate is a draw from a population of districts
+
+*Partial pooling from first principles*
+
+```
+# file: the model
+log rate_j = α + η_j
+η_j ~ Normal(0, τ)
+bursts_jt ~ Poisson(rate_j × km_j)
+```
+
+- α: the log rate of a typical district. τ: how far districts differ from it.
+- τ = 0 is complete pooling; τ very large is no pooling.
+- τ is estimated from all 140 districts, so the data decide how much each district borrows.
 
 #### [day2#hierarchy-code] One line makes the districts a population
 
@@ -86,6 +101,18 @@ numpyro.sample("y", dist.Poisson(jnp.exp(log_km + eta[d])), obs=y)
 
 τ near 0 is complete pooling; τ very large is no pooling. The posterior of τ chooses between them.
 
+#### [day2#shrinkage-factor] Weight on a district's own record = τ² / (τ² + its own noise)
+
+*How far a district is pulled*
+
+| Typical district, τ = 0.56 | Bursts in 5 years | Noise, about 1 / bursts | Weight on own record | Shrinkage |
+| --- | --- | --- | --- | --- |
+| Rural | 2 | 0.50 | 0.38 | 0.62 |
+| Suburban | 20 | 0.05 | 0.86 | 0.14 |
+| Urban | 57 | 0.018 | 0.95 | 0.05 |
+
+The estimate is a weighted average of the district's own log rate and the population's, on the log scale. τ² = 0.31.
+
 #### [day2#shrinkage-by-kind] Rural districts borrow most of their estimate; urban ones keep their own
 
 *Lab 2.1, task 3*
@@ -97,6 +124,18 @@ numpyro.sample("y", dist.Poisson(jnp.exp(log_km + eta[d])), obs=y)
 | Urban | 0.04 |
 
 Median shrinkage towards the common rate (0: own estimate, 1: common rate). τ = 0.56, 90% interval 0.49 to 0.65 (quick run).
+
+#### [day2#share-between] Share between districts = τ² / (τ² + the variation of one year's count)
+
+*How much of the variation is between districts*
+
+| Typical district | Bursts a year | Within, ln(1 + 1/bursts) | Share between |
+| --- | --- | --- | --- |
+| Rural | 0.4 | 1.25 | 0.20 |
+| Suburban | 4.0 | 0.22 | 0.58 |
+| Urban | 11.4 | 0.084 | 0.79 |
+
+A rural year is mostly chance; an urban year mostly reflects the district. The same share is what made DS-301's clustered standard errors wider.
 
 #### [day2#rural-pull] Pooling towards one rate hides how much riskier the rural districts are
 
@@ -202,7 +241,7 @@ Rural estimates are still about 22% below the truth. Most rural districts have n
 *Choosing group-level predictors*
 
 - **Material, age.** Known for all 140; engineering reasons to expect an effect.
-- **Pressure, soil.** Plausible; Yanabi has them for the urban districts only. A missing value is a modelling problem of its own.
+- **Pressure, soil.** Plausible; the case organisation, a water authority, has them for urban districts only. A missing value is a modelling problem of its own.
 - **District kind.** Known for all, but stands for several things at once, including how bursts are recorded.
 
 #### [day2#check-predictors] What τ means now
@@ -245,7 +284,7 @@ Add pipe material and age to the hierarchical model and compare the spread betwe
 
 *Why fit B diverged*
 
-Figure: Sketch. In Lab 2.3's run, every one of the centred model's 59 divergences had τ below its median.
+Figure: Sketch. In Lab 2.3's quick run, every one of the centred model's 59 divergences had τ below its median; in full mode, all 108.
 
 #### [day2#centred-vs-noncentred] Non-centred: sample standard district effects, then scale them by τ
 
@@ -302,7 +341,7 @@ Same priors, same 300 warm-up iterations, 2,000 kept draws (quick run).
 *Not a rule of thumb*
 
 - **All 140 districts, centred.** No divergence, bulk ESS above 1,000 in Lab 2.1: large districts pin their own effects, so there is no funnel.
-- **49 small districts, centred.** 59 divergences: little data per district, the prior's funnel dominates.
+- **49 small districts, centred.** 59 divergences in the quick run: little data per district, the prior's funnel dominates.
 
 > **Choose the form by the data, then check.** The diagnostics, not a habit, decide.
 

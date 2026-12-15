@@ -1,7 +1,7 @@
 ---
 course: "Bayesian Modelling and Decisions under Uncertainty"
 code: "DS-401"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -63,7 +63,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 > **Choose the statistic for the decision.** The total number of bursts fits almost any model; the variation from year to year decides how sure Day 4 can be.
 
-#### [day3#two-statistics] The Poisson model cannot produce the year-to-year variation Yanabi records
+#### [day3#two-statistics] The Poisson model cannot produce the year-to-year variation in the burst records
 
 *Lab 3.1, task 2*
 
@@ -73,6 +73,15 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 | Share of district-years with no burst | 0.048 | 0.021 to 0.050 | 0.12 |
 
 The dispersion fails outright. The quiet years sit at the edge of the Poisson range without leaving it: not every statistic exposes a misfit.
+
+#### [day3#ppc-pvalue] A posterior predictive p-value says where the data sit among the replicates
+
+*Reading the p-value of a check*
+
+- p is the share of replicates at least as extreme as the observed statistic.
+- Near 0 or 1: the model rarely produces data like these. The dispersion's p of 0.000 is that case.
+- Near 0.5: no evidence against the model on this statistic. It is not proof that the model is right.
+- The data are used twice, to fit and to check, so these p-values are cautious: a misfit has to be clear to show.
 
 #### [day3#negbin] A negative binomial lets each year vary more than a Poisson
 
@@ -94,6 +103,19 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
 *Lab 3.1, stretch*
 
 Figure: Square root of the frequencies, from the course's quick run. The dispersion within each district, 2.32 against Poisson replicates of 0.87 to 1.13, separates the same two models at once.
+
+#### [day3#statistics-for-decision] Choose the statistics before looking, from what the decision needs
+
+*Choosing the statistics*
+
+| Statistic | The decision it protects |
+| --- | --- |
+| Variation within a district from year to year | how wide every interval is on Day 4 |
+| Share of quiet years in busy districts | whether a district with no recorded burst is called safe |
+| Largest year of each district | whether one event, such as a trunk main, drives a ranking |
+| Total bursts in the network | none: the fit forces it |
+
+Written down first, a check cannot be chosen because it passes.
 
 #### [day3#check-ppc] Choosing a test statistic
 
@@ -141,6 +163,28 @@ Expose the Poisson model’s misfit on district-years without a burst and on dis
 
 - **Why not R² or the fit to the data.** Any model with more parameters fits the data it saw better. Predicting what it did not see is the fair contest.
 
+#### [day3#elpd-meaning] elpd adds up the log probability given to each held-out district-year
+
+*What elpd measures*
+
+```
+elpd_loo = sum over i of log p(y_i | all data except i)
+```
+
+- Lab 3.2's difference of 110 over 700 district-years is 0.16 per district-year.
+- e0.16 = 1.17: the negative binomial gives each held-out count about 17% more probability, as a geometric mean, than the hierarchical Poisson.
+- The log score punishes a model that is too sure of a wrong count, which is the Poisson's failing here.
+
+#### [day3#psis-how] Reweight the draws of one fit as if each point had been left out
+
+*How PSIS-LOO avoids 700 refits*
+
+1. **1 · Weight** each draw by 1 / p(y_i | draw): draws that predicted point i badly count more
+2. **2 · Smooth** replace the largest weights by a fitted Pareto tail
+3. **3 · Check** k, the shape of that tail, says whether the weights can be trusted
+
+> **Above 0.7**, leaving the point out would move the posterior too far for reweighting to follow.
+
 #### [day3#loo-table] The negative binomial hierarchy predicts best, by far more than its error
 
 *Lab 3.2, tasks 2 and 3*
@@ -162,6 +206,18 @@ Read the difference against its own standard error, not against the elpd's: abou
 - The pipe network engineer confirms the failure. The year is real; deleting it would understate risk.
 
 - **A flagged point is a question.** Ask what happened before deciding what to do. An error is corrected; an event is modelled.
+
+#### [day3#when-k-high] Leave out what the decision will meet next
+
+*When k is high, or the question is different*
+
+| The question | Leave out | Tool |
+| --- | --- | --- |
+| Next year of a known district | one district-year | PSIS-LOO; refit the few points above 0.7 |
+| A district the model has not seen | a whole district | K-fold by district: under PSIS, dozens of districts exceed 0.7 |
+| A region added next year | a group of districts | K-fold by group |
+
+Day 4 decides for known districts, so leaving out district-years is the right contest here.
 
 #### [day3#check-loo] Reading a model comparison
 
@@ -209,6 +265,17 @@ Compare three candidate models by approximate leave-one-out, inspect the influen
 
 - **Lab 3.3's starting point.** 20 northern districts, 445 km, a Poisson rate with an age effect. The simulator is right; one line of the model is not.
 
+#### [day3#recovery-vs-sbc] Recovery tests one truth; calibration tests the whole prior's range
+
+*Two ways to test model code*
+
+|  | Parameter recovery | Simulation-based calibration |
+| --- | --- | --- |
+| Truths tested | one, chosen by you | 100, drawn from the prior |
+| Fits | 1 | 100 |
+| Passes by luck | often | rarely |
+| Finds a prior five times too narrow | only if the chosen truth is far from the prior's centre | yes |
+
 #### [day3#sbc-steps] If the code is right, the truth's rank among the draws is uniform
 
 *Simulation-based calibration*
@@ -234,12 +301,25 @@ Compare three candidate models by approximate leave-one-out, inspect the influen
 beta = numpyro.sample("beta", dist.Normal(0.3, 0.2 ** 2))   # a variance where the scale belongs
 ```
 
+#### [day3#rank-shapes] Each shape points to a different mismatch
+
+*Reading a rank histogram*
+
+| Shape | The posterior is | A typical cause |
+| --- | --- | --- |
+| Flat | right | – |
+| U: piles at both ends | too narrow | a prior in the model narrower than the simulator's, as today |
+| Hump in the middle | too wide | a prior in the model wider than the simulator's |
+| Slope to one side | biased | a wrong sign, offset or exposure |
+
+Read the shape, not single bars: with 100 simulations, a bin of a tenth expects 10 ranks, give or take 3.
+
 #### [day3#sbc-limits] Calibration tests the code against the simulator, not the model against the world
 
 *What calibration does not do*
 
 - **It finds.** Coding errors, wrong parameterisations, a sampler that cannot fit the model.
-- **It misses.** The same mistake in both the simulator and the model; a model that is wrong about Yanabi.
+- **It misses.** The same mistake in both the simulator and the model; a model that is wrong about the case organisation, the water authority.
 - **It costs.** 100 fits per calibration. Small models and short chains make it a few minutes on a laptop.
 
 #### [day3#check-sbc] Reading rank histograms
@@ -288,6 +368,16 @@ Run a short simulation-based calibration of a supplied model, locate its seeded 
 
 **0.03** largest shift, in posterior sd (rural rate)
 
+#### [day3#prior-vs-likelihood] Scaling the likelihood too separates three different situations
+
+*Two kinds of sensitivity*
+
+| Prior moves it | Likelihood moves it | Reading |
+| --- | --- | --- |
+| no | yes | the data dominate: τ and the rural rate here, prior shifts of 0.03 sd or less |
+| yes | no | the data say little; the prior carries the answer, as the reporting share did in Lab 2.4 |
+| yes | yes | prior and data disagree: a conflict to explain, not to hide |
+
 #### [day3#three-priors] Three priors on the spread, one list of districts
 
 *Lab 3.4, tasks 2 and 3*
@@ -307,6 +397,14 @@ With 140 districts, the data pin τ; the prior on the spread does not change the
 1. The priors on spread and shape barely move the decision quantities.
 2. The reporting prior moves the rural no-sensor rates almost one for one (Lab 2.4's stretch).
 3. So the money for better information goes to reporting, not to refining the model: Day 4, session 3.
+
+#### [day3#sensitivity-in-memo] The memo states the priors tested and the one that carries its answer
+
+*Writing it up*
+
+1. What was varied, and how: power-scaling at 0.8 and 1.25; three priors on τ.
+2. What moved, and by how much: at most 0.03 posterior sd; the 15 highest-rate districts unchanged.
+3. The prior the data cannot check: the reporting share, Beta(14, 6) from one audit, and what the plan would do at the ends of its interval.
 
 #### [day3#check-sensitivity] Reporting sensitivity
 
@@ -341,8 +439,8 @@ Run a power-scaling diagnostic, refit with two other priors on the district spre
 - **Test the code, not one run.** Calibration over many simulations found a line that one recovery missed.
 - **Name the prior that matters.** Spread and shape priors barely move the plan; the reporting prior does.
 
-#### [day3#next] Day 4: From posterior to decision
+#### [day3#next] Day 4: Bayesian decisions
 
 *Next*
 
-Tomorrow turns the posterior into a capital plan. Read the consultant's report in labs/data/review before you come: Lab 4.4 reviews it.
+Tomorrow turns the posterior into decisions: the Bayes action, honest rankings and the price of more data. Read the consultant's report in labs/data/review before you come: Lab 4.4 reviews it.

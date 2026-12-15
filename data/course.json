@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.0.4",
   "build": {
-    "at": "2026-12-14T17:18:40Z",
-    "version": "2027.1.0",
-    "commit": "dc6abd8"
+    "at": "2026-12-15T10:25:03Z",
+    "version": "2027.2.0",
+    "commit": "e2dda11"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,10 +15,10 @@
   "course": {
     "id": "ds-401",
     "code": "DS-401",
-    "version": "2027.1.0",
+    "version": "2027.2.0",
     "title": "Bayesian Modelling and Decisions under Uncertainty",
     "tagline": "Build Bayesian models of uneven data, prove the computation and the code are sound, and turn the posterior into a decision with a price on further data",
-    "description": "Participants build Bayesian models that support decisions and judge models built by others. On synthetic burst records from 140 districts of a fictional water utility, they test priors by simulation, fit and diagnose Hamiltonian Monte Carlo, pool small districts hierarchically, check and compare models by predictive accuracy, and verify code by simulation-based calibration. The last day turns posteriors into a replacement plan by expected utility and prices a proposed leak survey by its value of information.",
+    "description": "Participants build Bayesian models that support decisions and judge models built by others. On synthetic burst records from 140 districts of a fictional water utility, they test priors by simulation, fit and diagnose Hamiltonian Monte Carlo, pool small districts hierarchically, check and compare models by predictive accuracy, and verify code by simulation-based calibration. The last day turns posteriors into a replacement plan by its expected loss, the Bayes action, and prices a proposed leak survey by its value of information.",
     "track": "data-science",
     "track_name": "Data Science Track",
     "level": 400,
@@ -74,7 +74,7 @@
       },
       {
         "id": "LO5",
-        "text": "Decide a replacement plan by expected utility under the posterior and price further data by its value of information, given costs, a capital budget and an offered acoustic leak survey",
+        "text": "Choose a replacement plan as the Bayes action, the plan with the lowest expected loss under the posterior, and price further data by its value of information, given costs, a capital budget and an offered acoustic leak survey",
         "level": "Performance",
         "evidence": "a two-page memo with the plan, its expected loss and a verdict on the survey"
       },
@@ -86,8 +86,8 @@
       }
     ],
     "case_study": {
-      "name": "Yanabi Water Authority",
-      "summary": "Yanabi Water Authority is a fictional water utility with 140 districts, from 200 km urban networks to rural networks of one or two kilometres, some with burst sensors and most rural ones without. Participants model five years of synthetic burst records with known generating parameters (seed 401), with planted problems to find: very unequal districts, under-reporting where no sensors listen, extra year-to-year variation, a trunk-main failure year, a seeded coding error and a consultant analysis with six flaws; the posterior then decides a re-piping plan within a capital budget and the price of an acoustic leak survey."
+      "name": "A water authority with 140 districts",
+      "summary": "The case organisation is a fictional water authority with 140 districts, from 200 km urban networks to rural networks of one or two kilometres, some with burst sensors and most rural ones without. Participants model five years of synthetic burst records with known generating parameters (seed 401), with planted problems to find: very unequal districts, under-reporting where no sensors listen, extra year-to-year variation, a trunk-main failure year, a seeded coding error and a consultant analysis with six flaws; the posterior then decides a re-piping plan within a capital budget and the price of an acoustic leak survey."
     },
     "days": [
       {
@@ -302,10 +302,10 @@
             "n": 1,
             "label": "Session 1",
             "title": "No, complete and partial pooling",
-            "summary": "Three ways to treat 140 districts, and the shrinkage a hierarchy implies",
+            "summary": "Three ways to treat 140 districts, the shrinkage a hierarchy implies, and how much of the variation lies between districts",
             "outcomes": [
               "Fit no-pooling, complete-pooling and partial-pooling models of the same counts",
-              "Read shrinkage as a function of how much data a district has",
+              "Compute a district’s shrinkage from its data and the spread between districts",
               "Check whether pooling pulls one group of districts towards another’s average"
             ],
             "lo": [
@@ -678,8 +678,8 @@
         "n": 4,
         "number": 4,
         "label": "Day 4",
-        "title": "From posterior to decision",
-        "subtitle": "Turn the posterior into a re-piping plan within budget, price the survey that would sharpen it, and review someone else’s analysis",
+        "title": "Bayesian decisions: expected loss and the value of information",
+        "subtitle": "Choose each district’s action by expected loss, rank districts without the optimiser’s curse, price the survey that would sharpen the plan, and review someone else’s analysis",
         "shape": "4 sessions · 4 labs",
         "deck": "../slides/day4.html",
         "md": "../slides/day4.md",
@@ -688,11 +688,11 @@
           {
             "n": 1,
             "label": "Session 1",
-            "title": "Loss, utility and the decision table",
-            "summary": "Actions, costs and outcomes, and expected utility computed over posterior draws",
+            "title": "Expected loss and the Bayes action",
+            "summary": "Actions and their losses, and the Bayes action that minimises expected loss over posterior draws",
             "outcomes": [
               "Write a decision table of actions, costs and consequences",
-              "Compute expected cost over posterior draws for each action",
+              "Find the Bayes action by averaging each action’s loss over posterior draws",
               "Show where a decision on the posterior mean differs from one on the whole posterior"
             ],
             "lo": [
@@ -719,7 +719,7 @@
                   "minutes": 6
                 },
                 {
-                  "text": "Plug-in decisions against expected utility",
+                  "text": "Plug-in decisions against the Bayes action",
                   "minutes": 6
                 },
                 {
@@ -733,11 +733,11 @@
           {
             "n": 2,
             "label": "Session 2",
-            "title": "Choosing under a budget",
-            "summary": "A plan for the capital budget with avoided bursts and their uncertainty",
+            "title": "Rankings and the optimiser’s curse",
+            "summary": "The probability that a district is among the worst, and why a plan chosen on raw estimates promises more than it delivers",
             "outcomes": [
-              "Rank actions by expected benefit per riyal",
-              "Choose a plan that fits a capital budget",
+              "Compute each district’s probability of being among the worst from posterior draws",
+              "Compare what a plan promises with what the posterior expects it to deliver",
               "Report avoided bursts with an interval, and who carries the remaining risk"
             ],
             "lo": [
@@ -746,25 +746,25 @@
             "minutes": 50,
             "lab": {
               "id": "4.2",
-              "title": "A plan within the budget",
-              "summary": "Choose the districts to re-pipe or repair within the capital budget, with avoided bursts and their uncertainty, and name the districts the model knows least about.",
+              "title": "Which districts are worst, and what a plan promises",
+              "summary": "Rank districts by their probability of being among the 10 worst, build plans on raw rates and on the posterior with the same simple budget cut-off, and compare each plan’s promise with what it delivers.",
               "minutes": 25,
               "href": "../labs/D4_2_choose_districts_re.ipynb",
               "steps": [
                 {
-                  "text": "The plan without a budget, and its cost",
-                  "minutes": 4
-                },
-                {
-                  "text": "Benefit per riyal",
+                  "text": "Raw rates and the posterior’s ranks",
                   "minutes": 5
                 },
                 {
-                  "text": "Fill the budget",
+                  "text": "The probability of being among the 10 worst",
+                  "minutes": 4
+                },
+                {
+                  "text": "Two plans for one budget",
                   "minutes": 6
                 },
                 {
-                  "text": "Avoided bursts with an interval",
+                  "text": "What each plan promises and what it delivers",
                   "minutes": 6
                 },
                 {
@@ -772,14 +772,14 @@
                   "minutes": 4
                 }
               ],
-              "stretch": "Solve the budget exactly by dynamic programming and compare with the greedy plan"
+              "stretch": "Correct the raw rates for under-reporting and check whether the curse goes away"
             }
           },
           {
             "n": 3,
             "label": "Session 3",
-            "title": "What more data is worth",
-            "summary": "Expected value of perfect and of sample information, against the price of the data",
+            "title": "The value of information",
+            "summary": "Expected value of perfect information, and of a survey by preposterior simulation, against the price of the data",
             "outcomes": [
               "Compute the expected value of perfect information for a decision",
               "Compute the expected value of a survey by preposterior simulation",
@@ -837,7 +837,7 @@
             "lab": {
               "id": "4.4",
               "title": "Review an analysis, choose a brief",
-              "summary": "Review a consultant’s Bayesian analysis of Yanabi’s bursts by checklist, rank the flaws you find by their effect on the decision, and choose your capstone brief.",
+              "summary": "Review a consultant’s Bayesian analysis of the water authority’s bursts by checklist, rank the flaws you find by their effect on the decision, and choose your capstone brief.",
               "minutes": 25,
               "href": "../labs/D4_4_review_supplied_analysis.ipynb",
               "steps": [

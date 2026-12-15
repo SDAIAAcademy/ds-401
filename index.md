@@ -1,7 +1,7 @@
 ---
 course: "Bayesian Modelling and Decisions under Uncertainty"
 code: "DS-401"
-version: "2027.1.0"
+version: "2027.2.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-401/index.html"
@@ -15,7 +15,7 @@ Data Science Track · 4 teaching days + capstone day · 26 hours · Level 400
 
 Build Bayesian models of uneven data, prove the computation and the code are sound, and turn the posterior into a decision with a price on further data
 
-Participants build Bayesian models that support decisions and judge models built by others. On synthetic burst records from 140 districts of a fictional water utility, they test priors by simulation, fit and diagnose Hamiltonian Monte Carlo, pool small districts hierarchically, check and compare models by predictive accuracy, and verify code by simulation-based calibration. The last day turns posteriors into a replacement plan by expected utility and prices a proposed leak survey by its value of information.
+Participants build Bayesian models that support decisions and judge models built by others. On synthetic burst records from 140 districts of a fictional water utility, they test priors by simulation, fit and diagnose Hamiltonian Monte Carlo, pool small districts hierarchically, check and compare models by predictive accuracy, and verify code by simulation-based calibration. The last day turns posteriors into a replacement plan by its expected loss, the Bayes action, and prices a proposed leak survey by its value of information.
 
 **Who it is for:** Specialists. Data scientists who have completed the level 300 core or can show equivalent work: a defended analysis with a validated model or a causal estimate that they can explain.
 
@@ -23,7 +23,7 @@ Participants build Bayesian models that support decisions and judge models built
 
 ## The case study
 
-**Yanabi Water Authority.** Yanabi Water Authority is a fictional water utility with 140 districts, from 200 km urban networks to rural networks of one or two kilometres, some with burst sensors and most rural ones without. Participants model five years of synthetic burst records with known generating parameters (seed 401), with planted problems to find: very unequal districts, under-reporting where no sensors listen, extra year-to-year variation, a trunk-main failure year, a seeded coding error and a consultant analysis with six flaws; the posterior then decides a re-piping plan within a capital budget and the price of an acoustic leak survey.
+**A water authority with 140 districts.** The case organisation is a fictional water authority with 140 districts, from 200 km urban networks to rural networks of one or two kilometres, some with burst sensors and most rural ones without. Participants model five years of synthetic burst records with known generating parameters (seed 401), with planted problems to find: very unequal districts, under-reporting where no sensors listen, extra year-to-year variation, a trunk-main failure year, a seeded coding error and a consultant analysis with six flaws; the posterior then decides a re-piping plan within a capital budget and the price of an acoustic leak survey.
 
 ## The course
 
@@ -58,7 +58,7 @@ Slides: https://sdaiaacademy.github.io/ds-401/slides/day2.md
 
 - **Session 1: No, complete and partial pooling**
   - Fit no-pooling, complete-pooling and partial-pooling models of the same counts
-  - Read shrinkage as a function of how much data a district has
+  - Compute a district’s shrinkage from its data and the spread between districts
   - Check whether pooling pulls one group of districts towards another’s average
   - [Lab 2.1: Three poolings and the rural districts (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D2_1_fit_all_three.ipynb)
 - **Session 2: Group-level predictors**
@@ -102,21 +102,21 @@ Slides: https://sdaiaacademy.github.io/ds-401/slides/day3.md
   - Summarise what changes for the decision and what does not
   - [Lab 3.4: Prior sensitivity (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D3_4_run_prior_sensitivity.ipynb)
 
-### Day 4: From posterior to decision
+### Day 4: Bayesian decisions: expected loss and the value of information
 
 Slides: https://sdaiaacademy.github.io/ds-401/slides/day4.md
 
-- **Session 1: Loss, utility and the decision table**
+- **Session 1: Expected loss and the Bayes action**
   - Write a decision table of actions, costs and consequences
-  - Compute expected cost over posterior draws for each action
+  - Find the Bayes action by averaging each action’s loss over posterior draws
   - Show where a decision on the posterior mean differs from one on the whole posterior
   - [Lab 4.1: Replace, repair or wait (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_1_compute_expected_utility.ipynb)
-- **Session 2: Choosing under a budget**
-  - Rank actions by expected benefit per riyal
-  - Choose a plan that fits a capital budget
+- **Session 2: Rankings and the optimiser’s curse**
+  - Compute each district’s probability of being among the worst from posterior draws
+  - Compare what a plan promises with what the posterior expects it to deliver
   - Report avoided bursts with an interval, and who carries the remaining risk
-  - [Lab 4.2: A plan within the budget (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_2_choose_districts_re.ipynb)
-- **Session 3: What more data is worth**
+  - [Lab 4.2: Which districts are worst, and what a plan promises (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_2_choose_districts_re.ipynb)
+- **Session 3: The value of information**
   - Compute the expected value of perfect information for a decision
   - Compute the expected value of a survey by preposterior simulation
   - Give a verdict on an offer of data by comparing its value with its price
@@ -151,7 +151,7 @@ A Bayesian model and decision memo for one of three synthetic briefs (water loss
 - **LO2** Design a hierarchical model for districts with very unequal data and defend the pooling it implies, given 140 districts, a third with fewer than five recorded bursts (Performance) Evidence: no-, complete- and partial-pooling estimates with a written defence
 - **LO3** Evaluate competing models by posterior predictive checks and approximate leave-one-out cross-validation and choose one for the decision, given three candidate models of the same data (Performance) Evidence: a comparison table with check plots and the reasoning
 - **LO4** Diagnose an error in a model implementation by parameter recovery and simulation-based calibration, given a model with a seeded coding error (Performance) Evidence: calibration plots that locate the error and a corrected model that passes
-- **LO5** Decide a replacement plan by expected utility under the posterior and price further data by its value of information, given costs, a capital budget and an offered acoustic leak survey (Performance) Evidence: a two-page memo with the plan, its expected loss and a verdict on the survey
+- **LO5** Choose a replacement plan as the Bayes action, the plan with the lowest expected loss under the posterior, and price further data by its value of information, given costs, a capital budget and an offered acoustic leak survey (Performance) Evidence: a two-page memo with the plan, its expected loss and a verdict on the survey
 - **LO6** Review another analyst's Bayesian analysis for priors, computation, checking and reporting, given an analysis with six planted flaws (Performance) Evidence: a review that finds at least four flaws and ranks them by effect on the decision
 
 ## Tools
@@ -207,4 +207,4 @@ A Bayesian model and decision memo for one of three synthetic briefs (water loss
 
 SDAIA Academy · Data Science Track · Bayesian Modelling and Decisions under Uncertainty
 
-Course version 2027.1.0 · engine 1.0.4 · built 2026-12-14 · commit dc6abd8
+Course version 2027.2.0 · engine 1.0.4 · built 2026-12-15 · commit e2dda11

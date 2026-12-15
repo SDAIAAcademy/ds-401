@@ -1,7 +1,7 @@
 ---
 course: "Bayesian Modelling and Decisions under Uncertainty"
 code: "DS-401"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -34,9 +34,9 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 #### [day1#the-decision] Every model this week ends in one decision about pipes
 
-*Yanabi Water Authority*
+*The case organisation: a water authority*
 
-- **The question.** Yanabi's director of asset management must choose which of 140 districts to re-pipe or repair within a capital budget.
+- **The question.** The water authority's director of asset management must choose which of 140 districts to re-pipe or repair within a capital budget.
 - **The data.** Five years of reported bursts, 2021 to 2025, from networks of 1.2 km to 198 km. Synthetic, with known generating values.
 - **The difficulty.** A third of the districts recorded fewer than five bursts in five years, and most rural districts have no sensors.
 
@@ -46,11 +46,11 @@ Day 1 builds the workflow on one model. Day 2 pools districts, Day 3 checks the 
 
 *From the pre-work*
 
-- The pre-work asked you to classify Yanabi's real burst and customer files under the national data classification levels.
+- The pre-work asked you to classify the water authority's real burst and customer files under the national data classification levels.
 - Burst counts per district: an internal record. Customer addresses on a burst ticket: personal data under the Personal Data Protection Law.
 - This course uses only synthetic files, so Colab is allowed here. At work, the classification decides where a notebook may run.
 
-- **Ask data protection first.** The data protection officer signs off before a real extract leaves Yanabi's systems.
+- **Ask data protection first.** The data protection officer signs off before a real extract leaves the water authority's systems.
 
 #### [day1#setup-check] One notebook proves your setup: run it now
 
@@ -67,7 +67,7 @@ uv run jupyter execute 00_setup_check.ipynb
 - It imports NumPyro, JAX and ArviZ, fits a tiny model and prints the versions.
 - Everything runs on a laptop processor. No model is downloaded and no key is needed.
 
-> **AI policy.** The first model of each day (Labs 1.1, 2.1, 3.1, 4.1) is written without AI. In the other labs the tutor Mirsad explains diagnostics and errors; it writes no model code.
+> **AI policy.** The first model of each day (Labs 1.1, 2.1, 3.1, 4.1) is written without AI. In the other labs the tutor explains diagnostics and errors; it writes no model code.
 
 ### Session 1: Models that generate data
 

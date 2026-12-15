@@ -1,4 +1,4 @@
-# Burst risk and re-piping priorities, Yanabi Water Authority
+# Burst risk and re-piping priorities for the water authority
 
 Prepared by a consultant analyst for the asset management directorate. Synthetic
 document written for the SDAIA Academy course DS-401; the analysis, its author and its numbers are

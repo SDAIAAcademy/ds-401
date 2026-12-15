@@ -1,6 +1,6 @@
-"""Helpers for the DS-401 labs: the data of Yanabi Water Authority, sampling, diagnostics, checks.
+"""Helpers for the DS-401 labs: the data of the case organisation (a water authority), sampling, diagnostics, checks.
 
-    import yanabi as U
+    import water as U
 
 NumPy, pandas, JAX, NumPyro and ArviZ. Everything runs on a laptop processor or a Colab CPU
 runtime. Nothing calls or downloads a language model.

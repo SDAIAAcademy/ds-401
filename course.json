@@ -10,7 +10,7 @@
     "ar": "النمذجة البايزية واتخاذ القرارات في ظل عدم اليقين"
   },
   "tagline": "Build Bayesian models of uneven data, prove the computation and the code are sound, and turn the posterior into a decision with a price on further data",
-  "description": "Participants build Bayesian models that support decisions and judge models built by others. On synthetic burst records from 140 districts of a fictional water utility, they test priors by simulation, fit and diagnose Hamiltonian Monte Carlo, pool small districts hierarchically, check and compare models by predictive accuracy, and verify code by simulation-based calibration. The last day turns posteriors into a replacement plan by expected utility and prices a proposed leak survey by its value of information.",
+  "description": "Participants build Bayesian models that support decisions and judge models built by others. On synthetic burst records from 140 districts of a fictional water utility, they test priors by simulation, fit and diagnose Hamiltonian Monte Carlo, pool small districts hierarchically, check and compare models by predictive accuracy, and verify code by simulation-based calibration. The last day turns posteriors into a replacement plan by its expected loss, the Bayes action, and prices a proposed leak survey by its value of information.",
   "track": "data-science",
   "level": 400,
   "badge": {
@@ -54,7 +54,7 @@
     },
     {
       "id": "LO5",
-      "text": "Decide a replacement plan by expected utility under the posterior and price further data by its value of information, given costs, a capital budget and an offered acoustic leak survey",
+      "text": "Choose a replacement plan as the Bayes action, the plan with the lowest expected loss under the posterior, and price further data by its value of information, given costs, a capital budget and an offered acoustic leak survey",
       "level": "Performance",
       "evidence": "a two-page memo with the plan, its expected loss and a verdict on the survey"
     },
@@ -645,7 +645,7 @@
                 "minutes": 6
               },
               {
-                "text": "Plug-in decisions against expected utility",
+                "text": "Plug-in decisions against the Bayes action",
                 "minutes": 6
               },
               {

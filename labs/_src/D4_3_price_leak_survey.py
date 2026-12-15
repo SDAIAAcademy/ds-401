@@ -5,7 +5,7 @@
 # %% [markdown]
 # # Lab 4.3 · The price of the leak survey
 #
-# Day 4 · Session 3 (What more data is worth) · 25 min.
+# Day 4 · Session 3 (The value of information) · 25 min.
 #
 # The leak detection manager brings an offer: an acoustic leak-detection contractor will listen to every main of a district without sensors for one season and return its true burst-prone rate with about 15% error, for SAR 45,000 a district. Survey all 76 such districts? Some? None? You price the survey by what it could change in the decisions of Lab 4.1, before buying it.
 #

@@ -5,7 +5,7 @@
 # %% [markdown]
 # # Lab 4.1 · Replace, repair or wait
 #
-# Day 4 · Session 1 (Loss, utility and the decision table) · 25 min.
+# Day 4 · Session 1 (Expected loss and the Bayes action) · 25 min.
 #
 # The capital planning lead has costed three actions for every district over a 20-year horizon. You compute the cost of each action in every posterior draw, choose the action with the lowest expected cost for each district, and compare with what a report of point estimates would have recommended.
 #
@@ -17,7 +17,7 @@
 # - [ ] 1 · Load the posterior and the costs (3')
 # - [ ] 2 · The cost of each action in each draw (7')
 # - [ ] 3 · Expected cost and the best action per district (6')
-# - [ ] 4 · Plug-in decisions against expected utility (6')
+# - [ ] 4 · Plug-in decisions against the Bayes action (6')
 # - [ ] 5 · Where the two disagree (3')
 # - [ ] ✱ Stretch · Decide on the 90th percentile of cost instead of the mean, and say who would choose that
 
@@ -133,11 +133,11 @@ print(f"expected saving of the best actions, all districts: SAR {eu['saving'].su
 U.check((eu["best"] == "replace").sum() > 5 and (eu["best"] == "wait").sum() > 50, "a few districts to re-pipe, many to leave")
 
 # %% [markdown]
-# ## 4 · Plug-in decisions against expected utility (6')
+# ## 4 · Plug-in decisions against the Bayes action (6')
 #
 # A report of point estimates gives one rate per district, usually the posterior median. Deciding on it is a plug-in decision.
 #
-# ✏️ **Exercise** · Choose the best action per district from the costs evaluated at the posterior **median** rate, and from the costs at the posterior **mean** rate. Return a dict with the number of districts where each plug-in choice differs from the expected-utility choice.
+# ✏️ **Exercise** · Choose the best action per district from the costs evaluated at the posterior **median** rate, and from the costs at the posterior **mean** rate. Return a dict with the number of districts where each plug-in choice differs from the Bayes action.
 
 # %%
 def plug_in():
@@ -157,22 +157,22 @@ except NotImplementedError:
     pi = {k: np.array(v) for k, v in U.reference("d4_1", "plug_in").items()}
 U.keep("d4_1", "plug_in", {k: list(v) for k, v in pi.items()})
 diff = {k: int((v != eu["best"].to_numpy()).sum()) for k, v in pi.items()}
-print("districts where the plug-in choice differs from expected utility:", diff)
-U.check(diff["median"] > 0 and diff["mean"] == 0, "the median plug-in disagrees with expected utility; the mean plug-in does not")
+print("districts where the plug-in choice differs from the Bayes action:", diff)
+U.check(diff["median"] > 0 and diff["mean"] == 0, "the median plug-in disagrees with the Bayes action; the mean plug-in does not")
 
 # %% [markdown]
 # **Look at** the mean row. Every cost here is a straight line in the rate, so the expected cost is the cost at the mean rate: the mean plug-in gives the same decision. The median does not, because the posterior of a rate is skewed: its median is below its mean. Lab 4.2's budget and Lab 4.3's survey are where the whole distribution matters even with straight-line costs.
 #
 # ## 5 · Where the two disagree (3')
 #
-# ✏️ **Exercise** · Return the districts where the median plug-in and expected utility disagree, with their kind, sensors, both choices and the ratio of posterior mean to median.
+# ✏️ **Exercise** · Return the districts where the median plug-in and the Bayes action disagree, with their kind, sensors, both choices and the ratio of posterior mean to median.
 
 # %%
 def disagreements():
     # BEGIN SOLUTION
     m = pi["median"] != eu["best"].to_numpy()
     return pd.DataFrame({"kind": dist_tbl["kind"].to_numpy()[m], "sensors": dist_tbl["sensors"].to_numpy()[m],
-                         "median_choice": pi["median"][m], "expected_utility": eu["best"].to_numpy()[m],
+                         "median_choice": pi["median"][m], "bayes_action": eu["best"].to_numpy()[m],
                          "mean_over_median": (rate.mean(axis=0) / np.median(rate, axis=0))[m]}, index=np.array(ids)[m])
     # END SOLUTION
 

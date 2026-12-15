@@ -864,7 +864,7 @@
     {
       "id": "q-eu-order",
       "type": "single",
-      "prompt": "You have 2,000 posterior draws of each clinic's demand and a cost for each of three staffing options in each draw. How do you choose an option for a clinic by expected utility?",
+      "prompt": "You have 2,000 posterior draws of each clinic's demand and a cost for each of three staffing options in each draw. How do you find the Bayes action for a clinic, the option with the lowest expected loss?",
       "options": [
         "Average each option's cost over the draws, then choose the option with the lowest average",
         "Choose the best option in each draw, then take the option chosen most often",
@@ -874,7 +874,7 @@
       "correct": [
         0
       ],
-      "explanation": "Expected utility averages the consequence of each action over the posterior, then chooses; a vote over draws ignores how large the losses are.",
+      "explanation": "The Bayes action averages the loss of each action over the posterior, then chooses the lowest; a vote over draws ignores how large the losses are.",
       "misconceptions": [
         "",
         "Counts how often an option wins instead of by how much",
@@ -894,7 +894,7 @@
     {
       "id": "q-plugin-linear",
       "type": "single",
-      "prompt": "Every cost in a decision is a straight line in an uncertain rate. Which plug-in estimate gives the same choice as expected utility?",
+      "prompt": "Every cost in a decision is a straight line in an uncertain rate. Which plug-in estimate gives the same choice as the Bayes action?",
       "options": [
         "The posterior median",
         "The posterior mode",
@@ -909,7 +909,7 @@
         "Thinks the median is the natural summary for every decision",
         "Thinks the most probable value gives the expected cost",
         "",
-        "Confuses a cautious rule with expected utility"
+        "Confuses a cautious rule with the Bayes action"
       ],
       "lo": [
         "LO5"
@@ -1285,22 +1285,22 @@
     {
       "id": "q-hmc-gradient-why",
       "type": "single",
-      "prompt": "A colleague asks why Hamiltonian Monte Carlo needs the gradient of the log posterior, while a random-walk sampler does not. Which answer is correct?",
+      "prompt": "In a fit of the 140-district model, each iteration of Hamiltonian Monte Carlo follows a path of about 20 leapfrog steps of size 0.05, then accepts or rejects the end point; about 80% of end points are accepted. A colleague asks why the sampler does not simply keep every end point. Which answer is correct?",
       "options": [
-        "The gradient steers each path along the posterior, so long moves are still often accepted",
-        "The gradient finds the posterior mode, and the sampler then reports draws from a normal curve around it",
-        "The gradient replaces the warm-up phase, so no step size or path length has to be tuned",
-        "The gradient checks convergence while sampling, so R-hat no longer needs to be computed afterwards"
+        "Rejecting every end point with a lower log posterior makes the chain climb steadily towards the mode",
+        "Leapfrog steps only approximate the exact path, and the accept-or-reject step corrects that error",
+        "The rejected end points are the warm-up draws, which tune the step size and are not samples",
+        "Rejecting about one end point in five thins the chain, so the kept draws are independent"
       ],
       "correct": [
-        0
+        1
       ],
-      "explanation": "Hamiltonian Monte Carlo simulates a particle moving over the negative log posterior; the gradient gives the force. Following it lets the sampler make long moves that stay in regions of high probability.",
+      "explanation": "Leapfrog steps follow the path only approximately, so the end point's energy is slightly off. Accepting it with a probability that depends on that error makes the draws come from the posterior exactly. A sampler must also accept moves to lower density, and warm-up and thinning are separate steps.",
       "misconceptions": [
+        "Confuses sampling with optimisation: a sampler also accepts moves to lower density",
         "",
-        "Confuses sampling with optimisation and a normal approximation",
-        "Thinks gradients remove the need for tuning",
-        "Confuses the sampler's mechanics with its diagnostics"
+        "Confuses the accept-or-reject step with warm-up, whose draws are discarded as tuning",
+        "Confuses rejection with thinning: a rejection repeats the current draw, which adds correlation"
       ],
       "lo": [
         "LO1"

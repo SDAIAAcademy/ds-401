@@ -1426,7 +1426,7 @@
     "kind",
     "sensors",
     "median_choice",
-    "expected_utility",
+    "bayes_action",
     "mean_over_median"
    ],
    "index": [

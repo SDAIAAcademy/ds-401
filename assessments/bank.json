@@ -1285,7 +1285,7 @@
     {
       "id": "q-hmc-gradient-why",
       "type": "single",
-      "prompt": "In a fit of the 140-district model, each iteration of Hamiltonian Monte Carlo follows a path of about 20 leapfrog steps of size 0.05, then accepts or rejects the end point; about 80% of end points are accepted. A colleague asks why the sampler does not simply keep every end point. Which answer is correct?",
+      "prompt": "A sampler for the 140-district model runs basic Hamiltonian Monte Carlo: each iteration follows a path of 20 leapfrog steps of size 0.05, then accepts or rejects the end point; about 80% of end points are accepted. A colleague asks why the sampler does not simply keep every end point. Which answer is correct?",
       "options": [
         "Rejecting every end point with a lower log posterior makes the chain climb steadily towards the mode",
         "Leapfrog steps only approximate the exact path, and the accept-or-reject step corrects that error",

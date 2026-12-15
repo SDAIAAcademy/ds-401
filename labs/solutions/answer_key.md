@@ -30,6 +30,22 @@ Everything in `labs/data/` is synthetic, written by `labs/prepare_data.py` with 
 | A seeded coding error | `colleague_model` in Lab 3.3: `dist.Normal(0.3, 0.2 ** 2)` for β, a variance where the scale belongs | Lab 3.3 | β: 69% of ranks in the outer fifth (expected 20%), p &lt; 0.001; α: 33%, p = 0.09 (pulled by β); fixed model: p = 0.44 and 0.66 |
 | Six flaws in the consultant's analysis | `data/review/consultant_analysis.md` | Lab 4.4 | see below |
 
+## What participants see in full mode
+
+The labs run in full mode unless `DS401_QUICK=1` (1,000 warm-up and 1,000 draws per chain instead of 500, more simulations). A full run of every lab passed all its checks. Most numbers differ from the quick-mode values above only by simulation noise; counts that grow with the number of draws do not:
+
+| Lab | Quick mode (above and on the slides) | Full mode |
+|---|---|---|
+| 1.2 | N(0, 10): 37% of district-years above 500 | 38%; weakly informative prior: 74% of network totals plausible |
+| 2.1 | τ 0.56; shrinkage 0.55, 0.12, 0.04 by kind; correlation with log bursts -0.94 | τ 0.562; 0.55, 0.13, 0.04; -0.96 |
+| 2.3 | 59 divergences in the centred model; target_accept 0.99: 0 divergences | 108 divergences, all at small τ; target_accept 0.99: 3 divergences, R-hat 1.096 |
+| 3.2 | elpd difference 110; D017 2023 k = 0.84; stretch: 43 and 59 districts above 0.7 | 112; k = 0.91; 36 and 62 |
+| 3.3 | β 69% of ranks in the outer fifth; α 33% | the same (the calibration uses 100 simulations in both modes) |
+| 3.4 | largest prior shift at most 0.03 posterior sd (slide `sensitivity-in-memo`) | 0.029; τ 0.31 to 0.32 across the three priors on τ |
+| 4.3 | EVSI SAR 1.81 million; targeted survey EVSI 1.21 million | 1.80 million; 1.18 million for SAR 0.72 million (net 0.46) |
+
+Labs 1.4, 4.1, 4.2 and 4.4 read supplied fits or the supplied posterior and give the same numbers in both modes.
+
 ## Day 4
 
 Costs (`data/costs.json`, synthetic): SAR 80,000 per burst; 20-year horizon; repair SAR 40,000 per km, 30% fewer bursts for 10 years; replace SAR 400,000 per km, 90% fewer for 20 years; capital budget SAR 40 million; survey SAR 45,000 per district, 15% error on the log rate.

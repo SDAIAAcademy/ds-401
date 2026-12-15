@@ -173,7 +173,7 @@ Lab 2.1 · 25 min
 
 Fit the three models, plot how far each district’s estimate moves, and test whether partial pooling pulls rural districts towards the urban average.
 
-[D2_1_fit_all_three.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D2_1_fit_all_three.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D2_1_fit_all_three.ipynb)
 
 - [ ] Three models from one function (5 min)
 - [ ] Fit no, complete and partial pooling (6 min)
@@ -261,7 +261,7 @@ Lab 2.2 · 25 min
 
 Add pipe material and age to the hierarchical model and compare the spread between districts and the rural shrinkage with Lab 2.1.
 
-[D2_2_add_pipe_material.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D2_2_add_pipe_material.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D2_2_add_pipe_material.ipynb)
 
 - [ ] District-level predictors in the mean (6 min)
 - [ ] Fit and diagnose (5 min)
@@ -362,7 +362,7 @@ Lab 2.3 · 25 min
 
 Reproduce the divergences of the centred model on the small districts, locate them in the funnel, and repair the model by non-centred parameterisation.
 
-[D2_3_repair_divergent_model.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D2_3_repair_divergent_model.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D2_3_repair_divergent_model.ipynb)
 
 - [ ] Reproduce the divergences (5 min)
 - [ ] Where they sit: the spread against one district (5 min)
@@ -457,7 +457,7 @@ Lab 2.4 · 25 min
 
 Add a reporting-rate term with an audit-based prior for districts without sensors and compare their corrected rates with the uncorrected ones.
 
-[D2_4_add_reporting_rate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D2_4_add_reporting_rate.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D2_4_add_reporting_rate.ipynb)
 
 - [ ] Reported bursts with and without sensors (4 min)
 - [ ] The audit prior on the reporting share (5 min)

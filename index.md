@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ds-401/slides/day1.md
   - Write a generative model of burst counts with network length as exposure
   - Compute a posterior on a grid from a prior and a likelihood
   - Explain why the posterior of a small district leans on its prior
-  - [Lab 1.1: Simulate and recover a burst rate (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D1_1_simulate_burst_counts.ipynb)
+  - [Lab 1.1: Simulate and recover a burst rate](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D1_1_simulate_burst_counts.ipynb)
 - **Session 2: Priors you can defend**
   - Translate a prior on a log scale into the units the engineers use
   - Run a prior predictive simulation for every district
   - Write a reason for each prior a model carries
-  - [Lab 1.2: Prior predictive checks (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D1_2_run_prior_predictive.ipynb)
+  - [Lab 1.2: Prior predictive checks](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D1_2_run_prior_predictive.ipynb)
 - **Session 3: Fitting with Hamiltonian Monte Carlo**
   - Explain how Hamiltonian Monte Carlo uses the gradient of the log posterior
   - Write a Poisson model with an offset in a probabilistic programming language
   - Report rate ratios with posterior intervals
-  - [Lab 1.3: A Poisson model with an offset (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D1_3_fit_poisson_model.ipynb)
+  - [Lab 1.3: A Poisson model with an offset](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D1_3_fit_poisson_model.ipynb)
 - **Session 4: Reading the computation**
   - Read R-hat, bulk and tail effective sample size and divergences
   - Tell an efficiency warning from a validity failure
   - Judge when approximate inference is good enough for a question
-  - [Lab 1.4: Four fits, two untrustworthy (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D1_4_flag_two_untrustworthy.ipynb)
+  - [Lab 1.4: Four fits, two untrustworthy](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D1_4_flag_two_untrustworthy.ipynb)
 
 ### Day 2: Pooling across districts
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ds-401/slides/day2.md
   - Fit no-pooling, complete-pooling and partial-pooling models of the same counts
   - Compute a district’s shrinkage from its data and the spread between districts
   - Check whether pooling pulls one group of districts towards another’s average
-  - [Lab 2.1: Three poolings and the rural districts (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D2_1_fit_all_three.ipynb)
+  - [Lab 2.1: Three poolings and the rural districts](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D2_1_fit_all_three.ipynb)
 - **Session 2: Group-level predictors**
   - Add district-level predictors to the mean of a hierarchical model
   - Compare the between-district spread before and after
   - Explain why predictors change who is shrunk towards what
-  - [Lab 2.2: Material and age at the district level (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D2_2_add_pipe_material.ipynb)
+  - [Lab 2.2: Material and age at the district level](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D2_2_add_pipe_material.ipynb)
 - **Session 3: The funnel and non-centred models**
   - Recognise the funnel geometry behind divergences in a hierarchical model
   - Rewrite a centred model in non-centred form
   - Show that the repaired model gives a trustworthy answer
-  - [Lab 2.3: Repair a divergent model (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D2_3_repair_divergent_model.ipynb)
+  - [Lab 2.3: Repair a divergent model](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D2_3_repair_divergent_model.ipynb)
 - **Session 4: Under-reporting as measurement error**
   - Write reported counts as true counts thinned by a reporting share
   - Use an audit to set an informative prior on what the data cannot identify
   - Report corrected rates for districts without sensors with their wider uncertainty
-  - [Lab 2.4: A reporting rate for districts without sensors (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D2_4_add_reporting_rate.ipynb)
+  - [Lab 2.4: A reporting rate for districts without sensors](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D2_4_add_reporting_rate.ipynb)
 
 ### Day 3: Is the model good enough
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ds-401/slides/day3.md
   - Simulate replicated data from a fitted model
   - Choose test statistics that target the decision, such as the share of zeros
   - Replace a model whose checks fail and check the replacement
-  - [Lab 3.1: Zeros and dispersion (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D3_1_expose_poisson_misfit.ipynb)
+  - [Lab 3.1: Zeros and dispersion](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D3_1_expose_poisson_misfit.ipynb)
 - **Session 2: Comparing models by predictive accuracy**
   - Estimate expected log predictive density by Pareto-smoothed importance sampling
   - Compare models by the difference and its standard error, not by the ranking alone
   - Find influential observations from Pareto k and decide what to do about them
-  - [Lab 3.2: Three models by leave-one-out (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D3_2_compare_three_models.ipynb)
+  - [Lab 3.2: Three models by leave-one-out](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D3_2_compare_three_models.ipynb)
 - **Session 3: Is the code right**
   - Recover known parameters from data simulated by the model
   - Run a short simulation-based calibration and read its rank histograms
   - Locate and fix an implementation error from the parameter that fails
-  - [Lab 3.3: Simulation-based calibration (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D3_3_locate_seeded_error.ipynb)
+  - [Lab 3.3: Simulation-based calibration](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D3_3_locate_seeded_error.ipynb)
 - **Session 4: How much the priors matter**
   - Run a power-scaling sensitivity diagnostic
   - Refit with alternative priors that someone could defend
   - Summarise what changes for the decision and what does not
-  - [Lab 3.4: Prior sensitivity (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D3_4_run_prior_sensitivity.ipynb)
+  - [Lab 3.4: Prior sensitivity](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D3_4_run_prior_sensitivity.ipynb)
 
 ### Day 4: Bayesian decisions: expected loss and the value of information
 
@@ -110,22 +110,22 @@ Slides: https://sdaiaacademy.github.io/ds-401/slides/day4.md
   - Write a decision table of actions, costs and consequences
   - Find the Bayes action by averaging each action’s loss over posterior draws
   - Show where a decision on the posterior mean differs from one on the whole posterior
-  - [Lab 4.1: Replace, repair or wait (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_1_compute_expected_utility.ipynb)
+  - [Lab 4.1: Replace, repair or wait](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_1_compute_expected_utility.ipynb)
 - **Session 2: Rankings and the optimiser’s curse**
   - Compute each district’s probability of being among the worst from posterior draws
   - Compare what a plan promises with what the posterior expects it to deliver
   - Report avoided bursts with an interval, and who carries the remaining risk
-  - [Lab 4.2: Which districts are worst, and what a plan promises (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_2_choose_districts_re.ipynb)
+  - [Lab 4.2: Which districts are worst, and what a plan promises](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_2_choose_districts_re.ipynb)
 - **Session 3: The value of information**
   - Compute the expected value of perfect information for a decision
   - Compute the expected value of a survey by preposterior simulation
   - Give a verdict on an offer of data by comparing its value with its price
-  - [Lab 4.3: The price of the leak survey (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_3_price_leak_survey.ipynb)
+  - [Lab 4.3: The price of the leak survey](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_3_price_leak_survey.ipynb)
 - **Session 4: Reviewing a Bayesian analysis**
   - Review an analysis against a checklist of priors, computation, checking and reporting
   - Rank flaws by their effect on the decision
   - Choose and scope a capstone brief
-  - [Lab 4.4: Review an analysis, choose a brief (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_4_review_supplied_analysis.ipynb)
+  - [Lab 4.4: Review an analysis, choose a brief](https://colab.research.google.com/github/SDAIAAcademy/ds-401/blob/main/labs/D4_4_review_supplied_analysis.ipynb)
 
 ### Capstone: Capstone project presentations
 
@@ -207,4 +207,4 @@ A Bayesian model and decision memo for one of three synthetic briefs (water loss
 
 SDAIA Academy · Data Science Track · Bayesian Modelling and Decisions under Uncertainty
 
-Course version 2027.2.0 · engine 1.0.4 · built 2026-12-15 · commit e2dda11
+Course version 2027.2.0 · engine 1.0.5 · built 2026-12-15 · commit e2dda11

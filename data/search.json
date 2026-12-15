@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.4",
+  "engine": "1.0.5",
   "build": {
     "at": "2026-12-15T10:25:03Z",
     "version": "2027.2.0",
@@ -132,7 +132,7 @@
       "n": 14,
       "session": 1,
       "title": "Simulate and recover a burst rate",
-      "text": "Lab 1.1 · 25 min Simulate and recover a burst rate Simulate burst counts from a rate you choose, recover it on a grid, then compare the posteriors of a small and a large district. D1_1_simulate_burst_counts.ipynb The generative story as a simulator 6 min The log likelihood on a grid of rates 5 min Prior times likelihood: the grid posterior 5 min A small district and a large one 6 min Where the grid stops working 3 min ✱ Stretch: Simulate with year-to-year variation and see the grid posterior become too sure",
+      "text": "Lab 1.1 · 25 min Simulate and recover a burst rate Simulate burst counts from a rate you choose, recover it on a grid, then compare the posteriors of a small and a large district. Open in Colab The generative story as a simulator 6 min The log likelihood on a grid of rates 5 min Prior times likelihood: the grid posterior 5 min A small district and a large one 6 min Where the grid stops working 3 min ✱ Stretch: Simulate with year-to-year variation and see the grid posterior become too sure",
       "href": "../slides/day1.html#lab-1-1"
     },
     {
@@ -213,7 +213,7 @@
       "n": 23,
       "session": 2,
       "title": "Prior predictive checks",
-      "text": "Lab 1.2 · 25 min Prior predictive checks Simulate a year of bursts in all 140 districts from three candidate priors, compare with the engineers’ statements, keep one and reject two with reasons. D1_2_run_prior_predictive.ipynb Three priors in bursts per km-year 5 min Simulate a year in every district from each prior 6 min Compare with what the engineers know 5 min Keep one prior, reject two, with a reason each 5 min The prior of the age effect 4 min ✱ Stretch: Prior predictive share of district-years without a burst",
+      "text": "Lab 1.2 · 25 min Prior predictive checks Simulate a year of bursts in all 140 districts from three candidate priors, compare with the engineers’ statements, keep one and reject two with reasons. Open in Colab Three priors in bursts per km-year 5 min Simulate a year in every district from each prior 6 min Compare with what the engineers know 5 min Keep one prior, reject two, with a reason each 5 min The prior of the age effect 4 min ✱ Stretch: Prior predictive share of district-years without a burst",
       "href": "../slides/day1.html#lab-1-2"
     },
     {
@@ -294,7 +294,7 @@
       "n": 32,
       "session": 3,
       "title": "A Poisson model with an offset",
-      "text": "Lab 1.3 · 25 min A Poisson model with an offset Write the burst model with network length as exposure in NumPyro, run four chains, and read material and age effects as rate ratios with intervals. D1_3_fit_poisson_model.ipynb Write the model 8 min Run four chains 4 min Rate ratios with intervals 6 min Against the generating values 3 min Expected bursts next year for two districts 4 min ✱ Stretch: Remove the offset and see what the model then says",
+      "text": "Lab 1.3 · 25 min A Poisson model with an offset Write the burst model with network length as exposure in NumPyro, run four chains, and read material and age effects as rate ratios with intervals. Open in Colab Write the model 8 min Run four chains 4 min Rate ratios with intervals 6 min Against the generating values 3 min Expected bursts next year for two districts 4 min ✱ Stretch: Remove the offset and see what the model then says",
       "href": "../slides/day1.html#lab-1-3"
     },
     {
@@ -375,7 +375,7 @@
       "n": 41,
       "session": 4,
       "title": "Four fits, two untrustworthy",
-      "text": "Lab 1.4 · 25 min Four fits, two untrustworthy Compute the diagnostics of four supplied fits, flag the two that cannot be trusted and write the reason for each verdict. D1_4_flag_two_untrustworthy.ipynb Load the fits and read the run log 3 min R-hat and effective sample sizes 6 min Divergences, tree depth and energy 6 min Rank plots of the two suspects 5 min A verdict per fit, with its reason 5 min ✱ Stretch: Fit Lab 1.3’s model with a variational approximation and compare the intervals with NUTS",
+      "text": "Lab 1.4 · 25 min Four fits, two untrustworthy Compute the diagnostics of four supplied fits, flag the two that cannot be trusted and write the reason for each verdict. Open in Colab Load the fits and read the run log 3 min R-hat and effective sample sizes 6 min Divergences, tree depth and energy 6 min Rank plots of the two suspects 5 min A verdict per fit, with its reason 5 min ✱ Stretch: Fit Lab 1.3’s model with a variational approximation and compare the intervals with NUTS",
       "href": "../slides/day1.html#lab-1-4"
     },
     {
@@ -528,7 +528,7 @@
       "n": 15,
       "session": 1,
       "title": "Three poolings and the rural districts",
-      "text": "Lab 2.1 · 25 min Three poolings and the rural districts Fit the three models, plot how far each district’s estimate moves, and test whether partial pooling pulls rural districts towards the urban average. D2_1_fit_all_three.ipynb Three models from one function 5 min Fit no, complete and partial pooling 6 min The shrinkage plot 5 min Are rural districts pulled towards the urban average? 6 min A defence of the pooling in three sentences 3 min ✱ Stretch: Plot shrinkage against each district’s number of recorded bursts",
+      "text": "Lab 2.1 · 25 min Three poolings and the rural districts Fit the three models, plot how far each district’s estimate moves, and test whether partial pooling pulls rural districts towards the urban average. Open in Colab Three models from one function 5 min Fit no, complete and partial pooling 6 min The shrinkage plot 5 min Are rural districts pulled towards the urban average? 6 min A defence of the pooling in three sentences 3 min ✱ Stretch: Plot shrinkage against each district’s number of recorded bursts",
       "href": "../slides/day2.html#lab-2-1"
     },
     {
@@ -600,7 +600,7 @@
       "n": 23,
       "session": 2,
       "title": "Material and age at the district level",
-      "text": "Lab 2.2 · 25 min Material and age at the district level Add pipe material and age to the hierarchical model and compare the spread between districts and the rural shrinkage with Lab 2.1. D2_2_add_pipe_material.ipynb District-level predictors in the mean 6 min Fit and diagnose 5 min The spread between districts, before and after 4 min The rural districts again 6 min What the predictors explain 4 min ✱ Stretch: Add the district kind as a predictor and discuss what it stands for",
+      "text": "Lab 2.2 · 25 min Material and age at the district level Add pipe material and age to the hierarchical model and compare the spread between districts and the rural shrinkage with Lab 2.1. Open in Colab District-level predictors in the mean 6 min Fit and diagnose 5 min The spread between districts, before and after 4 min The rural districts again 6 min What the predictors explain 4 min ✱ Stretch: Add the district kind as a predictor and discuss what it stands for",
       "href": "../slides/day2.html#lab-2-2"
     },
     {
@@ -681,7 +681,7 @@
       "n": 32,
       "session": 3,
       "title": "Repair a divergent model",
-      "text": "Lab 2.3 · 25 min Repair a divergent model Reproduce the divergences of the centred model on the small districts, locate them in the funnel, and repair the model by non-centred parameterisation. D2_3_repair_divergent_model.ipynb Reproduce the divergences 5 min Where they sit: the spread against one district 5 min Write the non-centred model 7 min Refit and compare the diagnostics 5 min The same answer, now trustworthy? 3 min ✱ Stretch: Raise the target acceptance rate of the centred model instead, and compare",
+      "text": "Lab 2.3 · 25 min Repair a divergent model Reproduce the divergences of the centred model on the small districts, locate them in the funnel, and repair the model by non-centred parameterisation. Open in Colab Reproduce the divergences 5 min Where they sit: the spread against one district 5 min Write the non-centred model 7 min Refit and compare the diagnostics 5 min The same answer, now trustworthy? 3 min ✱ Stretch: Raise the target acceptance rate of the centred model instead, and compare",
       "href": "../slides/day2.html#lab-2-3"
     },
     {
@@ -753,7 +753,7 @@
       "n": 40,
       "session": 4,
       "title": "A reporting rate for districts without sensors",
-      "text": "Lab 2.4 · 25 min A reporting rate for districts without sensors Add a reporting-rate term with an audit-based prior for districts without sensors and compare their corrected rates with the uncorrected ones. D2_4_add_reporting_rate.ipynb Reported bursts with and without sensors 4 min The audit prior on the reporting share 5 min Add the reporting term 7 min Corrected rates for districts without sensors 6 min What the data cannot tell apart 3 min ✱ Stretch: Change the audit prior and watch the corrected rates follow it",
+      "text": "Lab 2.4 · 25 min A reporting rate for districts without sensors Add a reporting-rate term with an audit-based prior for districts without sensors and compare their corrected rates with the uncorrected ones. Open in Colab Reported bursts with and without sensors 4 min The audit prior on the reporting share 5 min Add the reporting term 7 min Corrected rates for districts without sensors 6 min What the data cannot tell apart 3 min ✱ Stretch: Change the audit prior and watch the corrected rates follow it",
       "href": "../slides/day2.html#lab-2-4"
     },
     {
@@ -879,7 +879,7 @@
       "n": 12,
       "session": 1,
       "title": "Zeros and dispersion",
-      "text": "Lab 3.1 · 25 min Zeros and dispersion Expose the Poisson model’s misfit on district-years without a burst and on dispersion, then fit a negative binomial and check it the same way. D3_1_expose_poisson_misfit.ipynb Replicated data from the Poisson model 6 min Share of zeros and dispersion 6 min Fit a negative binomial 6 min The same checks for the negative binomial 5 min A verdict in two sentences 2 min ✱ Stretch: Draw a rootogram of both models",
+      "text": "Lab 3.1 · 25 min Zeros and dispersion Expose the Poisson model’s misfit on district-years without a burst and on dispersion, then fit a negative binomial and check it the same way. Open in Colab Replicated data from the Poisson model 6 min Share of zeros and dispersion 6 min Fit a negative binomial 6 min The same checks for the negative binomial 5 min A verdict in two sentences 2 min ✱ Stretch: Draw a rootogram of both models",
       "href": "../slides/day3.html#lab-3-1"
     },
     {
@@ -960,7 +960,7 @@
       "n": 21,
       "session": 2,
       "title": "Three models by leave-one-out",
-      "text": "Lab 3.2 · 25 min Three models by leave-one-out Compare three candidate models by approximate leave-one-out, inspect the influential district-years, and choose one for the decision. D3_2_compare_three_models.ipynb Three candidates and their log likelihoods 5 min Approximate leave-one-out for each 5 min The difference and its standard error 5 min Pareto k: the influential district-years 6 min Choose a model for the decision 4 min ✱ Stretch: Leave out whole districts instead of district-years",
+      "text": "Lab 3.2 · 25 min Three models by leave-one-out Compare three candidate models by approximate leave-one-out, inspect the influential district-years, and choose one for the decision. Open in Colab Three candidates and their log likelihoods 5 min Approximate leave-one-out for each 5 min The difference and its standard error 5 min Pareto k: the influential district-years 6 min Choose a model for the decision 4 min ✱ Stretch: Leave out whole districts instead of district-years",
       "href": "../slides/day3.html#lab-3-2"
     },
     {
@@ -1041,7 +1041,7 @@
       "n": 30,
       "session": 3,
       "title": "Simulation-based calibration",
-      "text": "Lab 3.3 · 25 min Simulation-based calibration Run a short simulation-based calibration of a supplied model, locate its seeded coding error from the ranks, fix it and show the corrected model passes. D3_3_locate_seeded_error.ipynb Parameter recovery on one dataset 5 min The calibration loop 8 min Ranks for each parameter 5 min Find and fix the line 4 min Calibrate again 3 min ✱ Stretch: Calibrate a derived quantity: the rate of a district whose pipes average 40 years",
+      "text": "Lab 3.3 · 25 min Simulation-based calibration Run a short simulation-based calibration of a supplied model, locate its seeded coding error from the ranks, fix it and show the corrected model passes. Open in Colab Parameter recovery on one dataset 5 min The calibration loop 8 min Ranks for each parameter 5 min Find and fix the line 4 min Calibrate again 3 min ✱ Stretch: Calibrate a derived quantity: the rate of a district whose pipes average 40 years",
       "href": "../slides/day3.html#lab-3-3"
     },
     {
@@ -1113,7 +1113,7 @@
       "n": 38,
       "session": 4,
       "title": "Prior sensitivity",
-      "text": "Lab 3.4 · 25 min Prior sensitivity Run a power-scaling diagnostic, refit with two other priors on the district spread, and summarise what changes for the rural rates and the ranking of districts. D3_4_run_prior_sensitivity.ipynb The base fit and the power-scaling diagnostic 6 min Two alternative priors on the spread 7 min What changes: spread, rural rates, top 15 7 min A summary for the director 5 min ✱ Stretch: Do the same for the prior on the negative binomial shape",
+      "text": "Lab 3.4 · 25 min Prior sensitivity Run a power-scaling diagnostic, refit with two other priors on the district spread, and summarise what changes for the rural rates and the ranking of districts. Open in Colab The base fit and the power-scaling diagnostic 6 min Two alternative priors on the spread 7 min What changes: spread, rural rates, top 15 7 min A summary for the director 5 min ✱ Stretch: Do the same for the prior on the negative binomial shape",
       "href": "../slides/day3.html#lab-3-4"
     },
     {
@@ -1239,7 +1239,7 @@
       "n": 12,
       "session": 1,
       "title": "Replace, repair or wait",
-      "text": "Lab 4.1 · 25 min Replace, repair or wait Compute the expected 20-year cost of replacing, repairing or waiting for every district over the supplied posterior and compare with decisions made on the posterior mean. D4_1_compute_expected_utility.ipynb Load the posterior and the costs 3 min The cost of each action in each draw 7 min Expected cost and the best action per district 6 min Plug-in decisions against the Bayes action 6 min Where the two disagree 3 min ✱ Stretch: Decide on the 90th percentile of cost instead of the mean, and say who would choose that",
+      "text": "Lab 4.1 · 25 min Replace, repair or wait Compute the expected 20-year cost of replacing, repairing or waiting for every district over the supplied posterior and compare with decisions made on the posterior mean. Open in Colab Load the posterior and the costs 3 min The cost of each action in each draw 7 min Expected cost and the best action per district 6 min Plug-in decisions against the Bayes action 6 min Where the two disagree 3 min ✱ Stretch: Decide on the 90th percentile of cost instead of the mean, and say who would choose that",
       "href": "../slides/day4.html#lab-4-1"
     },
     {
@@ -1329,7 +1329,7 @@
       "n": 22,
       "session": 2,
       "title": "Which districts are worst, and what a plan promises",
-      "text": "Lab 4.2 · 25 min Which districts are worst, and what a plan promises Rank districts by their probability of being among the 10 worst, build plans on raw rates and on the posterior with the same simple budget cut-off, and compare each plan’s promise with what it delivers. D4_2_choose_districts_re.ipynb Raw rates and the posterior’s ranks 5 min The probability of being among the 10 worst 4 min Two plans for one budget 6 min What each plan promises and what it delivers 6 min Who carries the remaining risk 4 min ✱ Stretch: Correct the raw rates for under-reporting and check whether the curse goes away",
+      "text": "Lab 4.2 · 25 min Which districts are worst, and what a plan promises Rank districts by their probability of being among the 10 worst, build plans on raw rates and on the posterior with the same simple budget cut-off, and compare each plan’s promise with what it delivers. Open in Colab Raw rates and the posterior’s ranks 5 min The probability of being among the 10 worst 4 min Two plans for one budget 6 min What each plan promises and what it delivers 6 min Who carries the remaining risk 4 min ✱ Stretch: Correct the raw rates for under-reporting and check whether the curse goes away",
       "href": "../slides/day4.html#lab-4-2"
     },
     {
@@ -1428,7 +1428,7 @@
       "n": 33,
       "session": 3,
       "title": "The price of the leak survey",
-      "text": "Lab 4.3 · 25 min The price of the leak survey Price the acoustic leak survey offered for districts without sensors by its value of information and give a verdict on the offer. D4_3_price_leak_survey.ipynb The districts the survey covers 3 min Perfect information, district by district 6 min Simulate the survey before buying it 8 min The survey’s value against its price 5 min The verdict 3 min ✱ Stretch: Buy the survey only where its value exceeds its price, and price that smaller offer",
+      "text": "Lab 4.3 · 25 min The price of the leak survey Price the acoustic leak survey offered for districts without sensors by its value of information and give a verdict on the offer. Open in Colab The districts the survey covers 3 min Perfect information, district by district 6 min Simulate the survey before buying it 8 min The survey’s value against its price 5 min The verdict 3 min ✱ Stretch: Buy the survey only where its value exceeds its price, and price that smaller offer",
       "href": "../slides/day4.html#lab-4-3"
     },
     {
@@ -1509,7 +1509,7 @@
       "n": 42,
       "session": 4,
       "title": "Review an analysis, choose a brief",
-      "text": "Lab 4.4 · 25 min Review an analysis, choose a brief Review a consultant’s Bayesian analysis of the water authority’s bursts by checklist, rank the flaws you find by their effect on the decision, and choose your capstone brief. D4_4_review_supplied_analysis.ipynb Read the analysis 6 min The checklist, item by item 8 min Rank the flaws by their effect on the decision 6 min Choose your capstone brief 5 min ✱ Stretch: Rerun one of the consultant’s claims and show the number changes",
+      "text": "Lab 4.4 · 25 min Review an analysis, choose a brief Review a consultant’s Bayesian analysis of the water authority’s bursts by checklist, rank the flaws you find by their effect on the decision, and choose your capstone brief. Open in Colab Read the analysis 6 min The checklist, item by item 8 min Rank the flaws by their effect on the decision 6 min Choose your capstone brief 5 min ✱ Stretch: Rerun one of the consultant’s claims and show the number changes",
       "href": "../slides/day4.html#lab-4-4"
     },
     {

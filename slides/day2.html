@@ -266,7 +266,7 @@ eta = mu + tau * z             # district effect around it</code></pre>
       <text x="420" y="255" font-size="16" fill="#e4572e">divergences in the neck</text>
       <text x="420" y="70" font-size="16" fill="currentColor">wide mouth: large τ</text>
     </svg>
-    <div class="caption">Sketch. In Lab 2.3's run, every one of the centred model's 59 divergences had τ below its median.</div>
+    <div class="caption">Sketch. In Lab 2.3's quick run, every one of the centred model's 59 divergences had τ below its median; in full mode, all 108.</div>
   </div>
   <aside class="notes"><p>The step size tuned in warm-up suits the wide mouth, where most of the volume is; in the neck it is far too large, the path's energy blows up, and the sampler reports a divergence and never explores the neck. Small τ is exactly the region that says "these districts are alike": missing it overstates the spread.</p><p>Sources: Betancourt and Girolami (2013), Hamiltonian Monte Carlo for Hierarchical Models.</p></aside>
 </section>
@@ -320,7 +320,7 @@ eta = deterministic("eta", mu + tau * z)</code></pre>
       <li>Change the geometry; do not only shrink the step.</li>
     </ul>
   </div>
-  <aside class="notes"><p>From the course's quick run, 47 seconds against about 20 for the non-centred fit. Some tutorials present target_accept as the fix for divergences. It is a fix only when the divergences are few and the geometry is mild.</p></aside>
+  <aside class="notes"><p>From the course's quick run, 47 seconds against about 20 for the non-centred fit. In full mode (1,000 draws a chain instead of 500): 3 divergences, R-hat 1.096 and τ from 0.052, the same lesson. Some tutorials present target_accept as the fix for divergences. It is a fix only when the divergences are few and the geometry is mild.</p></aside>
 </section>
 
 <section class="slide" id="when-centred" data-label="When centred" data-lo="LO2">
@@ -328,7 +328,7 @@ eta = deterministic("eta", mu + tau * z)</code></pre>
   <h2>With strong data in every group, the centred form can be the better one</h2>
   <div class="cols cols-2">
     <div class="card c-teal flat"><h4>All 140 districts, centred</h4><p class="small mb0">No divergence, bulk ESS above 1,000 in Lab 2.1: large districts pin their own effects, so there is no funnel.</p></div>
-    <div class="card c-coral flat"><h4>49 small districts, centred</h4><p class="small mb0">59 divergences: little data per district, the prior's funnel dominates.</p></div>
+    <div class="card c-coral flat"><h4>49 small districts, centred</h4><p class="small mb0">59 divergences in the quick run: little data per district, the prior's funnel dominates.</p></div>
   </div>
   <div class="callout tip small mt"><b>Choose the form by the data, then check.</b> The diagnostics, not a habit, decide.</div>
   <aside class="notes"><p>When every group has a lot of data, the non-centred form can show the opposite geometry and sample worse. The course defaults to non-centred because the water authority's districts are mostly thin, and checks every fit.</p></aside>

@@ -206,11 +206,11 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
   <table class="t small">
     <tr><th>The question</th><th>Leave out</th><th>Tool</th></tr>
     <tr><td>Next year of a known district</td><td>one district-year</td><td>PSIS-LOO; refit the few points above 0.7</td></tr>
-    <tr><td>A district the model has not seen</td><td>a whole district</td><td>K-fold by district: under PSIS, 43 to 59 districts exceed 0.7</td></tr>
+    <tr><td>A district the model has not seen</td><td>a whole district</td><td>K-fold by district: under PSIS, dozens of districts exceed 0.7</td></tr>
     <tr><td>A region added next year</td><td>a group of districts</td><td>K-fold by group</td></tr>
   </table>
   <p class="small mt">Day 4 decides for known districts, so leaving out district-years is the right contest here.</p>
-  <aside class="notes"><p>The 43 to 59 come from Lab 3.2's stretch under the two hierarchies. K-fold with 10 folds costs 10 fits instead of one; for a decision about districts never seen it is the honest price. The choice of unit is part of the model comparison, and the capstone README states it.</p></aside>
+  <aside class="notes"><p>Lab 3.2's stretch under the two hierarchies: 43 and 59 districts in the quick run, 36 and 62 in full mode. The count moves with the run; the conclusion does not. K-fold with 10 folds costs 10 fits instead of one; for a decision about districts never seen it is the honest price. The choice of unit is part of the model comparison, and the capstone README states it.</p></aside>
 </section>
 
 <section class="slide" id="check-loo" data-lo="LO3">

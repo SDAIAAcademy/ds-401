@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Choose test statistics that target the decision, such as the share of zeros
 - Replace a model whose checks fail and check the replacement
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#ppc-idea] A model that fits should be able to produce data like yours
 
 *Posterior predictive checks*
@@ -152,6 +154,8 @@ Expose the Poisson model’s misfit on district-years without a burst and on dis
 - Estimate expected log predictive density by Pareto-smoothed importance sampling
 - Compare models by the difference and its standard error, not by the ranking alone
 - Find influential observations from Pareto k and decide what to do about them
+
+Course map: Day 3 of 4, session 2 of 4
 
 #### [day3#loo-idea] Score each model on the district-years it did not see
 
@@ -255,6 +259,8 @@ Compare three candidate models by approximate leave-one-out, inspect the influen
 - Run a short simulation-based calibration and read its rank histograms
 - Locate and fix an implementation error from the parameter that fails
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#one-run-proves-little] One successful recovery proves little
 
 *Is the code right*
@@ -357,6 +363,8 @@ Run a short simulation-based calibration of a supplied model, locate its seeded 
 - Run a power-scaling sensitivity diagnostic
 - Refit with alternative priors that someone could defend
 - Summarise what changes for the decision and what does not
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#power-scaling] Make the priors a little weaker and a little stronger, and see what moves
 

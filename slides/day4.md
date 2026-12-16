@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Find the Bayes action by averaging each action’s loss over posterior draws
 - Show where a decision on the posterior mean differs from one on the whole posterior
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#recall-ev] Expected value over a few scenarios becomes expected loss over the posterior
 
 *Recall from DS-201*
@@ -162,6 +164,8 @@ Compute the expected 20-year cost of replacing, repairing or waiting for every d
 - Compute each district’s probability of being among the worst from posterior draws
 - Compare what a plan promises with what the posterior expects it to deliver
 - Report avoided bursts with an interval, and who carries the remaining risk
+
+Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#rank-every-draw] A ranking is a quantity like any other: compute it in every draw
 
@@ -278,6 +282,8 @@ Rank districts by their probability of being among the 10 worst, build plans on 
 - Compute the expected value of perfect information for a decision
 - Compute the expected value of a survey by preposterior simulation
 - Give a verdict on an offer of data by comparing its value with its price
+
+Course map: Day 4 of 4, session 3 of 4
 
 #### [day4#voi-idea] Information is worth what it would change in the decision
 
@@ -406,6 +412,8 @@ Price the acoustic leak survey offered for districts without sensors by its valu
 - Review an analysis against a checklist of priors, computation, checking and reporting
 - Rank flaws by their effect on the decision
 - Choose and scope a capstone brief
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#review-checklist] Six questions, in the order of the workflow
 

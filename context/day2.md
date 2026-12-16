@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Compute a district’s shrinkage from its data and the spread between districts
 - Check whether pooling pulls one group of districts towards another’s average
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#recall-clustered] DS-301 corrected the standard errors for grouping; today we model the groups
 
 *Recall from DS-301*
@@ -192,6 +194,8 @@ Fit the three models, plot how far each district’s estimate moves, and test wh
 - Compare the between-district spread before and after
 - Explain why predictors change who is shrunk towards what
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#shrink-to-prediction] Shrink each district towards what its pipes predict, not towards the average
 
 *Group-level predictors*
@@ -279,6 +283,8 @@ Add pipe material and age to the hierarchical model and compare the spread betwe
 - Recognise the funnel geometry behind divergences in a hierarchical model
 - Rewrite a centred model in non-centred form
 - Show that the repaired model gives a trustworthy answer
+
+Course map: Day 2 of 4, session 3 of 4
 
 #### [day2#the-funnel] When τ is small, every district effect must squeeze into a narrow neck
 
@@ -380,6 +386,8 @@ Reproduce the divergences of the centred model on the small districts, locate th
 - Write reported counts as true counts thinned by a reporting share
 - Use an audit to set an informative prior on what the data cannot identify
 - Report corrected rates for districts without sensors with their wider uncertainty
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#reported-not-happened] Rural districts without sensors report 30% fewer bursts per kilometre
 

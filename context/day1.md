@@ -79,6 +79,8 @@ uv run jupyter execute 00_setup_check.ipynb
 - Compute a posterior on a grid from a prior and a likelihood
 - Explain why the posterior of a small district leans on its prior
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#recap-glm] You have fitted this count model before, by maximum likelihood
 
 *Recap from DS-301*
@@ -184,6 +186,8 @@ Simulate burst counts from a rate you choose, recover it on a grid, then compare
 - Run a prior predictive simulation for every district
 - Write a reason for each prior a model carries
 
+Course map: Day 1 of 4, session 2 of 4
+
 #### [day1#log-scale] A prior on the log rate means something only on the rate scale
 
 *Reading a prior*
@@ -280,6 +284,8 @@ Simulate a year of bursts in all 140 districts from three candidate priors, comp
 - Explain how Hamiltonian Monte Carlo uses the gradient of the log posterior
 - Write a Poisson model with an offset in a probabilistic programming language
 - Report rate ratios with posterior intervals
+
+Course map: Day 1 of 4, session 3 of 4
 
 #### [day1#draws-not-formulas] A pile of posterior draws answers any question you can compute
 
@@ -389,6 +395,8 @@ Write the burst model with network length as exposure in NumPyro, run four chain
 - Read R-hat, bulk and tail effective sample size and divergences
 - Tell an efficiency warning from a validity failure
 - Judge when approximate inference is good enough for a question
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#four-checks] Four numbers decide whether a fit can be read
 

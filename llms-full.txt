@@ -95,6 +95,8 @@ uv run jupyter execute 00_setup_check.ipynb
 - Compute a posterior on a grid from a prior and a likelihood
 - Explain why the posterior of a small district leans on its prior
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#recap-glm] You have fitted this count model before, by maximum likelihood
 
 *Recap from DS-301*
@@ -200,6 +202,8 @@ Simulate burst counts from a rate you choose, recover it on a grid, then compare
 - Run a prior predictive simulation for every district
 - Write a reason for each prior a model carries
 
+Course map: Day 1 of 4, session 2 of 4
+
 #### [day1#log-scale] A prior on the log rate means something only on the rate scale
 
 *Reading a prior*
@@ -296,6 +300,8 @@ Simulate a year of bursts in all 140 districts from three candidate priors, comp
 - Explain how Hamiltonian Monte Carlo uses the gradient of the log posterior
 - Write a Poisson model with an offset in a probabilistic programming language
 - Report rate ratios with posterior intervals
+
+Course map: Day 1 of 4, session 3 of 4
 
 #### [day1#draws-not-formulas] A pile of posterior draws answers any question you can compute
 
@@ -405,6 +411,8 @@ Write the burst model with network length as exposure in NumPyro, run four chain
 - Read R-hat, bulk and tail effective sample size and divergences
 - Tell an efficiency warning from a validity failure
 - Judge when approximate inference is good enough for a question
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#four-checks] Four numbers decide whether a fit can be read
 
@@ -557,6 +565,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Compute a district’s shrinkage from its data and the spread between districts
 - Check whether pooling pulls one group of districts towards another’s average
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#recall-clustered] DS-301 corrected the standard errors for grouping; today we model the groups
 
 *Recall from DS-301*
@@ -696,6 +706,8 @@ Fit the three models, plot how far each district’s estimate moves, and test wh
 - Compare the between-district spread before and after
 - Explain why predictors change who is shrunk towards what
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#shrink-to-prediction] Shrink each district towards what its pipes predict, not towards the average
 
 *Group-level predictors*
@@ -783,6 +795,8 @@ Add pipe material and age to the hierarchical model and compare the spread betwe
 - Recognise the funnel geometry behind divergences in a hierarchical model
 - Rewrite a centred model in non-centred form
 - Show that the repaired model gives a trustworthy answer
+
+Course map: Day 2 of 4, session 3 of 4
 
 #### [day2#the-funnel] When τ is small, every district effect must squeeze into a narrow neck
 
@@ -884,6 +898,8 @@ Reproduce the divergences of the centred model on the small districts, locate th
 - Write reported counts as true counts thinned by a reporting share
 - Use an audit to set an informative prior on what the data cannot identify
 - Report corrected rates for districts without sensors with their wider uncertainty
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#reported-not-happened] Rural districts without sensors report 30% fewer bursts per kilometre
 
@@ -1026,6 +1042,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Choose test statistics that target the decision, such as the share of zeros
 - Replace a model whose checks fail and check the replacement
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#ppc-idea] A model that fits should be able to produce data like yours
 
 *Posterior predictive checks*
@@ -1125,6 +1143,8 @@ Expose the Poisson model’s misfit on district-years without a burst and on dis
 - Estimate expected log predictive density by Pareto-smoothed importance sampling
 - Compare models by the difference and its standard error, not by the ranking alone
 - Find influential observations from Pareto k and decide what to do about them
+
+Course map: Day 3 of 4, session 2 of 4
 
 #### [day3#loo-idea] Score each model on the district-years it did not see
 
@@ -1228,6 +1248,8 @@ Compare three candidate models by approximate leave-one-out, inspect the influen
 - Run a short simulation-based calibration and read its rank histograms
 - Locate and fix an implementation error from the parameter that fails
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#one-run-proves-little] One successful recovery proves little
 
 *Is the code right*
@@ -1330,6 +1352,8 @@ Run a short simulation-based calibration of a supplied model, locate its seeded 
 - Run a power-scaling sensitivity diagnostic
 - Refit with alternative priors that someone could defend
 - Summarise what changes for the decision and what does not
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#power-scaling] Make the priors a little weaker and a little stronger, and see what moves
 
@@ -1460,6 +1484,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Find the Bayes action by averaging each action’s loss over posterior draws
 - Show where a decision on the posterior mean differs from one on the whole posterior
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#recall-ev] Expected value over a few scenarios becomes expected loss over the posterior
 
 *Recall from DS-201*
@@ -1569,6 +1595,8 @@ Compute the expected 20-year cost of replacing, repairing or waiting for every d
 - Compute each district’s probability of being among the worst from posterior draws
 - Compare what a plan promises with what the posterior expects it to deliver
 - Report avoided bursts with an interval, and who carries the remaining risk
+
+Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#rank-every-draw] A ranking is a quantity like any other: compute it in every draw
 
@@ -1685,6 +1713,8 @@ Rank districts by their probability of being among the 10 worst, build plans on 
 - Compute the expected value of perfect information for a decision
 - Compute the expected value of a survey by preposterior simulation
 - Give a verdict on an offer of data by comparing its value with its price
+
+Course map: Day 4 of 4, session 3 of 4
 
 #### [day4#voi-idea] Information is worth what it would change in the decision
 
@@ -1813,6 +1843,8 @@ Price the acoustic leak survey offered for districts without sensors by its valu
 - Review an analysis against a checklist of priors, computation, checking and reporting
 - Rank flaws by their effect on the decision
 - Choose and scope a capstone brief
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#review-checklist] Six questions, in the order of the workflow
 

@@ -24,29 +24,26 @@
 
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
-<section class="slide" id="recall-clustered" data-label="Recall" data-lo="LO2">
-  <div class="kicker">Recall from DS-301</div>
-  <h2>DS-301 corrected the standard errors for grouping; today we model the groups</h2>
-  <div class="cols cols-2">
-    <ul class="bullets small">
-      <li>DS-301: years of one district are alike, so clustered standard errors widen the intervals. The estimates stay the same.</li>
-      <li>That correction says nothing about each district's own rate.</li>
-      <li>Today: 140 district rates, each estimated, with how far districts differ as a parameter of the model.</li>
-    </ul>
-    <div class="card c-teal flat"><h4>The question LO2 asks</h4><p class="small mb0">Not "is pooling allowed?" but "what does this pooling do to which districts, and can you defend it?"</p></div>
-  </div>
-  <aside class="notes"><p>A pointer, not a lesson: DS-301 teaches clustered standard errors for grouped data. Nothing about random effects is assumed; this session builds them from first principles. A participant who has not taken DS-301 only needs the idea that years of one district are not independent.</p></aside>
+<section class="slide" id="recall-clustered" data-label="Grouped data" data-lo="LO2">
+  <div class="kicker">Counts that come in groups</div>
+  <h2>Five years of one district are alike</h2>
+  <div class="callout recap"><b>Recap.</b> Repeated counts from one group carry less information than separate ones. <dfn data-term="clustered standard error">Clustered standard errors</dfn> widen the intervals for that and leave the estimates as they are.</div>
+  <ul class="bullets small mt">
+    <li class="frag">The correction says nothing about each district's own rate.</li>
+    <li class="frag">Today: 140 district rates, each estimated. How far the districts differ becomes a parameter of the model.</li>
+  </ul>
+  <aside class="notes"><p>Read the recap line; it is all the room needs. Ask: you have corrected the intervals. What can you now tell the director about D043, the 1.2 km district?</p><p>Press 1: nothing new. Press 2: what we do instead.</p><p>Nothing about random effects is assumed; this session builds them from first principles. Depth on clustered standard errors is in DS-301.</p></aside>
 </section>
 
-<section class="slide" id="three-poolings" data-label="Three poolings" data-lo="LO2">
-  <div class="kicker">Three ways to treat 140 districts</div>
-  <h2>No pooling trusts each district; complete pooling trusts none</h2>
+<section class="slide" id="three-poolings" data-label="Three ways" data-lo="LO2">
+  <div class="kicker">140 rates to estimate</div>
+  <h2>Three ways to estimate 140 district rates</h2>
   <div class="cols cols-3">
-    <div class="card c-coral"><h4>No pooling</h4><p class="small mb0">One rate per district, each from its own record. Tiny districts get wild estimates; 13 with no recorded burst look perfectly safe.</p></div>
-    <div class="card c-navy"><h4>Complete pooling</h4><p class="small mb0">One rate for all (Lab 1.3). Every district is average, including the old asbestos-cement ones.</p></div>
-    <div class="card c-teal"><h4>Partial pooling</h4><p class="small mb0">District rates drawn from a common distribution with spread τ. The data decide how much each district borrows.</p></div>
+    <div class="card c-coral"><h4>Each district alone</h4><p class="small mb0">One rate per district, from its own record. <span class="frag" data-frag="a">Tiny districts get wild estimates; 13 with no recorded burst look perfectly safe. This is <dfn>no pooling</dfn>.</span></p></div>
+    <div class="card c-navy frag" data-frag="b"><h4>One rate for all</h4><p class="small mb0">Every district is average, including the old asbestos-cement ones. This is <dfn>complete pooling</dfn>.</p></div>
+    <div class="card c-teal frag" data-frag="c"><h4>One population</h4><p class="small mb0">District rates drawn from a common distribution. The data decide how much each district borrows from the others. This is <dfn>partial pooling</dfn>.</p></div>
   </div>
-  <aside class="notes"><p>Ask the room which of the three the consultant on Day 4 used (no pooling). Partial pooling is the only one where how much a district is pulled is estimated rather than decided by the analyst.</p></aside>
+  <aside class="notes"><p>Ask: estimate every district from its own record. What do you conclude about a 2 km district that recorded no burst in five years?</p><p>Press 1: that it is perfectly safe, which nobody believes. Press 2: the opposite extreme. Press 3: the way in the middle.</p><p>Partial pooling is the only one where how much a district is pulled is estimated rather than decided by the analyst.</p></aside>
 </section>
 
 <section class="slide" id="population" data-label="A population" data-lo="LO2">
@@ -58,85 +55,87 @@
 bursts_jt ~ Poisson(rate_j × km_j)</code></pre>
     <ul class="bullets small">
       <li>α: the log rate of a typical district. τ: how far districts differ from it.</li>
-      <li>τ = 0 is complete pooling; τ very large is no pooling.</li>
-      <li>τ is estimated from all 140 districts, so the data decide how much each district borrows.</li>
+      <li class="frag">τ = 0 is complete pooling; τ very large is no pooling.</li>
+      <li class="frag">τ is estimated from all 140 districts, so the data decide how much each one borrows.</li>
+      <li class="frag">A model whose parameters come from a population with its own parameters is a <dfn>hierarchical model</dfn>.</li>
     </ul>
   </div>
-  <aside class="notes"><p>η_j is the district's random intercept: random only in the sense that the districts are treated as draws from one population, which is what lets a small district learn from the others. The next slide writes this in NumPyro; the slide after works out how much each district borrows.</p></aside>
+  <aside class="notes"><p>Read the three lines of the model. Ask: which of the three ways do you get if τ is 0? And if τ is huge?</p><p>Press 1: the two extremes. Press 2: nobody sets τ by hand. Press 3: the name.</p><p>η_j is the district's random intercept: random only in the sense that the districts are treated as draws from one population, which is what lets a small district learn from the others. The next slide writes this in NumPyro; the slide after works out how much each district borrows.</p></aside>
 </section>
 
 <section class="slide" id="hierarchy-code" data-label="The model" data-lo="LO2">
-  <div class="kicker">Lab 2.1, task 1</div>
+  <div class="kicker">The hierarchy as code</div>
   <h2>One line makes the districts a population</h2>
   <pre class="code s" data-file="Lab 2.1"><code class="language-python">alpha = numpyro.sample("alpha", dist.Normal(np.log(0.10), 1.0))
 tau = numpyro.sample("tau", dist.HalfNormal(0.5))
 with numpyro.plate("district", J):
     eta = numpyro.sample("eta", dist.Normal(alpha, tau))   # the population
 numpyro.sample("y", dist.Poisson(jnp.exp(log_km + eta[d])), obs=y)</code></pre>
-  <p class="small mt">τ near 0 is complete pooling; τ very large is no pooling. The posterior of τ chooses between them.</p>
-  <aside class="notes"><p>The prior on τ, HalfNormal(0.5), puts 95% of its weight on τ below about 1: the typical district (one standard deviation) rarely sits more than a factor of e (2.7) away from what the mean predicts. Lab 3.4 tests how much that choice matters. This is the centred form; it samples well on all 140 districts, and session 3 shows where it does not.</p></aside>
+  <p class="small mt frag">The spread τ has a prior like any other unknown. Its posterior sets the pooling between the two extremes.</p>
+  <aside class="notes"><p>Walk the code; stop at the line for <code>eta</code>. Press 1: τ is learned, not chosen.</p><p>The prior on τ, HalfNormal(0.5), puts 95% of its weight on τ below about 1: the typical district (one standard deviation) rarely sits more than a factor of e (2.7) away from what the mean predicts. Lab 3.4 tests how much that choice matters. This is the centred form; it samples well on all 140 districts, and session 3 shows where it does not.</p></aside>
 </section>
 
-<section class="slide" id="shrinkage-factor" data-label="Shrinkage factor" data-lo="LO2">
+<section class="slide" id="shrinkage-factor" data-label="Own record" data-lo="LO2">
   <div class="kicker">How far a district is pulled</div>
   <h2>Weight on a district's own record = τ² / (τ² + its own noise)</h2>
+  <p class="small">The estimate is a weighted average, on the log scale, of the district's own log rate and the population's. <span class="frag" data-frag="a">The population's weight is the <dfn>shrinkage</dfn>.</span></p>
   <table class="t small">
-    <tr><th>Typical district, τ = 0.56</th><th class="num">Bursts in 5 years</th><th class="num">Noise, about 1 / bursts</th><th class="num">Weight on own record</th><th class="num">Shrinkage</th></tr>
-    <tr><td>Rural</td><td class="num">2</td><td class="num">0.50</td><td class="num">0.38</td><td class="num">0.62</td></tr>
-    <tr><td>Suburban</td><td class="num">20</td><td class="num">0.05</td><td class="num">0.86</td><td class="num">0.14</td></tr>
-    <tr><td>Urban</td><td class="num">57</td><td class="num">0.018</td><td class="num">0.95</td><td class="num">0.05</td></tr>
+    <tr><th>Typical district, τ = 0.56, τ² = 0.31</th><th class="num">Bursts in 5 years</th><th class="num">Noise, about 1 / bursts</th><th class="num">Weight on own record</th><th class="num"><span class="frag" data-frag="a">Shrinkage</span></th></tr>
+    <tr><td>Rural</td><td class="num">2</td><td class="num">0.50</td><td class="num"><span class="frag" data-frag="a">0.38</span></td><td class="num"><span class="frag" data-frag="a">0.62</span></td></tr>
+    <tr><td>Suburban</td><td class="num">20</td><td class="num">0.05</td><td class="num"><span class="frag" data-frag="b">0.86</span></td><td class="num"><span class="frag" data-frag="b">0.14</span></td></tr>
+    <tr><td>Urban</td><td class="num">57</td><td class="num">0.018</td><td class="num"><span class="frag" data-frag="b">0.95</span></td><td class="num"><span class="frag" data-frag="b">0.05</span></td></tr>
   </table>
-  <p class="small mt">The estimate is a weighted average of the district's own log rate and the population's, on the log scale. τ² = 0.31.</p>
-  <aside class="notes"><p>Median recorded bursts by kind from data/bursts.csv; τ = 0.56 from Lab 2.1's quick run. The variance of a log rate estimated from y counts is about 1/y. Work the rural row on the board: 0.31 / (0.31 + 0.50) = 0.38. The fitted model's shrinkage on the next slide (0.55, 0.12, 0.04) is close to this approximation; it differs because the model works with whole distributions, not a normal approximation, and τ itself is uncertain.</p><p>Source: Gelman and Hill (2007), Data Analysis Using Regression and Multilevel/Hierarchical Models, chapter 12, for the precision-weighted average.</p></aside>
+  <aside class="notes"><p>Ask: work out the weight on its own record for the rural district. One minute. On the board: 0.31 / (0.31 + 0.50) = 0.38.</p><p>Press 1: 0.38, and the rest, 0.62, comes from the population; that is the shrinkage. Press 2: the other two kinds.</p><p>Median recorded bursts by kind from data/bursts.csv; τ = 0.56 from Lab 2.1's quick run. The variance of a log rate estimated from y counts is about 1/y.</p><p>Source: Gelman and Hill (2007), Data Analysis Using Regression and Multilevel/Hierarchical Models, chapter 12, for the precision-weighted average.</p></aside>
 </section>
 
-<section class="slide" id="shrinkage-by-kind" data-label="Shrinkage" data-lo="LO2">
-  <div class="kicker">Lab 2.1, task 3</div>
-  <h2>Rural districts borrow most of their estimate; urban ones keep their own</h2>
+<section class="slide" id="shrinkage-by-kind" data-label="Fitted model" data-lo="LO2">
+  <div class="kicker">The formula was an approximation</div>
+  <h2>Shrinkage in the fitted model, by kind of district</h2>
   <div class="bars">
-    <div class="row"><span>Rural</span><div class="bar c-coral" style="--w:55%"></div><span class="val">0.55</span></div>
-    <div class="row"><span>Suburban</span><div class="bar c-amber" style="--w:12%"></div><span class="val">0.12</span></div>
-    <div class="row"><span>Urban</span><div class="bar c-teal" style="--w:4%"></div><span class="val">0.04</span></div>
+    <div class="row"><span>Rural</span><div class="bar c-coral frag" data-frag="a" style="--w:55%"></div><span class="val frag" data-frag="a">0.55</span></div>
+    <div class="row"><span>Suburban</span><div class="bar c-amber frag" data-frag="a" style="--w:12%"></div><span class="val frag" data-frag="a">0.12</span></div>
+    <div class="row"><span>Urban</span><div class="bar c-teal frag" data-frag="a" style="--w:4%"></div><span class="val frag" data-frag="a">0.04</span></div>
   </div>
   <p class="caption">Median shrinkage towards the common rate (0: own estimate, 1: common rate). τ = 0.56, 90% interval 0.49 to 0.65 (quick run).</p>
-  <aside class="notes"><p>Shrinkage correlates at -0.94 with the log of a district's recorded bursts (the lab's stretch item). This is the mechanism working as designed, and close to the shrinkage-factor slide's arithmetic: districts with little data lean on the population. The rural-pull slide asks whether the population they lean on is the right one.</p></aside>
+  <p class="small frag" data-frag="b"><b>Rural districts borrow most of their estimate; urban ones keep their own.</b></p>
+  <aside class="notes"><p>Remind the room of the formula's answers: 0.62, 0.14 and 0.05. Ask: will the fitted model shrink more or less than that?</p><p>Press 1: a little less in all three. It works with whole distributions, not a normal approximation, and τ itself is uncertain. Press 2: the sentence to remember.</p><p>From Lab 2.1 task 3. Shrinkage correlates at -0.94 with the log of a district's recorded bursts (the lab's stretch item). This is the mechanism working as designed. The rural-pull slide asks whether the population they lean on is the right one.</p></aside>
 </section>
 
-<section class="slide" id="share-between" data-label="Share between" data-lo="LO2">
+<section class="slide" id="share-between" data-label="One year" data-lo="LO2">
   <div class="kicker">How much of the variation is between districts</div>
   <h2>Share between districts = τ² / (τ² + the variation of one year's count)</h2>
   <table class="t small">
     <tr><th>Typical district</th><th class="num">Bursts a year</th><th class="num">Within, ln(1 + 1/bursts)</th><th class="num">Share between</th></tr>
-    <tr><td>Rural</td><td class="num">0.4</td><td class="num">1.25</td><td class="num">0.20</td></tr>
-    <tr><td>Suburban</td><td class="num">4.0</td><td class="num">0.22</td><td class="num">0.58</td></tr>
-    <tr><td>Urban</td><td class="num">11.4</td><td class="num">0.084</td><td class="num">0.79</td></tr>
+    <tr><td>Rural</td><td class="num">0.4</td><td class="num">1.25</td><td class="num"><span class="frag" data-frag="a">0.20</span></td></tr>
+    <tr><td>Suburban</td><td class="num">4.0</td><td class="num">0.22</td><td class="num"><span class="frag" data-frag="a">0.58</span></td></tr>
+    <tr><td>Urban</td><td class="num">11.4</td><td class="num">0.084</td><td class="num"><span class="frag" data-frag="a">0.79</span></td></tr>
   </table>
-  <p class="small mt">A rural year is mostly chance; an urban year mostly reflects the district. The same share is what made DS-301's clustered standard errors wider.</p>
-  <aside class="notes"><p>The within-district variance of a Poisson count on the log scale is about ln(1 + 1/λ) for a mean of λ a year; the yearly means are the five-year counts of the shrinkage-factor slide divided by five. Rural: 0.31 / (0.31 + 1.25) = 0.20. This is the intra-class correlation on the log scale; with five years per district, DS-301's design effect would be 1 + 4 × share.</p><p>Source: Nakagawa, Johnson and Schielzeth (2017), The coefficient of determination R² and intra-class correlation coefficient from generalized linear mixed-effects models revisited and expanded, Journal of the Royal Society Interface 14.</p></aside>
+  <p class="small mt frag" data-frag="b">A rural year is mostly chance; an urban year mostly reflects the district. The same share is what makes clustered standard errors wider.</p>
+  <aside class="notes"><p>Ask: a rural district has a bad year. Is that mostly the district, or mostly chance? Vote, then let them work out the share for the rural row: 0.31 / (0.31 + 1.25).</p><p>Press 1: 0.20, 0.58 and 0.79. Press 2: in words.</p><p>The within-district variance of a Poisson count on the log scale is about ln(1 + 1/λ) for a mean of λ a year; the yearly means are the five-year counts of the own-record slide divided by five. This is the intra-class correlation on the log scale; with five years per district, the design effect would be 1 + 4 × share.</p><p>Source: Nakagawa, Johnson and Schielzeth (2017), The coefficient of determination R² and intra-class correlation coefficient from generalized linear mixed-effects models revisited and expanded, Journal of the Royal Society Interface 14.</p></aside>
 </section>
 
-<section class="slide" id="rural-pull" data-label="Rural pull" data-lo="LO2">
-  <div class="kicker">Responsible use: Lab 2.1, task 4</div>
-  <h2>Pooling towards one rate hides how much riskier the rural districts are</h2>
+<section class="slide" id="rural-pull" data-label="Rural gap" data-lo="LO2">
+  <div class="kicker">Against the true rates</div>
+  <h2>How much of the real rural difference does the pooled model keep?</h2>
   <div class="cols cols-3">
     <div class="stat"><div class="big">0.73</div><div class="lbl">true gap of rural districts above the common rate (log scale)</div></div>
-    <div class="stat"><div class="big">0.11</div><div class="lbl">the gap the estimates keep</div></div>
-    <div class="stat"><div class="big">16%</div><div class="lbl">of the real difference survives</div></div>
+    <div class="stat frag" data-frag="a"><div class="big">0.11</div><div class="lbl">the gap the estimates keep</div></div>
+    <div class="stat frag" data-frag="a"><div class="big">16%</div><div class="lbl">of the real difference survives</div></div>
   </div>
-  <div class="callout warn small mt"><b>Who is harmed.</b> Most kilometres are urban, so the common rate is an urban rate. A plan built on these estimates under-invests where the pipes are oldest.</div>
-  <aside class="notes"><p>The true gap uses data/truth.json, which real data never has. On real data the warning sign is the shrinkage table: rural estimates are mostly borrowed, so ask whether they are borrowed from the right population. This check is the one the catalog entry names for responsible use on Day 2.</p></aside>
+  <div class="callout warn small mt frag" data-frag="b"><b>Pooling towards one rate hides how much riskier the rural districts are.</b> Most kilometres are urban, so the common rate is an urban rate. A plan built on these estimates under-invests where the pipes are oldest.</div>
+  <aside class="notes"><p>Rural districts really burst about twice as often as the common rate: exp(0.73) is 2.1. Ask: what part of that gap is left in the pooled estimates? Take a percentage.</p><p>Press 1: 16%. Ask who is harmed if the plan uses these estimates. Press 2: the rural districts.</p><p>From Lab 2.1 task 4. The true gap uses data/truth.json, which real data never has. On real data the warning sign is the shrinkage table: rural estimates are mostly borrowed, so ask whether they are borrowed from the right population. Make this check whenever groups of very different size are pooled.</p></aside>
 </section>
 
 <section class="slide" id="defend-pooling" data-label="Defence" data-lo="LO2">
-  <div class="kicker">LO2's evidence</div>
-  <h2>A defence of pooling says what it does to whom</h2>
+  <div class="kicker">Defending the choice</div>
+  <h2>Not "is pooling allowed?" but "what does it do, and to whom?"</h2>
   <ol class="bullets small">
-    <li>Why partial pooling: 51 districts recorded fewer than five bursts; alone, their estimates are noise.</li>
-    <li>What it does: small districts borrow from the population, here up to half their estimate.</li>
-    <li>Whom it affects: the rural districts, whose risk it understates while one urban-dominated rate is the target.</li>
-    <li>What changes next: shrink towards a prediction for each district's material and age.</li>
+    <li class="frag"><b>Why partial pooling:</b> 51 districts recorded fewer than five bursts; alone, their estimates are noise.</li>
+    <li class="frag"><b>What it does:</b> small districts borrow from the population, here more than half of a typical rural estimate.</li>
+    <li class="frag"><b>Whom it affects:</b> the rural districts, whose risk it understates while one urban-dominated rate is the target.</li>
+    <li class="frag"><b>What changes next:</b> shrink towards a prediction for each district's material and age.</li>
   </ol>
-  <aside class="notes"><p>Lab 2.1 task 5 asks for three sentences; this slide is a fuller version for the capstone README. A defence that only says "partial pooling is the standard choice" earns nothing on the rubric's model criterion.</p></aside>
+  <aside class="notes"><p>Ask: you have one minute to defend partial pooling to the director. Which sentence do you open with? Take two answers.</p><p>Press once per sentence, 1 to 4, and compare with theirs.</p><p>Lab 2.1 task 5 asks for three sentences; this slide is a fuller version for the capstone README. A defence that only says "partial pooling is the standard choice" earns nothing on the rubric's model criterion.</p></aside>
 </section>
 
 <section class="slide" id="check-pooling" data-lo="LO2">
@@ -163,68 +162,69 @@ numpyro.sample("y", dist.Poisson(jnp.exp(log_km + eta[d])), obs=y)</code></pre>
 
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
-<section class="slide" id="shrink-to-prediction" data-label="Predictors" data-lo="LO2">
-  <div class="kicker">Group-level predictors</div>
+<section class="slide" id="shrink-to-prediction" data-label="A better target" data-lo="LO2">
+  <div class="kicker">What the pipes say</div>
   <h2>Shrink each district towards what its pipes predict, not towards the average</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="Lab 2.2"><code class="language-python">mu = alpha + X @ beta          # material and age
 eta = mu + tau * z             # district effect around it</code></pre>
     <ul class="bullets small">
-      <li>A rural asbestos-cement district of 40 years is now pulled towards the rate of such networks.</li>
-      <li>τ now measures what material and age leave unexplained.</li>
-      <li>The district-level predictors cost no data from the small districts: they are known for all 140.</li>
+      <li>Material and age are <dfn data-term="group-level predictor">group-level predictors</dfn>: one value per district, known for all 140.</li>
+      <li class="frag">A rural asbestos-cement district of 40 years is now pulled towards the rate of such networks.</li>
+      <li class="frag">τ now measures what material and age leave unexplained.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The code is written in non-centred form, as the lab asks; session 3 explains why. X has four columns: age in decades above 30, and indicators for ductile iron, cast iron and asbestos cement, PVC being the base.</p></aside>
+  <aside class="notes"><p>Read the two lines of code and the first point. Predictors cost no data from the small districts. Press 1: what it means for one district. Press 2: the new meaning of τ, which the next slide uses.</p><p>The code is written in non-centred form, as the lab asks; session 3 explains why. X has four columns: age in decades above 30, and indicators for ductile iron, cast iron and asbestos cement, PVC being the base.</p></aside>
 </section>
 
-<section class="slide" id="tau-falls" data-label="τ falls" data-lo="LO2">
-  <div class="kicker">Lab 2.2, task 3</div>
-  <h2>Material and age explain about half of what made districts differ</h2>
+<section class="slide" id="tau-falls" data-label="Spread" data-lo="LO2">
+  <div class="kicker">The spread between districts</div>
+  <h2>How much of the difference between districts do the pipes explain?</h2>
   <div class="cols cols-3">
     <div class="stat"><div class="big">0.56</div><div class="lbl">τ without predictors</div></div>
-    <div class="stat"><div class="big">0.41</div><div class="lbl">τ with material and age</div></div>
-    <div class="stat"><div class="big">47%</div><div class="lbl">of the variance between districts explained</div></div>
+    <div class="stat frag"><div class="big">0.41</div><div class="lbl">τ with material and age</div></div>
+    <div class="stat frag"><div class="big">47%</div><div class="lbl">of the variance between districts explained</div></div>
   </div>
-  <aside class="notes"><p>Posterior medians from the course's quick run. The asbestos-cement rate ratio with district effects is 1.85, the same as Lab 1.3's; the age ratio is 1.31 per 10 years. The intervals are wider than Lab 1.3's: the district effects are now part of the uncertainty.</p></aside>
+  <aside class="notes"><p>Ask: what will τ be once material and age are in the model? Write a number down.</p><p>Press 1: 0.41. Press 2: on the variance scale that is about half of what made districts differ.</p><p>Posterior medians from the course's quick run of Lab 2.2, task 3. The asbestos-cement rate ratio with district effects is 1.85, the same as Lab 1.3's; the age ratio is 1.31 per 10 years. The intervals are wider than Lab 1.3's: the district effects are now part of the uncertainty.</p></aside>
 </section>
 
 <section class="slide" id="rural-bias-table" data-label="Rural bias" data-lo="LO2">
-  <div class="kicker">Lab 2.2, task 4</div>
-  <h2>The predictors remove much of the rural bias, not all of it</h2>
+  <div class="kicker">Estimates against the truth</div>
+  <h2>Is the rural bias gone?</h2>
   <table class="t small">
     <tr><th>Mean log(estimate / true rate)</th><th class="num">Without predictors</th><th class="num">With material and age</th></tr>
-    <tr class="hl"><td>Rural</td><td class="num">-0.61</td><td class="num">-0.25</td></tr>
-    <tr><td>Suburban</td><td class="num">-0.11</td><td class="num">-0.12</td></tr>
-    <tr><td>Urban</td><td class="num">-0.06</td><td class="num">-0.07</td></tr>
+    <tr><td>Rural</td><td class="num">-0.61</td><td class="num"><span class="frag" data-frag="a">-0.25</span></td></tr>
+    <tr><td>Suburban</td><td class="num">-0.11</td><td class="num"><span class="frag" data-frag="a">-0.12</span></td></tr>
+    <tr><td>Urban</td><td class="num">-0.06</td><td class="num"><span class="frag" data-frag="a">-0.07</span></td></tr>
   </table>
-  <p class="small mt">Rural estimates are still about 22% below the truth. Most rural districts have no sensors: session 4.</p>
-  <aside class="notes"><p>exp(-0.25) = 0.78. Ask the room for hypotheses before showing session 4's answer: a different pipe mix, a missing predictor, or bursts that were never recorded. The suburban and urban rows hide the same problem for their few districts without sensors.</p></aside>
+  <p class="small mt frag" data-frag="b"><b>The predictors remove much of the rural bias, not all of it.</b> Rural estimates are still about 22% below the truth.</p>
+  <p class="small frag" data-frag="c">Most rural districts have no sensors: session 4.</p>
+  <aside class="notes"><p>Ask: the rural bias was -0.61. How much of it do you expect to be left?</p><p>Press 1: -0.25. Press 2: exp(-0.25) = 0.78, so 22% too low. Ask for hypotheses: a different pipe mix, a missing predictor, or something about the records?</p><p>Press 3: the lead we follow in session 4. The suburban and urban rows hide the same problem for their few districts without sensors. From Lab 2.2, task 4.</p></aside>
 </section>
 
 <section class="slide" id="rural-indicator" data-label="A rural flag" data-lo="LO2">
-  <div class="kicker">Lab 2.2, stretch</div>
-  <h2>A "rural" predictor fits the records better and the truth worse</h2>
+  <div class="kicker">One more predictor</div>
+  <h2>Add a "rural" predictor: do the rural estimates get closer to the truth?</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>Its coefficient comes out negative: -0.21, 90% interval -0.48 to 0.04.</li>
-      <li>It learns the low <em>reported</em> counts of rural districts, most without sensors.</li>
-      <li>Rural estimates move further from their true rates: -0.32 on the log scale.</li>
+      <li class="frag">Its coefficient comes out negative: -0.21, 90% interval -0.48 to 0.04.</li>
+      <li class="frag">Rural estimates move further from their true rates: -0.32 on the log scale.</li>
+      <li class="frag">It fits the records better and the truth worse: it learns the low <em>reported</em> counts of rural districts, most without sensors.</li>
     </ul>
-    <div class="card c-coral flat"><h4>A predictor that stands for a missing variable</h4><p class="small mb0">"Rural" here means "no sensors". Model the recording process instead (session 4).</p></div>
+    <div class="card c-coral flat frag"><h4>A predictor that stands for a missing variable</h4><p class="small mb0">"Rural" here means "no sensors". Model the recording process instead (session 4).</p></div>
   </div>
-  <aside class="notes"><p>Ask for predictions before the reveal: most rooms expect the rural flag to fix the bias. It does the opposite because the data it learns from are the under-reported counts. This is the same trap as reading a proxy as a cause.</p></aside>
+  <aside class="notes"><p>Ask the heading and take a vote: most rooms expect the rural flag to fix the bias.</p><p>Press 1: the coefficient has the wrong sign. Press 2: the estimates get worse, -0.32 against -0.25. Press 3: why. Press 4: the general lesson, the same trap as reading a proxy as a cause.</p><p>From the Lab 2.2 stretch.</p></aside>
 </section>
 
-<section class="slide" id="group-predictor-cost" data-label="Trade-offs" data-lo="LO2">
+<section class="slide" id="group-predictor-cost" data-label="Choosing predictors" data-lo="LO2">
   <div class="kicker">Choosing group-level predictors</div>
   <h2>A good group-level predictor is known for every group and plausibly causal</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Material, age</h4><p class="small mb0">Known for all 140; engineering reasons to expect an effect.</p></div>
-    <div class="card c-amber"><h4>Pressure, soil</h4><p class="small mb0">Plausible; the case organisation, a water authority, has them for urban districts only. A missing value is a modelling problem of its own.</p></div>
-    <div class="card c-coral"><h4>District kind</h4><p class="small mb0">Known for all, but stands for several things at once, including how bursts are recorded.</p></div>
+    <div class="card c-amber"><h4>Pressure, soil</h4><p class="small mb0"><span class="frag" data-frag="a">Plausible; the case organisation, a water authority, has them for urban districts only. A missing value is a modelling problem of its own.</span></p></div>
+    <div class="card c-coral frag" data-frag="b"><h4>District kind</h4><p class="small mb0">Known for all, but stands for several things at once, including how bursts are recorded.</p></div>
   </div>
-  <aside class="notes"><p>Pressure and soil are not in the course data: they are examples of the questions a capstone README should answer for its own predictors.</p></aside>
+  <aside class="notes"><p>Read the first card. Ask: pressure and soil both make pipes burst. What would you ask the engineer before adding them?</p><p>Press 1: for which districts they are known. Press 2: the rural flag of the last slide, judged by the same two tests.</p><p>Pressure and soil are not in the course data: they are examples of the questions a capstone README should answer for its own predictors.</p></aside>
 </section>
 
 <section class="slide" id="check-predictors" data-lo="LO2">
@@ -251,87 +251,98 @@ eta = mu + tau * z             # district effect around it</code></pre>
 
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
-<section class="slide" id="the-funnel" data-label="Funnel" data-lo="LO1 LO2" data-read="scaled">
-  <div class="kicker">Why fit B diverged</div>
+<section class="slide" id="the-funnel" data-label="Small districts" data-lo="LO1 LO2" data-read="scaled">
+  <div class="kicker">The shape the sampler must follow</div>
   <h2>When τ is small, every district effect must squeeze into a narrow neck</h2>
   <div class="figure">
     <svg viewBox="0 0 640 300" role="img" aria-label="A funnel: on the vertical axis log tau, on the horizontal axis one district effect; the cloud of draws is wide at the top where tau is large and narrows to a thin neck at the bottom where tau is small; divergent draws cluster in the neck">
-      <title>The funnel of a centred hierarchical model</title>
+      <title>One district effect against log τ</title>
       <path d="M120 30 C 260 150, 300 230, 315 285 L 325 285 C 340 230, 380 150, 520 30 Z" fill="currentColor" opacity="0.12"/>
       <line x1="60" y1="285" x2="600" y2="285" stroke="currentColor" stroke-width="2"/>
       <line x1="60" y1="285" x2="60" y2="20" stroke="currentColor" stroke-width="2"/>
       <text x="330" y="300" font-size="16" text-anchor="middle" fill="currentColor">η of one small district</text>
       <text x="40" y="160" font-size="16" text-anchor="middle" fill="currentColor" transform="rotate(-90 40 160)">log τ</text>
-      <circle cx="318" cy="262" r="6" fill="#e4572e"/><circle cx="322" cy="250" r="6" fill="#e4572e"/><circle cx="316" cy="240" r="6" fill="#e4572e"/><circle cx="324" cy="270" r="6" fill="#e4572e"/>
-      <text x="420" y="255" font-size="16" fill="#e4572e">divergences in the neck</text>
+      <g class="frag" data-frag="a">
+        <circle cx="318" cy="262" r="6" fill="#e4572e"/><circle cx="322" cy="250" r="6" fill="#e4572e"/><circle cx="316" cy="240" r="6" fill="#e4572e"/><circle cx="324" cy="270" r="6" fill="#e4572e"/>
+        <text x="420" y="255" font-size="16" fill="#e4572e">divergences in the neck</text>
+      </g>
       <text x="420" y="70" font-size="16" fill="currentColor">wide mouth: large τ</text>
     </svg>
-    <div class="caption">Sketch. In Lab 2.3's quick run, every one of the centred model's 59 divergences had τ below its median; in full mode, all 108.</div>
+    <div class="caption">Sketch. <span class="frag" data-frag="a">In Lab 2.3's quick run, every one of this model's 59 divergences had τ below its median; in full mode, all 108.</span></div>
   </div>
-  <aside class="notes"><p>The step size tuned in warm-up suits the wide mouth, where most of the volume is; in the neck it is far too large, the path's energy blows up, and the sampler reports a divergence and never explores the neck. Small τ is exactly the region that says "these districts are alike": missing it overstates the spread.</p><p>Sources: Betancourt and Girolami (2013), Hamiltonian Monte Carlo for Hierarchical Models.</p></aside>
+  <p class="small frag" data-frag="b">This shape is a <dfn>funnel</dfn>. A step size that suits the mouth is far too large for the neck.</p>
+  <aside class="notes"><p>Explain the axes: each point is one draw. Trace the shape from top to bottom. Yesterday's fit with 741 divergences had this shape. Ask: warm-up picks one step size for the whole shape. Where will the sampler's paths break?</p><p>Press 1: in the neck. Press 2: the name and the reason.</p><p>The step size tuned in warm-up suits the wide mouth, where most of the volume is; in the neck it is far too large, the path's energy blows up, and the sampler reports a divergence and never explores the neck. Small τ is exactly the region that says "these districts are alike": missing it overstates the spread.</p><p>Sources: Betancourt and Girolami (2013), Hamiltonian Monte Carlo for Hierarchical Models.</p></aside>
 </section>
 
 <section class="slide" id="centred-vs-noncentred" data-label="Two forms" data-lo="LO1 LO2">
   <div class="kicker">Same model, different coordinates</div>
-  <h2>Non-centred: sample standard district effects, then scale them by τ</h2>
+  <h2>Sample standard district effects, then scale them by τ</h2>
   <div class="cols cols-2">
-    <pre class="code s" data-file="centred"><code class="language-python">eta = sample("eta", Normal(mu, tau))</code></pre>
-    <pre class="code s" data-file="non-centred"><code class="language-python">z = sample("z", Normal(0, 1))
+    <div class="stack">
+      <p class="small">The <dfn>centred form</dfn> samples each district's effect directly.</p>
+      <pre class="code s" data-file="centred"><code class="language-python">eta = sample("eta", Normal(mu, tau))</code></pre>
+    </div>
+    <div class="stack frag">
+      <p class="small">The <dfn data-term="non-centred form|non-centred">non-centred form</dfn> samples z, then builds the effect.</p>
+      <pre class="code s" data-file="non-centred"><code class="language-python">z = sample("z", Normal(0, 1))
 eta = deterministic("eta", mu + tau * z)</code></pre>
+    </div>
   </div>
-  <p class="small mt">The joint distribution is identical. In z, the posterior has no funnel: its shape no longer depends on τ.</p>
-  <aside class="notes"><p>Stan's User's Guide calls this the non-centred parameterisation; NumPyro also offers it as a reparameterisation handler (LocScaleReparam), which participants may meet in the documentation. The lab asks them to write it by hand so they see it is three lines.</p></aside>
+  <p class="small mt frag">The joint distribution is identical. In z, the posterior has no funnel: its shape no longer depends on τ.</p>
+  <aside class="notes"><p>Start with the form we have used so far. Press 1: the rewrite. The sampler now moves in z, whose spread is 1 whatever τ is. Press 2: the same model, without the funnel.</p><p>Stan's User's Guide calls this the non-centred parameterisation; NumPyro also offers it as a reparameterisation handler (LocScaleReparam), which participants may meet in the documentation. The lab asks them to write it by hand so they see it is three lines.</p></aside>
 </section>
 
-<section class="slide" id="repair-numbers" data-label="Repaired" data-lo="LO1 LO2">
-  <div class="kicker">Lab 2.3, task 4</div>
-  <h2>The non-centred model samples the 49 small districts cleanly</h2>
+<section class="slide" id="repair-numbers" data-label="Both forms" data-lo="LO1 LO2">
+  <div class="kicker">After the rewrite</div>
+  <h2>The 49 districts under 4 km, fitted in both forms</h2>
   <table class="t small">
     <tr><th></th><th class="num">Divergences</th><th class="num">R-hat</th><th class="num">Bulk ESS</th><th class="num">E-BFMI</th></tr>
     <tr><td>Centred</td><td class="num">59</td><td class="num">1.037</td><td class="num">49</td><td class="num">0.10</td></tr>
-    <tr class="hl"><td>Non-centred</td><td class="num">0</td><td class="num">1.004</td><td class="num">563</td><td class="num">0.82</td></tr>
+    <tr><td>Non-centred</td><td class="num"><span class="frag" data-frag="a">0</span></td><td class="num"><span class="frag" data-frag="a">1.004</span></td><td class="num"><span class="frag" data-frag="a">563</span></td><td class="num"><span class="frag" data-frag="a">0.82</span></td></tr>
   </table>
   <p class="caption">Same priors, same 300 warm-up iterations, 2,000 kept draws (quick run).</p>
-  <aside class="notes"><p>Fit B of Day 1 was this centred model on the same small districts with the contractor's settings. The repair is the model's form, not more draws.</p></aside>
+  <p class="small frag" data-frag="b"><b>The repair is the model's form, not more draws.</b></p>
+  <aside class="notes"><p>Have someone read the centred row against yesterday's four thresholds: it fails all four. Ask: which bulk ESS do you expect for the other form, with the same number of draws?</p><p>Press 1: 563, and all four pass. Press 2: what did it.</p><p>From Lab 2.3 task 4. Fit B of Day 1 was this centred model on the same small districts with the contractor's settings.</p></aside>
 </section>
 
-<section class="slide" id="tau-interval" data-label="What it missed" data-lo="LO2">
-  <div class="kicker">Lab 2.3, task 5</div>
-  <h2>The centred fit missed the small values of τ</h2>
+<section class="slide" id="tau-interval" data-label="Intervals of τ" data-lo="LO2">
+  <div class="kicker">Did the answer change?</div>
+  <h2>What each form says about τ</h2>
   <div class="bars">
     <div class="row"><span>Centred</span><div class="bar c-coral" style="--w:79%"></div><span class="val">0.095 to 0.491</span></div>
-    <div class="row"><span>Non-centred</span><div class="bar c-teal" style="--w:97%"></div><span class="val">0.018 to 0.514</span></div>
+    <div class="row frag" data-frag="a"><span>Non-centred</span><div class="bar c-teal" style="--w:97%"></div><span class="val">0.018 to 0.514</span></div>
   </div>
-  <p class="small mt">90% intervals of τ for the small districts. Missing small τ means pooling them less than the data allow.</p>
-  <aside class="notes"><p>The bars show the length of each interval on a common scale. The centred interval starts at 0.095: the neck below it was never reached. A participant who reports the centred τ is overstating how different small districts are.</p></aside>
+  <p class="caption">90% intervals of τ for the small districts; a bar shows the length of its interval.</p>
+  <p class="small frag" data-frag="b"><b>The centred fit missed the small values of τ.</b> So it pools these districts less than the data allow.</p>
+  <aside class="notes"><p>Ask: the non-centred form reaches the neck. Where does its interval of τ start? Take a number.</p><p>Press 1: 0.018. Press 2: what the centred fit had missed, and what that does to the districts.</p><p>From Lab 2.3 task 5. The centred interval starts at 0.095: the neck below it was never reached. A participant who reports the centred τ is overstating how different small districts are.</p></aside>
 </section>
 
-<section class="slide" id="target-accept-trap" data-label="target_accept" data-lo="LO1">
-  <div class="kicker">Lab 2.3, stretch</div>
-  <h2>Raising target_accept removed the divergences and not the problem</h2>
+<section class="slide" id="target-accept-trap" data-label="Smaller steps" data-lo="LO1">
+  <div class="kicker">Target acceptance rate 0.99</div>
+  <h2>The centred form again, with a much smaller step</h2>
   <div class="cols cols-2">
     <div class="stack">
       <div class="stat"><div class="big">0</div><div class="lbl">divergences at target_accept 0.99</div></div>
-      <div class="stat"><div class="big">1.144</div><div class="lbl">R-hat, still far above 1.01</div></div>
+      <div class="stat frag" data-frag="a"><div class="big">1.144</div><div class="lbl">R-hat, still far above 1.01</div></div>
     </div>
     <ul class="bullets small">
-      <li>A smaller step reaches a little further into the neck, slowly.</li>
-      <li>The chains still disagree, and τ's interval still starts at 0.061.</li>
-      <li>Change the geometry; do not only shrink the step.</li>
+      <li class="frag" data-frag="b">A smaller step reaches a little further into the neck, slowly.</li>
+      <li class="frag" data-frag="b">The chains still disagree, and τ's interval still starts at 0.061.</li>
+      <li class="frag" data-frag="c"><b>The divergences went, the problem stayed.</b> Change the geometry; do not only shrink the step.</li>
     </ul>
   </div>
-  <aside class="notes"><p>From the course's quick run, 47 seconds against about 20 for the non-centred fit. In full mode (1,000 draws a chain instead of 500): 3 divergences, R-hat 1.096 and τ from 0.052, the same lesson. Some tutorials present target_accept as the fix for divergences. It is a fix only when the divergences are few and the geometry is mild.</p></aside>
+  <aside class="notes"><p>Ask: no divergences now. Which number do you read next?</p><p>Press 1: R-hat, and it fails. Press 2: what the small step did. Press 3: the lesson.</p><p>From the Lab 2.3 stretch, quick run: 47 seconds against about 20 for the non-centred fit. In full mode (1,000 draws a chain instead of 500): 3 divergences, R-hat 1.096 and τ from 0.052, the same lesson. Some tutorials present target_accept as the fix for divergences. It is a fix only when the divergences are few and the geometry is mild.</p></aside>
 </section>
 
-<section class="slide" id="when-centred" data-label="When centred" data-lo="LO2">
-  <div class="kicker">Not a rule of thumb</div>
-  <h2>With strong data in every group, the centred form can be the better one</h2>
+<section class="slide" id="when-centred" data-label="All 140" data-lo="LO2">
+  <div class="kicker">The same form, more data</div>
+  <h2>The centred form on 49 small districts, and on all 140</h2>
   <div class="cols cols-2">
-    <div class="card c-teal flat"><h4>All 140 districts, centred</h4><p class="small mb0">No divergence, bulk ESS above 1,000 in Lab 2.1: large districts pin their own effects, so there is no funnel.</p></div>
     <div class="card c-coral flat"><h4>49 small districts, centred</h4><p class="small mb0">59 divergences in the quick run: little data per district, the prior's funnel dominates.</p></div>
+    <div class="card c-teal flat"><h4>All 140 districts, centred</h4><p class="small mb0"><span class="frag" data-frag="a">No divergence, bulk ESS above 1,000 in Lab 2.1: large districts pin their own effects, so there is no funnel.</span></p></div>
   </div>
-  <div class="callout tip small mt"><b>Choose the form by the data, then check.</b> The diagnostics, not a habit, decide.</div>
-  <aside class="notes"><p>When every group has a lot of data, the non-centred form can show the opposite geometry and sample worse. The course defaults to non-centred because the water authority's districts are mostly thin, and checks every fit.</p></aside>
+  <div class="callout tip small mt frag" data-frag="b"><b>Choose the form by the data, then check.</b> With strong data in every group, the centred form can be the better one. The diagnostics, not a habit, decide.</div>
+  <aside class="notes"><p>Ask: Lab 2.1 fitted all 140 districts in the centred form. Who remembers how many divergences they had?</p><p>Press 1: none, and why. Press 2: the rule.</p><p>When every group has a lot of data, the non-centred form can show the opposite geometry and sample worse. The course defaults to non-centred because the water authority's districts are mostly thin, and checks every fit.</p></aside>
 </section>
 
 <section class="slide" id="check-funnel" data-lo="LO1 LO2">
@@ -358,77 +369,80 @@ eta = deterministic("eta", mu + tau * z)</code></pre>
 
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
-<section class="slide" id="reported-not-happened" data-label="Reporting" data-lo="LO2">
-  <div class="kicker">Lab 2.4, task 1</div>
+<section class="slide" id="reported-not-happened" data-label="Two kinds of district" data-lo="LO2">
+  <div class="kicker">With and without sensors</div>
   <h2>Rural districts without sensors report 30% fewer bursts per kilometre</h2>
   <div class="cols cols-2 mid">
-    <div class="bars">
-      <div class="row"><span>With sensors</span><div class="bar c-teal" style="--w:98%"></div><span class="val">0.244</span></div>
-      <div class="row"><span>Without sensors</span><div class="bar c-coral" style="--w:69%"></div><span class="val">0.173</span></div>
+    <div class="stack">
+      <div class="bars">
+        <div class="row"><span>With sensors</span><div class="bar c-teal" style="--w:98%"></div><span class="val">0.244</span></div>
+        <div class="row"><span>Without sensors</span><div class="bar c-coral" style="--w:69%"></div><span class="val">0.173</span></div>
+      </div>
+      <p class="caption">Reported bursts per km-year, rural districts only.</p>
     </div>
     <ul class="bullets small">
-      <li>Reported bursts per km-year, rural districts only.</li>
-      <li>Real difference, or bursts nobody recorded?</li>
-      <li>The counts alone cannot say: rate λ with reporting p gives the same counts as rate λp fully reported.</li>
+      <li class="frag">Real difference, or bursts nobody recorded?</li>
+      <li class="frag">The counts alone cannot say: rate λ with reporting share p gives the same counts as rate λp fully reported. The two are not <dfn>identified</dfn> by the data.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Of the 76 districts without sensors, 51 are rural. Ask the room how a burst gets into the register without a sensor: a customer calls, a crew sees it. Night-time bursts on a quiet rural main may never be reported.</p></aside>
+  <aside class="notes"><p>Ask: how does a burst get into the register when there is no sensor? A customer calls, or a crew sees it. A night-time burst on a quiet rural main may never be reported.</p><p>Press 1: so two explanations fit the bars. Ask which of them the counts support. Press 2: both, equally.</p><p>From Lab 2.4 task 1. Of the 76 districts without sensors, 51 are rural.</p></aside>
 </section>
 
-<section class="slide" id="measurement-model" data-label="Measurement" data-lo="LO2">
-  <div class="kicker">Under-reporting as measurement error</div>
+<section class="slide" id="measurement-model" data-label="Into the register" data-lo="LO2">
+  <div class="kicker">From a burst to a record</div>
   <h2>Model what was recorded as a share of what happened</h2>
   <div class="flow">
     <div class="step c-navy"><b>True bursts</b>Poisson(km × rate)</div>
-    <div class="arrow">→</div>
-    <div class="step c-amber"><b>Each one reported</b>with probability p</div>
-    <div class="arrow">→</div>
-    <div class="step c-teal"><b>Recorded bursts</b>Poisson(km × rate × p)</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-amber frag" data-frag="a"><b>Each one reported</b>with probability p</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-teal frag" data-frag="b"><b>Recorded bursts</b>Poisson(km × rate × p)</div>
   </div>
-  <pre class="code s mt" data-file="Lab 2.4"><code class="language-python">p = jnp.where(sensors, 1.0, p_raw)      # p_raw ~ Beta(14, 6)
+  <p class="small mt frag" data-frag="c">A record that differs from what happened has a <dfn>measurement error</dfn>; here the model includes it.</p>
+  <pre class="code s frag" data-frag="c" data-file="Lab 2.4"><code class="language-python">p = jnp.where(sensors, 1.0, p_raw)      # p_raw ~ Beta(14, 6)
 y ~ Poisson(exp(log_km + eta[d] + log(p)[d]))</code></pre>
-  <aside class="notes"><p>Thinning a Poisson count keeps it Poisson with the mean multiplied by p; the same holds for the negative binomial of Day 3. Districts with sensors have p = 1 by assumption: an assumption the memo states.</p></aside>
+  <aside class="notes"><p>Press 1: each burst has a chance p of being reported. Ask: the true count is Poisson. What is the distribution of the recorded count?</p><p>Press 2: Poisson again, with the mean multiplied by p; the same holds for the wider count model of Day 3. Press 3: the name, and the term in the code.</p><p>Districts with sensors have p = 1 by assumption: an assumption the memo states. The next slide explains the Beta prior.</p></aside>
 </section>
 
-<section class="slide" id="audit-prior" data-label="Audit prior" data-lo="LO1 LO2">
+<section class="slide" id="audit-prior" data-label="The 2024 audit" data-lo="LO1 LO2">
   <div class="kicker">An informative prior, with its source</div>
   <h2>The 2024 audit sets the prior the data cannot replace</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
       <li>The leak detection team listened to 6 districts without sensors for a season: 28 of 40 bursts found had been reported.</li>
-      <li>Beta(14, 6): mean 0.70, 90% interval 0.52 to 0.85; the audit at half weight.</li>
-      <li>Half weight because six districts in one season may not represent all 76.</li>
+      <li class="frag" data-frag="a">Beta(14, 6), a distribution over shares: mean 0.70, 90% interval 0.52 to 0.85. That is the audit at half weight.</li>
+      <li class="frag" data-frag="b">Half weight because six districts in one season may not represent all 76.</li>
     </ul>
-    <div class="card c-purple flat"><h4>The reason for this prior</h4><p class="small mb0">Cites a measurement, its size and why it was discounted: the standard of Day 1, applied to an informative prior.</p></div>
+    <div class="card c-purple flat frag" data-frag="c"><h4>The reason for this prior</h4><p class="small mb0">Cites a measurement, its size and why it was discounted: the standard of Day 1, applied to an informative prior.</p></div>
   </div>
-  <aside class="notes"><p>Beta(28, 12), the audit at full weight, gives 0.58 to 0.81. The choice between them is a judgement to state, not to hide. The audit itself is part of the synthetic case.</p></aside>
+  <aside class="notes"><p>Read the audit. Ask: would you let these 40 bursts speak for all 76 districts without sensors? What worries you?</p><p>Press 1: we keep its 70% and halve its weight. Press 2: the worry, stated. Press 3: what makes it a good reason.</p><p>Beta(28, 12), the audit at full weight, gives 0.58 to 0.81. The choice between them is a judgement to state, not to hide. The audit itself is part of the synthetic case.</p></aside>
 </section>
 
-<section class="slide" id="bias-removed" data-label="Corrected" data-lo="LO2">
-  <div class="kicker">Lab 2.4, task 4</div>
-  <h2>The reporting term removes the bias of the districts without sensors</h2>
+<section class="slide" id="bias-removed" data-label="Before and after" data-lo="LO2">
+  <div class="kicker">Estimates against the truth, again</div>
+  <h2>Districts without sensors, before and after the reporting term</h2>
   <table class="t small">
     <tr><th>Without sensors, mean log(estimate / truth)</th><th class="num">Lab 2.2 model</th><th class="num">With reporting term</th></tr>
-    <tr class="hl"><td>Rural</td><td class="num">-0.28</td><td class="num">-0.02</td></tr>
-    <tr><td>Suburban</td><td class="num">-0.27</td><td class="num">0.03</td></tr>
-    <tr><td>Urban</td><td class="num">-0.37</td><td class="num">-0.05</td></tr>
+    <tr><td>Rural</td><td class="num">-0.28</td><td class="num"><span class="frag" data-frag="a">-0.02</span></td></tr>
+    <tr><td>Suburban</td><td class="num">-0.27</td><td class="num"><span class="frag" data-frag="a">0.03</span></td></tr>
+    <tr><td>Urban</td><td class="num">-0.37</td><td class="num"><span class="frag" data-frag="a">-0.05</span></td></tr>
   </table>
-  <p class="small mt">Urban districts without sensors had precise counts; their relative interval widens from 0.55 to 0.69. The reporting share is now their main uncertainty.</p>
-  <aside class="notes"><p>Rural districts' intervals were already wide from having few bursts, so the correction moves them up more than it widens them. The districts with sensors are almost unchanged, as they should be.</p></aside>
+  <p class="small mt frag" data-frag="b"><b>The bias is gone, and the uncertainty shows.</b> Urban districts without sensors had precise counts; their relative interval widens from 0.55 to 0.69. The reporting share is now their main uncertainty.</p>
+  <aside class="notes"><p>Ask: how much of the rural -0.28 is left once the model allows for unreported bursts?</p><p>Press 1: almost nothing, in all three kinds. Press 2: the price, which is honest.</p><p>From Lab 2.4 task 4. Rural districts' intervals were already wide from having few bursts, so the correction moves them up more than it widens them. The districts with sensors are almost unchanged, as they should be.</p></aside>
 </section>
 
-<section class="slide" id="prior-carries-it" data-label="Identification" data-lo="LO2">
-  <div class="kicker">Lab 2.4, task 5</div>
+<section class="slide" id="prior-carries-it" data-label="In the memo" data-lo="LO2">
+  <div class="kicker">What the correction rests on</div>
   <h2>The counts taught the model almost nothing about reporting</h2>
   <div class="cols cols-2 mid">
     <div class="stat center"><div class="big">0.98</div><div class="lbl">posterior sd of the reporting share over its prior sd, districts without sensors</div></div>
     <ul class="bullets small">
-      <li>The correction is exactly as good as the audit.</li>
-      <li>The memo must say so, and name the districts that depend on it.</li>
-      <li>Better data on reporting is what Day 4's survey would buy.</li>
+      <li class="frag">The correction is exactly as good as the audit.</li>
+      <li class="frag">The memo must say so, and name the districts that depend on it.</li>
+      <li class="frag">Better data on reporting is what Day 4's survey would buy.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The ratio comes from the course's quick run of Lab 2.4. A participant who changes the audit prior in the stretch sees the corrected rural rates follow it almost one for one. That is not a flaw of the model; it is an honest statement that this question is answered by the audit, not by the burst register.</p></aside>
+  <aside class="notes"><p>Explain the ratio: 1 would mean the data taught the model nothing. Ask: write the one sentence about this ratio that belongs in the memo. Hear two.</p><p>Press 1: what it says about the correction. Press 2: the names the memo must add. Press 3: the way to improve it.</p><p>The ratio comes from the course's quick run of Lab 2.4, task 5. A participant who changes the audit prior in the stretch sees the corrected rural rates follow it almost one for one. That is not a flaw of the model; it is an honest statement that this question is answered by the audit, not by the burst register.</p></aside>
 </section>
 
 <section class="slide" id="check-reporting" data-lo="LO2">
@@ -455,16 +469,16 @@ y ~ Poisson(exp(log_km + eta[d] + log(p)[d]))</code></pre>
   <div class="kicker">Day 2 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Say whom pooling moves</h4><p class="small mb0">Small districts borrow most; check whether they borrow from the right population.</p></div>
-    <div class="card c-coral"><h4>Fix the geometry</h4><p class="small mb0">Divergences at small τ: non-centre the model, then check again.</p></div>
-    <div class="card c-purple"><h4>Model the recording</h4><p class="small mb0">What was reported is not what happened; an audit-based prior carries what the counts cannot.</p></div>
+    <div class="card c-teal frag"><h4>Say whom pooling moves</h4><p class="small mb0">Small districts borrow most; check whether they borrow from the right population.</p></div>
+    <div class="card c-coral frag"><h4>Fix the geometry</h4><p class="small mb0">Divergences at small τ: non-centre the model, then check again.</p></div>
+    <div class="card c-purple frag"><h4>Model the recording</h4><p class="small mb0">What was reported is not what happened; an audit-based prior carries what the counts cannot.</p></div>
   </div>
-  <aside class="notes"><p>Ask each table which of today's findings belongs in the first paragraph of the memo to the director of asset management. Most will say the rural under-estimate: that is the finding with the largest effect on the decision.</p></aside>
+  <aside class="notes"><p>Ask each table which of today's findings belongs in the first paragraph of the memo to the director of asset management. Most will say the rural under-estimate: that is the finding with the largest effect on the decision.</p><p>Then press once per card.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Day 3: Is the model good enough</h2>
-  <p class="lead">Tomorrow's first lab is AI-off: you write the negative binomial version of today's model. Reread Lab 2.4's model before you come.</p>
+  <p class="lead">Tomorrow's first lab is AI-off: you write a version of today's model that lets one district's years vary more. Reread Lab 2.4's model before you come.</p>
   <aside class="notes"><p>Nothing to install. Every Day 3 lab refits its models from U.burst_model, so a participant who did not finish Day 2 starts level.</p></aside>
 </section>

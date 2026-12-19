@@ -80,7 +80,7 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
 
 <section class="slide" id="rootogram" data-label="All counts" data-lo="LO3" data-read="scaled">
   <div class="kicker">One more statistic</div>
-  <h2>Both models against the histogram of all 700 district-years</h2>
+  <h2>Both models against all 700 district-years</h2>
   <div class="figure">
     <svg viewBox="0 0 640 280" role="img" aria-label="Rootogram from the course's run: square roots of the observed frequencies of district-years with 0 to 10 bursts as bars; the Poisson and the negative binomial curves lie almost on top of each other and both follow the bars">
       <title>Observed counts against two models</title>
@@ -262,7 +262,7 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
   <table class="t small frag" data-frag="b">
     <tr><th></th><th>Parameter recovery</th><th>Simulation-based calibration</th></tr>
     <tr><td>Truths tested</td><td>one, chosen by you</td><td>100, drawn from the prior</td></tr>
-    <tr><td>Fits</td><td class="num">1</td><td class="num">100</td></tr>
+    <tr><td>Fits</td><td>1</td><td>100</td></tr>
     <tr><td>Passes by luck</td><td>often</td><td>rarely</td></tr>
     <tr><td>Finds a prior of the wrong width</td><td>only if the chosen truth is far from the prior's centre</td><td>yes</td></tr>
   </table>

@@ -22,7 +22,7 @@ Participants build Bayesian models that support decisions and judge models built
 | LO2 | Design a hierarchical model for districts with very unequal data and defend the pooling it implies, given 140 districts, a third with fewer than five recorded bursts | Performance | no-, complete- and partial-pooling estimates with a written defence |
 | LO3 | Evaluate competing models by posterior predictive checks and approximate leave-one-out cross-validation and choose one for the decision, given three candidate models of the same data | Performance | a comparison table with check plots and the reasoning |
 | LO4 | Diagnose an error in a model implementation by parameter recovery and simulation-based calibration, given a model with a seeded coding error | Performance | calibration plots that locate the error and a corrected model that passes |
-| LO5 | Decide a replacement plan by expected utility under the posterior and price further data by its value of information, given costs, a capital budget and an offered acoustic leak survey | Performance | a two-page memo with the plan, its expected loss and a verdict on the survey |
+| LO5 | Choose a replacement plan as the Bayes action, the plan with the lowest expected loss under the posterior, and price further data by its value of information, given costs, a capital budget and an offered acoustic leak survey | Performance | a two-page memo with the plan, its expected loss and a verdict on the survey |
 | LO6 | Review another analyst's Bayesian analysis for priors, computation, checking and reporting, given an analysis with six planted flaws | Performance | a review that finds at least four flaws and ranks them by effect on the decision |
 
 <!-- academy:units -->

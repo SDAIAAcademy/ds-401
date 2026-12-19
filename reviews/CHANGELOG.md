@@ -1,5 +1,17 @@
 # Changes
 
+## 2027.3.0 (2026-12-20)
+
+Pacing pass: each term is introduced where the course first needs it, and slides reveal their points in the order the trainer speaks them. No topic, dataset, measured number, lab, checkpoint key or practice-bank key changed.
+
+- Added: day 1 opens with a map of the course (`course-map`), and `recap-glm` now gives one line on each idea the course assumes (exposure, offset, likelihood, maximum likelihood). Recap lines for clustered standard errors (`recall-clustered`), the negative binomial (`negbin`) and the expected value (`recall-ev`).
+- Changed: a slide that asks the room to predict no longer shows the answer first: its heading is a question or names the topic, and the finding is the last reveal. Kickers name ideas, not lab tasks, and the trainer notes follow the presses.
+- Changed: each method is named after the problem it solves (for example the prior predictive check, shrinkage, the funnel, PSIS-LOO, simulation-based calibration, the optimiser's curse, EVPI and EVSI).
+- Moved: `sbc-result` now follows Lab 3.3, because it shows the coding error the lab asks participants to find; `one-run-proves-little` and `recovery-vs-sbc` no longer name it.
+- Changed: the day 1 slides on the supplied fits no longer name the fit, so Lab 1.4's verdicts stay open.
+- Changed: `p-worst` lists its districts by raw rank; the net-saving figures of `promise-vs-delivery` are in the trainer notes.
+- Fixed: README outcome LO5 now matches the manifest; `defend-pooling` gives the typical rural shrinkage as more than half, as `shrinkage-by-kind` shows.
+
 ## 2027.2.0 (2026-12-14)
 
 Source: the 2027 track alignment of the Data Science path (concept ownership, pace and exam-style practice).

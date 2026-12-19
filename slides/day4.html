@@ -195,7 +195,7 @@ p_top10 = (ranks &lt;= 10).mean(axis=0)                  # probability of being 
     <div class="arrow frag" data-frag="b">→</div><div class="step c-amber frag" data-frag="b"><b>2 · Selection</b>the plan picks the highest, so it picks many that are too high</div>
     <div class="arrow frag" data-frag="c">→</div><div class="step c-coral frag" data-frag="c"><b>3 · Surprise</b>the chosen districts fall back to their true rates</div>
   </div>
-  <p class="small mt frag" data-frag="c">This is the <dfn data-term="optimiser's curse|optimiser’s curse|the curse">optimiser's curse</dfn>: what is chosen because it looks best was partly luck.</p>
+  <p class="small mt frag" data-frag="c">This is the <dfn data-term="optimiser's curse|optimiser’s curse">optimiser's curse</dfn>: what is chosen because it looks best was partly luck.</p>
   <div class="callout tip small frag" data-frag="d"><b>The cure.</b> Choose on estimates that already allow for the noise. The posterior shrinks short records before the plan sees them.</div>
   <aside class="notes"><p>Read step 1. Ask the heading: errors go both ways, so why do they not cancel in the plan?</p><p>Press 1: the plan picks from one side. Press 2: the result and its name. Press 3: the cure. Ask the room where else they meet it: the best of several models on a validation set, the vendor whose pilot looked best, the highest-scoring candidate.</p><p>The expected promise of whatever is chosen exceeds its expected delivery whenever estimates are noisy and the choice is the maximum, even when every single estimate is unbiased.</p><p>Source: Smith and Winkler (2006), The optimizer's curse: skepticism and postdecision surprise in decision analysis, Management Science 52(3).</p></aside>
 </section>

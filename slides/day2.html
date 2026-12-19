@@ -111,7 +111,7 @@ numpyro.sample("y", dist.Poisson(jnp.exp(log_km + eta[d])), obs=y)</code></pre>
     <tr><td>Urban</td><td class="num">11.4</td><td class="num">0.084</td><td class="num"><span class="frag" data-frag="a">0.79</span></td></tr>
   </table>
   <p class="small mt frag" data-frag="b">A rural year is mostly chance; an urban year mostly reflects the district. The same share is what makes clustered standard errors wider.</p>
-  <aside class="notes"><p>Ask: a rural district has a bad year. Is that mostly the district, or mostly chance? Vote, then let them work out the share for the rural row: 0.31 / (0.31 + 1.25).</p><p>Press 1: 0.20, 0.58 and 0.79. Press 2: in words.</p><p>The within-district variance of a Poisson count on the log scale is about ln(1 + 1/λ) for a mean of λ a year; the yearly means are the five-year counts of the own-record slide divided by five. This is the intra-class correlation on the log scale; with five years per district, the design effect would be 1 + 4 × share.</p><p>Source: Nakagawa, Johnson and Schielzeth (2017), The coefficient of determination R² and intra-class correlation coefficient from generalized linear mixed-effects models revisited and expanded, Journal of the Royal Society Interface 14.</p></aside>
+  <aside class="notes"><p>Ask: work out the share for the rural row, 0.31 / (0.31 + 1.25). Then say what one bad year tells you about a rural district.</p><p>Press 1: 0.20, 0.58 and 0.79. Press 2: in words.</p><p>The within-district variance of a Poisson count on the log scale is about ln(1 + 1/λ) for a mean of λ a year; the yearly means are the five-year counts of the own-record slide divided by five. This is the intra-class correlation on the log scale; with five years per district, the design effect would be 1 + 4 × share.</p><p>Source: Nakagawa, Johnson and Schielzeth (2017), The coefficient of determination R² and intra-class correlation coefficient from generalized linear mixed-effects models revisited and expanded, Journal of the Royal Society Interface 14.</p></aside>
 </section>
 
 <section class="slide" id="rural-pull" data-label="Rural gap" data-lo="LO2">
@@ -253,7 +253,7 @@ eta = mu + tau * z             # district effect around it</code></pre>
 
 <section class="slide" id="the-funnel" data-label="Small districts" data-lo="LO1 LO2" data-read="scaled">
   <div class="kicker">The shape the sampler must follow</div>
-  <h2>When τ is small, every district effect must squeeze into a narrow neck</h2>
+  <h2>The draws of one small district's effect, against the spread τ</h2>
   <div class="figure">
     <svg viewBox="0 0 640 300" role="img" aria-label="A funnel: on the vertical axis log tau, on the horizontal axis one district effect; the cloud of draws is wide at the top where tau is large and narrows to a thin neck at the bottom where tau is small; divergent draws cluster in the neck">
       <title>One district effect against log τ</title>
@@ -271,7 +271,7 @@ eta = mu + tau * z             # district effect around it</code></pre>
     <div class="caption">Sketch. <span class="frag" data-frag="a">In Lab 2.3's quick run, every one of this model's 59 divergences had τ below its median; in full mode, all 108.</span></div>
   </div>
   <p class="small frag" data-frag="b">This shape is a <dfn>funnel</dfn>. A step size that suits the mouth is far too large for the neck.</p>
-  <aside class="notes"><p>Explain the axes: each point is one draw. Trace the shape from top to bottom. Yesterday's fit with 741 divergences had this shape. Ask: warm-up picks one step size for the whole shape. Where will the sampler's paths break?</p><p>Press 1: in the neck. Press 2: the name and the reason.</p><p>The step size tuned in warm-up suits the wide mouth, where most of the volume is; in the neck it is far too large, the path's energy blows up, and the sampler reports a divergence and never explores the neck. Small τ is exactly the region that says "these districts are alike": missing it overstates the spread.</p><p>Sources: Betancourt and Girolami (2013), Hamiltonian Monte Carlo for Hierarchical Models.</p></aside>
+  <aside class="notes"><p>Explain the axes: each point is one draw. Trace the shape from top to bottom: when τ is small, the effect has little room. Yesterday's fit with 741 divergences had this shape. Ask: warm-up picks one step size for the whole shape. Where will the sampler's paths break?</p><p>Press 1: in the neck. Press 2: the name and the reason.</p><p>The step size tuned in warm-up suits the wide mouth, where most of the volume is; in the neck it is far too large, the path's energy blows up, and the sampler reports a divergence and never explores the neck. Small τ is exactly the region that says "these districts are alike": missing it overstates the spread.</p><p>Sources: Betancourt and Girolami (2013), Hamiltonian Monte Carlo for Hierarchical Models.</p></aside>
 </section>
 
 <section class="slide" id="centred-vs-noncentred" data-label="Two forms" data-lo="LO1 LO2">
@@ -401,7 +401,7 @@ eta = deterministic("eta", mu + tau * z)</code></pre>
   <p class="small mt frag" data-frag="c">A record that differs from what happened has a <dfn>measurement error</dfn>; here the model includes it.</p>
   <pre class="code s frag" data-frag="c" data-file="Lab 2.4"><code class="language-python">p = jnp.where(sensors, 1.0, p_raw)      # p_raw ~ Beta(14, 6)
 y ~ Poisson(exp(log_km + eta[d] + log(p)[d]))</code></pre>
-  <aside class="notes"><p>Press 1: each burst has a chance p of being reported. Ask: the true count is Poisson. What is the distribution of the recorded count?</p><p>Press 2: Poisson again, with the mean multiplied by p; the same holds for the wider count model of Day 3. Press 3: the name, and the term in the code.</p><p>Districts with sensors have p = 1 by assumption: an assumption the memo states. The next slide explains the Beta prior.</p></aside>
+  <aside class="notes"><p>Press 1: each burst has a chance p of being reported. Press 2: the recorded count is Poisson again, with the mean multiplied by p; the same holds for the wider count model of Day 3. Ask: the counts cannot tell us p. Where could its value come from?</p><p>Press 3: the name, and in the code a prior on p. The next slide gives the source of that prior.</p><p>Districts with sensors have p = 1 by assumption: an assumption the memo states.</p></aside>
 </section>
 
 <section class="slide" id="audit-prior" data-label="The 2024 audit" data-lo="LO1 LO2">

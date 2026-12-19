@@ -113,7 +113,7 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
     <tr><td>Total bursts in the network</td><td><span class="frag" data-frag="d">none: the fit forces it</span></td></tr>
   </table>
   <p class="small mt frag" data-frag="d">Written down first, a check cannot be chosen because it passes.</p>
-  <aside class="notes"><p>For each of the first three rows, ask: if the model gets this statistic wrong, what goes wrong in Day 4's plan?</p><p>Presses 1 to 3: one row each. Press 4: the total, which the room has already met, and the rule.</p><p>Lab 3.1 computes the first two. The third is a suggestion for the capstone, where each participant names their statistics in the README before running the checks. A check list chosen after seeing the plots is a list of checks that passed.</p></aside>
+  <aside class="notes"><p>Press 1: the first row is the example, which the room has met. For the next two rows, ask: if the model gets this statistic wrong, what goes wrong in Day 4's plan?</p><p>Presses 2 and 3: one row each. Press 4: the total, which the room has already met, and the rule.</p><p>Lab 3.1 computes the first two. The third is a suggestion for the capstone, where each participant names their statistics in the README before running the checks. A check list chosen after seeing the plots is a list of checks that passed.</p></aside>
 </section>
 
 <section class="slide" id="check-ppc" data-lo="LO3">
@@ -259,14 +259,14 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
   <div class="kicker">Testing model code</div>
   <h2>How would you make luck less likely?</h2>
   <p class="small frag" data-frag="a">Repeat the recovery with many truths drawn from the prior: <dfn data-term="simulation-based calibration|calibration">simulation-based calibration</dfn>.</p>
-  <table class="t small">
-    <tr><th></th><th>Parameter recovery</th><th><span class="frag" data-frag="b">Simulation-based calibration</span></th></tr>
-    <tr><td>Truths tested</td><td>one, chosen by you</td><td><span class="frag" data-frag="b">100, drawn from the prior</span></td></tr>
-    <tr><td>Fits</td><td class="num">1</td><td class="num"><span class="frag" data-frag="b">100</span></td></tr>
-    <tr><td>Passes by luck</td><td>often</td><td><span class="frag" data-frag="b">rarely</span></td></tr>
-    <tr><td>Finds a prior of the wrong width</td><td>only if the chosen truth is far from the prior's centre</td><td><span class="frag" data-frag="b">yes</span></td></tr>
+  <table class="t small frag" data-frag="b">
+    <tr><th></th><th>Parameter recovery</th><th>Simulation-based calibration</th></tr>
+    <tr><td>Truths tested</td><td>one, chosen by you</td><td>100, drawn from the prior</td></tr>
+    <tr><td>Fits</td><td class="num">1</td><td class="num">100</td></tr>
+    <tr><td>Passes by luck</td><td>often</td><td>rarely</td></tr>
+    <tr><td>Finds a prior of the wrong width</td><td>only if the chosen truth is far from the prior's centre</td><td>yes</td></tr>
   </table>
-  <aside class="notes"><p>Read the column for parameter recovery. Ask the heading and take two ideas.</p><p>Press 1: many truths, and from the prior. Press 2: what that buys, row by row.</p><p>Recovery is still the right first step: it is cheap and catches gross errors such as a wrong sign or a missing offset. Calibration is what a model that feeds a capital plan deserves.</p></aside>
+  <aside class="notes"><p>Ask the heading and take two ideas before any press.</p><p>Press 1: many truths, and from the prior. Press 2: what that buys, row by row.</p><p>Recovery is still the right first step: it is cheap and catches gross errors such as a wrong sign or a missing offset. Calibration is what a model that feeds a capital plan deserves.</p></aside>
 </section>
 
 <section class="slide" id="sbc-steps" data-label="The truth's rank" data-lo="LO4">

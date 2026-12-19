@@ -279,7 +279,7 @@ w = w / w.sum()   # posterior weights on the grid</code></pre>
     <pre class="code s frag" data-frag="a" data-file="Lab 1.3, task 5"><code class="language-python">mu = np.exp(a + b @ X[j]) * km[j]   # one value per draw
 np.quantile(mu, [0.5, 0.05, 0.95])</code></pre>
   </div>
-  <aside class="notes"><p>Ask: you want an interval for next year's bursts in D017. Do you take the median rate and multiply by the length, or something else?</p><p>Press 1: compute in each draw, then summarise. Press 2: the same habit for money.</p><p>Stress the habit: never summarise early. Averaging the rate first and then computing costs gives the wrong expected cost when the cost is not linear (Day 4).</p></aside>
+  <aside class="notes"><p>Ask: you want an interval for next year's bursts in D017. What do you compute in each draw?</p><p>Press 1: compute in each draw, then summarise. Press 2: the same habit for money.</p><p>Stress the habit: never summarise early. Averaging the rate first and then computing costs gives the wrong expected cost when the cost is not linear (Day 4).</p></aside>
 </section>
 
 <section class="slide" id="hmc-intuition" data-label="Sampler moves" data-lo="LO1">

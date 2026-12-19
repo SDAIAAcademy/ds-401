@@ -24,19 +24,19 @@
 
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
-<section class="slide" id="recall-ev" data-label="Recall" data-lo="LO5">
-  <div class="kicker">Recall from DS-201</div>
-  <h2>Expected value over a few scenarios becomes expected loss over the posterior</h2>
-  <div class="cols cols-2">
-    <div class="card c-navy flat"><h4>DS-201</h4><p class="small mb0">A handful of scenarios with stated probabilities; each action's payoff weighed by them; the highest expected value wins.</p></div>
-    <div class="card c-teal flat"><h4>Today</h4><p class="small mb0">The scenarios are 2,000 posterior draws, equally likely. The payoff is a loss in riyals. The action with the lowest posterior expected loss is the <b>Bayes action</b>.</p></div>
-  </div>
-  <p class="small mt">Nothing else is new about the arithmetic. What is new is where the probabilities come from: the model, checked on Day 3.</p>
-  <aside class="notes"><p>One slide only: DS-201 teaches the expected value of a decision. Here the probabilities are not chosen by the analyst; they are the posterior, and every draw carries the reporting term, the pooling and the dispersion. Loss and utility are the same idea with opposite signs; this course works in costs, so lower is better.</p></aside>
+<section class="slide" id="recall-ev" data-label="Averages" data-lo="LO5">
+  <div class="kicker">From rates to riyals</div>
+  <h2>What does an action cost when the rate is uncertain?</h2>
+  <div class="callout recap"><b>Recap.</b> The expected value of an action is the average of its results, each weighted by its probability.</div>
+  <ul class="bullets small mt">
+    <li class="frag">Here the futures are 2,000 posterior draws, equally likely, so the weighted average is a plain mean.</li>
+    <li class="frag">The result is a cost in riyals. Its mean over the draws is the action's <dfn>expected loss</dfn>: lower is better.</li>
+  </ul>
+  <aside class="notes"><p>Read the recap line. Ask: an analyst usually writes down three scenarios and guesses their probabilities. What do we have instead?</p><p>Press 1: 2,000 draws from a checked model, each one possible future. Press 2: the quantity we average, and its name.</p><p>The probabilities are not chosen by the analyst: every draw carries the reporting term, the pooling and the dispersion. Loss and utility are the same idea with opposite signs; this course works in costs. Depth on the expected value of a decision is in DS-201.</p></aside>
 </section>
 
 <section class="slide" id="decision-table" data-label="Decision table" data-lo="LO5">
-  <div class="kicker">Expected loss and the Bayes action</div>
+  <div class="kicker">What each action costs</div>
   <h2>Three actions, one loss each, computed for every posterior draw</h2>
   <pre class="code s" data-file="Lab 4.1"><code class="language-python">loss(action) = cost_per_km * km + rate * km * 80_000 * (20 - years * reduction)</code></pre>
   <table class="t small mt">
@@ -46,59 +46,61 @@
     <tr><td>Re-pipe the mains</td><td class="num">400,000</td><td class="num">90%</td><td class="num">20 years</td></tr>
   </table>
   <p class="caption">Synthetic planning numbers (data/costs.json); a burst costs SAR 80,000; horizon 20 years.</p>
-  <aside class="notes"><p>Work one district on the board: 10 km at 0.25 bursts per km-year expects 50 bursts in 20 years. Wait: SAR 4.0 million. Repair: 0.4 million plus 42.5 bursts, 3.8 million. Re-pipe: 4.0 million plus 5 bursts, 4.4 million. Repair wins at this rate. Per kilometre, waiting is cheapest below about 0.17 bursts per km-year and re-piping above 0.30. The next slide does the same for three draws instead of one rate.</p></aside>
+  <p class="small frag">10 km at 0.10 bursts per km-year, SAR million: wait 1.60, repair 1.76, re-pipe 4.16.</p>
+  <aside class="notes"><p>Ask: a 10 km district has 0.10 bursts per km-year. What does each action cost over 20 years? Two minutes, in pairs.</p><p>On the board: 20 bursts expected. Wait: SAR 1.60 million. Repair: 0.40 million plus 17 bursts, 1.76. Re-pipe: 4.00 million plus 2 bursts, 4.16. Press 1: the three answers.</p><p>Per kilometre, waiting is cheapest below about 0.17 bursts per km-year and re-piping above 0.30. Keep those two thresholds back until the next slide is done.</p></aside>
 </section>
 
-<section class="slide" id="bayes-action" data-label="Bayes action" data-lo="LO5">
+<section class="slide" id="bayes-action" data-label="Three draws" data-lo="LO5">
   <div class="kicker">A worked example</div>
-  <h2>Each action wins one draw; only the average can choose</h2>
+  <h2>Which action would you fund for this district?</h2>
   <table class="t small">
-    <tr><th>10 km district, three equally likely draws</th><th class="num">Rate 0.10</th><th class="num">Rate 0.20</th><th class="num">Rate 0.45</th><th class="num">Expected loss</th></tr>
-    <tr><td>Wait</td><td class="num">1.60</td><td class="num">3.20</td><td class="num">7.20</td><td class="num">4.00</td></tr>
-    <tr class="hl"><td>Repair</td><td class="num">1.76</td><td class="num">3.12</td><td class="num">6.52</td><td class="num">3.80</td></tr>
-    <tr><td>Re-pipe</td><td class="num">4.16</td><td class="num">4.32</td><td class="num">4.72</td><td class="num">4.40</td></tr>
+    <tr><th>10 km district, three equally likely draws</th><th class="num">Rate 0.10</th><th class="num">Rate 0.20</th><th class="num">Rate 0.45</th><th class="num"><span class="frag" data-frag="a">Expected loss</span></th></tr>
+    <tr><td>Wait</td><td class="num">1.60</td><td class="num">3.20</td><td class="num">7.20</td><td class="num"><span class="frag" data-frag="a">4.00</span></td></tr>
+    <tr><td>Repair</td><td class="num">1.76</td><td class="num">3.12</td><td class="num">6.52</td><td class="num"><span class="frag" data-frag="a">3.80</span></td></tr>
+    <tr><td>Re-pipe</td><td class="num">4.16</td><td class="num">4.32</td><td class="num">4.72</td><td class="num"><span class="frag" data-frag="a">4.40</span></td></tr>
   </table>
-  <p class="caption">SAR million over 20 years, from the formula on the previous slide.</p>
-  <div class="callout tip small mt"><b>Average the loss, then choose.</b> A vote of the best action in each draw is a three-way tie here; the expected loss picks repair.</div>
-  <aside class="notes"><p>Illustrative draws chosen by hand, not from the posterior; their mean is 0.25, the rate of the previous slide. Keep this table on the board: session 3 reuses it to compute the value of perfect information. Choosing per draw and taking the most frequent action is a different and worse rule; it ignores how much is lost when the choice is wrong.</p></aside>
+  <p class="caption">SAR million over 20 years.</p>
+  <div class="callout tip small mt frag" data-frag="b"><b>Average the loss, then choose.</b> Each action wins one draw, so a vote is a tie. The action with the lowest expected loss is the <dfn>Bayes action</dfn>: here, repair.</div>
+  <aside class="notes"><p>Ask: find the cheapest action in each column, then say which one you would fund. Let the room notice that each action wins once.</p><p>Press 1: the averages. Press 2: the rule and its name.</p><p>Illustrative draws chosen by hand, not from the posterior; their mean is 0.25. Keep this table on the board: session 3 reuses it. Choosing per draw and taking the most frequent action is a different and worse rule; it ignores how much is lost when the choice is wrong.</p></aside>
 </section>
 
-<section class="slide" id="eu-steps" data-label="Expected loss" data-lo="LO5">
+<section class="slide" id="eu-steps" data-label="All districts" data-lo="LO5">
   <div class="kicker">Step by step</div>
-  <h2>For 140 districts: average the loss over 2,000 draws, then choose</h2>
+  <h2>The same rule for 140 districts and 2,000 draws</h2>
   <div class="flow">
     <div class="step c-navy"><b>1 · Draws</b>2,000 posterior rates for each of 140 districts</div>
     <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · Losses</b>each action's loss in each draw: 3 × 2,000 × 140</div>
     <div class="arrow frag" data-frag="c">→</div><div class="step c-teal frag" data-frag="c"><b>3 · Choose</b>the action with the lowest expected loss in each district</div>
   </div>
-  <div class="callout tip mt frag"><b>Result.</b> Wait in 87 districts, repair 38, re-pipe 15.</div>
-  <aside class="notes"><p>Numbers from data/posterior/rates.npz, the posterior of the model chosen on Day 3 (Lab 4.1, quick run). The array has one axis for actions, one for draws and one for districts; the mean is over the draws only.</p></aside>
+  <div class="callout tip mt frag" data-frag="d"><b>Result.</b> Wait in 87 districts, repair 38, re-pipe 15.</div>
+  <aside class="notes"><p>Press 1: the losses. Press 2: the choice. Ask: in how many of the 140 districts is waiting the best action? Take numbers.</p><p>Press 3: 87.</p><p>Numbers from data/posterior/rates.npz, the posterior of the model chosen on Day 3 (Lab 4.1, quick run). The array has one axis for actions, one for draws and one for districts; the mean is over the draws only.</p></aside>
 </section>
 
-<section class="slide" id="plug-in" data-label="Plug-in" data-lo="LO5">
-  <div class="kicker">Lab 4.1, tasks 4 and 5</div>
-  <h2>Deciding on the median rate gets three rural districts wrong</h2>
+<section class="slide" id="plug-in" data-label="One number" data-lo="LO5">
+  <div class="kicker">Deciding on one number per district</div>
+  <h2>What if you decide on the median rate alone?</h2>
+  <p class="small">Putting a single estimate into the loss is a <dfn data-term="plug-in">plug-in</dfn> decision. It agrees with the Bayes action except here:</p>
   <table class="t small">
-    <tr><th>District</th><th>Kind</th><th>Sensors</th><th>Median plug-in</th><th>Bayes action</th><th class="num">Mean / median</th></tr>
-    <tr><td>D045</td><td>rural</td><td>yes</td><td>wait</td><td>repair</td><td class="num">1.05</td></tr>
-    <tr><td>D069</td><td>rural</td><td>no</td><td>repair</td><td>re-pipe</td><td class="num">1.03</td></tr>
-    <tr><td>D091</td><td>rural</td><td>no</td><td>wait</td><td>repair</td><td class="num">1.03</td></tr>
+    <tr><th>District</th><th>Kind</th><th>Sensors</th><th>Median plug-in</th><th><span class="frag" data-frag="a">Bayes action</span></th><th class="num"><span class="frag" data-frag="b">Mean / median</span></th></tr>
+    <tr><td>D045</td><td>rural</td><td>yes</td><td>wait</td><td><span class="frag" data-frag="a">repair</span></td><td class="num"><span class="frag" data-frag="b">1.05</span></td></tr>
+    <tr><td>D069</td><td>rural</td><td>no</td><td>repair</td><td><span class="frag" data-frag="a">re-pipe</span></td><td class="num"><span class="frag" data-frag="b">1.03</span></td></tr>
+    <tr><td>D091</td><td>rural</td><td>no</td><td>wait</td><td><span class="frag" data-frag="a">repair</span></td><td class="num"><span class="frag" data-frag="b">1.03</span></td></tr>
   </table>
-  <p class="small mt">The mean plug-in agrees everywhere: these losses are straight lines in the rate. The median sits below the mean of a skewed posterior.</p>
-  <aside class="notes"><p>Be honest about the size: with linear losses, deciding on the posterior mean is exactly right, so the Bayesian advantage today is not in this table. It is in the ranking, where a plan's promise has to survive the noise (session 2), and in the survey, where the whole distribution decides the value (session 3). A report of medians is the common case, which is why these three districts are worth showing.</p></aside>
+  <p class="small mt frag" data-frag="c">The mean plug-in agrees everywhere: these losses are straight lines in the rate. The median of a skewed posterior sits below its mean.</p>
+  <aside class="notes"><p>Ask: in these three districts the median does too little or too much. Which, and why?</p><p>Press 1: too little, each time. Press 2: the mean is above the median. Press 3: why that matters here, and why the mean is safe.</p><p>From Lab 4.1, tasks 4 and 5. Be honest about the size: with linear losses, deciding on the posterior mean is exactly right, so the Bayesian advantage today is not in this table. It is in the ranking (session 2) and in the survey, where the whole distribution decides the value (session 3). A report of medians is the common case, which is why these three districts are worth showing.</p></aside>
 </section>
 
 <section class="slide" id="three-rules" data-label="Three rules" data-lo="LO5">
-  <div class="kicker">Lab 4.1, stretch</div>
-  <h2>Three rules on one posterior give three different plans</h2>
+  <div class="kicker">A more cautious rule</div>
+  <h2>Three rules on one posterior</h2>
   <table class="t small">
     <tr><th>Rule</th><th class="num">Districts that differ from the Bayes action</th><th>What it costs</th></tr>
-    <tr class="hl"><td>Lowest expected loss (Bayes action)</td><td class="num">–</td><td>the reference</td></tr>
+    <tr><td>Lowest expected loss (Bayes action)</td><td class="num">–</td><td>the reference</td></tr>
     <tr><td>Lowest loss at the median rate</td><td class="num">3</td><td>under-serves skewed rural districts</td></tr>
-    <tr><td>Lowest 90th percentile of loss (cautious)</td><td class="num">43</td><td>SAR 11.6 million more expected loss</td></tr>
+    <tr><td>Lowest 90th percentile of loss (cautious)</td><td class="num"><span class="frag" data-frag="a">43</span></td><td><span class="frag" data-frag="a">SAR 11.6 million more expected loss</span></td></tr>
   </table>
-  <div class="callout tip small mt"><b>When the loss bends.</b> A fine above a threshold or a service target makes the loss curved in the rate; then even the mean plug-in fails, and only the whole posterior gives the Bayes action.</div>
-  <aside class="notes"><p>Lab 4.1 quick run. The cautious rule is not wrong: it is a different loss, one that weighs bad outcomes more. Whoever chooses it should know it buys protection in the worst draws for SAR 11.6 million in expectation. The checkpoint that follows uses a threshold loss.</p></aside>
+  <div class="callout tip small mt frag" data-frag="b"><b>When the loss bends.</b> A service target makes the loss curved in the rate; then even the mean plug-in fails, and only the whole posterior gives the Bayes action.</div>
+  <aside class="notes"><p>Ask: a cautious director wants to protect against the worst tenth of futures. In how many districts does the action change? Take numbers.</p><p>Press 1: 43, and its price. Press 2: when one number per district is not enough.</p><p>From the Lab 4.1 stretch, quick run. The cautious rule is not wrong: it is a different loss, one that weighs bad outcomes more. Whoever chooses it should know it buys protection in the worst draws for SAR 11.6 million in expectation. The checkpoint that follows uses a threshold loss: do not give its example here.</p></aside>
 </section>
 
 <section class="slide" id="check-eu" data-lo="LO5">
@@ -131,93 +133,93 @@
   <pre class="code s" data-file="Lab 4.2"><code class="language-python">ranks = (-rate).argsort(axis=1).argsort(axis=1) + 1   # 2,000 draws × 140 districts; 1 = worst
 p_top10 = (ranks &lt;= 10).mean(axis=0)                  # probability of being among the 10 worst</code></pre>
   <ul class="bullets small mt">
-    <li>Each draw ranks all 140 districts; a district's ranks over the draws are the posterior of its rank.</li>
-    <li>"Among the 10 worst" is then a probability, not a yes or no.</li>
-    <li>The consultant's list is one ranking of raw rates, with no way to show how sure it is.</li>
+    <li>Each draw ranks all 140 districts, so "among the 10 worst" becomes a probability, not a yes or no.</li>
+    <li class="frag">Over all districts these probabilities add up to 10: each draw has exactly ten places.</li>
+    <li class="frag">The consultant's list is one ranking, with no measure of doubt.</li>
   </ul>
-  <aside class="notes"><p>The double argsort turns rates into ranks within each row. Ask the room what the probabilities must add up to across all districts: 10, because each draw has exactly ten places. That check is in the lab.</p></aside>
+  <aside class="notes"><p>Walk the two lines; the double argsort turns rates into ranks within each row. Ask: what must these probabilities add up to across the 140 districts?</p><p>Press 1: 10. That check is in the lab. Press 2: what the consultant's list cannot say.</p></aside>
 </section>
 
 <section class="slide" id="p-worst" data-label="Among the worst" data-lo="LO5">
-  <div class="kicker">Lab 4.2, tasks 1 and 2</div>
-  <h2>No district is surely among the 10 worst</h2>
+  <div class="kicker">The 10 worst districts</div>
+  <h2>How sure are we that a district is among the 10 worst?</h2>
   <div class="cols cols-2">
     <table class="t small">
-      <tr><th>District</th><th class="num">Raw rank</th><th class="num">Median rank</th><th class="num">P(10 worst)</th></tr>
-      <tr><td>D027, rural</td><td class="num">7</td><td class="num">4</td><td class="num">0.80</td></tr>
-      <tr><td>D017, suburban</td><td class="num">2</td><td class="num">7</td><td class="num">0.75</td></tr>
-      <tr><td>D061, rural</td><td class="num">10</td><td class="num">6</td><td class="num">0.74</td></tr>
-      <tr><td>D010, rural</td><td class="num">1</td><td class="num">8</td><td class="num">0.63</td></tr>
-      <tr class="hl"><td>D073, rural</td><td class="num">3</td><td class="num">26</td><td class="num">0.09</td></tr>
+      <tr><th>District</th><th class="num">Raw rank</th><th class="num"><span class="frag" data-frag="a">Median rank</span></th><th class="num"><span class="frag" data-frag="a">P(10 worst)</span></th></tr>
+      <tr><td>D010, rural</td><td class="num">1</td><td class="num"><span class="frag" data-frag="a">8</span></td><td class="num"><span class="frag" data-frag="a">0.63</span></td></tr>
+      <tr><td>D017, suburban</td><td class="num">2</td><td class="num"><span class="frag" data-frag="a">7</span></td><td class="num"><span class="frag" data-frag="a">0.75</span></td></tr>
+      <tr><td>D073, rural</td><td class="num">3</td><td class="num"><span class="frag" data-frag="a">26</span></td><td class="num"><span class="frag" data-frag="a">0.09</span></td></tr>
+      <tr><td>D027, rural</td><td class="num">7</td><td class="num"><span class="frag" data-frag="a">4</span></td><td class="num"><span class="frag" data-frag="a">0.80</span></td></tr>
+      <tr><td>D061, rural</td><td class="num">10</td><td class="num"><span class="frag" data-frag="a">6</span></td><td class="num"><span class="frag" data-frag="a">0.74</span></td></tr>
     </table>
     <div class="stack">
-      <div class="stat"><div class="big">8</div><div class="lbl">districts above 0.5</div></div>
-      <div class="stat"><div class="big">0</div><div class="lbl">districts above 0.9</div></div>
+      <div class="stat frag" data-frag="b"><div class="big">8</div><div class="lbl">of 140 districts above 0.5</div></div>
+      <div class="stat frag" data-frag="b"><div class="big">0</div><div class="lbl">districts above 0.9</div></div>
     </div>
   </div>
-  <aside class="notes"><p>Lab 4.2, quick run. D073 ranks third on its raw rate (7 bursts on 2.8 km, with sensors) and has a 9% chance of being among the 10 worst: pooling sees a short record. D027 and D061, without sensors, rise because the reporting term adds back the bursts they did not record. A board that hears "the 10 worst districts" hears a certainty the data do not have.</p></aside>
+  <aside class="notes"><p>The five districts are in the order of their raw rates. Ask: one of them has less than a 10% chance of being among the 10 worst. Which?</p><p>Press 1: D073. It has 7 bursts on 2.8 km, with sensors: pooling sees a short record. Ask: how many of the 140 are above 0.9? Press 2: none.</p><p>From Lab 4.2 tasks 1 and 2, quick run. D027 and D061, without sensors, rise because the reporting term adds back the bursts they did not record. A board that hears "the 10 worst districts" hears a certainty the data do not have.</p></aside>
 </section>
 
 <section class="slide" id="two-plans" data-label="Two plans" data-lo="LO5">
-  <div class="kicker">Lab 4.2, task 3</div>
-  <h2>One simple rule, two beliefs about the rates, two plans</h2>
+  <div class="kicker">SAR 40 million to spend</div>
+  <h2>One simple rule, two beliefs about the rates</h2>
   <ol class="bullets small">
     <li>Give each district the action with the largest expected net saving against waiting.</li>
     <li>Rank districts by that saving per riyal invested.</li>
     <li>Fund down the list, skipping what no longer fits, until SAR 40 million is spent.</li>
   </ol>
   <div class="cols cols-2 mt">
-    <div class="stat"><div class="big">26</div><div class="lbl">districts on raw rates: 16 repairs, 10 re-pipings, SAR 39.7 million</div></div>
-    <div class="stat"><div class="big">44</div><div class="lbl">districts on the posterior: 30 repairs, 14 re-pipings, SAR 40.0 million</div></div>
+    <div class="stat frag"><div class="big">26</div><div class="lbl">districts on raw rates: 16 repairs, 10 re-pipings, SAR 39.7 million</div></div>
+    <div class="stat frag"><div class="big">44</div><div class="lbl">districts on the posterior: 30 repairs, 14 re-pipings, SAR 40.0 million</div></div>
   </div>
-  <aside class="notes"><p>Lab 4.2 quick run; every district's best action together would need SAR 61.4 million. The budget here is only a cut-off line, the same for both plans, so the comparison isolates what the plan believes. Finding the best portfolio exactly under capacity is an optimisation problem and not this session's subject. The raw plan re-pipes more because short lucky records look bad enough to justify the expensive action.</p></aside>
+  <aside class="notes"><p>Read the rule. We apply it twice, once with raw rates and once with the posterior. Press 1: the raw plan funds 26 districts. Ask: will the posterior plan fund more or fewer with the same money?</p><p>Press 2: 44.</p><p>From Lab 4.2 task 3, quick run; every district's best action together would need SAR 61.4 million. The budget is only a cut-off line, the same for both plans, so the comparison isolates what the plan believes. Finding the best portfolio exactly is an optimisation problem and not this session's subject. The raw plan spends a larger share of its districts on re-piping because short unlucky records look bad enough to justify the expensive action.</p></aside>
 </section>
 
 <section class="slide" id="promise-vs-delivery" data-label="Promise" data-lo="LO5">
-  <div class="kicker">Lab 4.2, task 4</div>
-  <h2>The raw plan promises 17% more bursts avoided than the posterior expects of it</h2>
+  <div class="kicker">Holding a plan to its word</div>
+  <h2>What each plan promises, and what to expect of it</h2>
   <table class="t small">
-    <tr><th>Bursts avoided over 20 years</th><th class="num">Promised</th><th class="num">Posterior expects (90%)</th><th class="num">True rates</th></tr>
-    <tr><td>Plan on raw rates</td><td class="num">824</td><td class="num">704 (583 to 845)</td><td class="num">589</td></tr>
-    <tr class="hl"><td>Plan on the posterior</td><td class="num">721</td><td class="num">721 (598 to 866)</td><td class="num">615</td></tr>
+    <tr><th>Bursts avoided over 20 years</th><th class="num">Promised</th><th class="num"><span class="frag" data-frag="a">Posterior expects (90%)</span></th><th class="num"><span class="frag" data-frag="b">True rates</span></th></tr>
+    <tr><td>Plan on raw rates</td><td class="num">824</td><td class="num"><span class="frag" data-frag="a">704 (583 to 845)</span></td><td class="num"><span class="frag" data-frag="b">589</span></td></tr>
+    <tr><td>Plan on the posterior</td><td class="num">721</td><td class="num"><span class="frag" data-frag="a">721 (598 to 866)</span></td><td class="num"><span class="frag" data-frag="b">615</span></td></tr>
   </table>
-  <p class="small mt">In net saving: the raw plan promises SAR 26.2 million, the posterior expects 16.6, the true rates give 7.4.</p>
-  <div class="callout tip small mt"><b>The interval is part of the plan.</b> The posterior plan says what it expects and how far it could miss.</div>
-  <aside class="notes"><p>Quick-run numbers from Lab 4.2. The promise is the avoided bursts under the rates the plan was built on; the posterior column applies the same plan in every draw. The true rates come from data/truth.json, which real data never has. Both plans land below their central figure against the truth; the posterior plan's truth sits inside its interval. Its net saving: expected 17.7 million (90% interval 7.9 to 29.3), true 9.3. Net saving is leveraged: a small shortfall in bursts is a large share of the saving.</p></aside>
+  <div class="callout tip small mt frag" data-frag="c"><b>The raw plan promises 17% more than the posterior expects of it.</b> The interval is part of the plan.</div>
+  <aside class="notes"><p>Ask: the raw plan promises 824 avoided bursts. Apply the same plan in all 2,000 draws: how many do you expect on average? Take numbers.</p><p>Press 1: 704. Press 2: against the true rates. Press 3: the lesson.</p><p>From Lab 4.2 task 4, quick run. The promise is the avoided bursts under the rates the plan was built on. The true rates come from data/truth.json, which real data never has. Both plans land below their central figure against the truth; the posterior plan's truth sits inside its interval. In net saving, the raw plan promises SAR 26.2 million, the posterior expects 16.6 and the true rates give 7.4; the posterior plan expects 17.7 million (90% interval 7.9 to 29.3), true 9.3. Net saving is leveraged: a small shortfall in bursts is a large share of the saving.</p></aside>
 </section>
 
-<section class="slide" id="optimisers-curse" data-label="The curse" data-lo="LO5">
-  <div class="kicker">The optimiser's curse</div>
-  <h2>Whatever you choose because it looks best was partly luck</h2>
+<section class="slide" id="optimisers-curse" data-label="The shortfall" data-lo="LO5">
+  <div class="kicker">Why the raw plan falls short</div>
+  <h2>The errors are random. Why is the shortfall not?</h2>
   <div class="flow">
     <div class="step c-navy"><b>1 · Noise</b>short records make some raw rates too high, some too low</div>
-    <div class="arrow frag" data-frag="b">→</div><div class="step c-amber frag" data-frag="b"><b>2 · Selection</b>the plan picks the highest, so it picks the lucky-high ones</div>
+    <div class="arrow frag" data-frag="b">→</div><div class="step c-amber frag" data-frag="b"><b>2 · Selection</b>the plan picks the highest, so it picks many that are too high</div>
     <div class="arrow frag" data-frag="c">→</div><div class="step c-coral frag" data-frag="c"><b>3 · Surprise</b>the chosen districts fall back to their true rates</div>
   </div>
-  <div class="callout tip mt frag"><b>The cure.</b> Choose on estimates that already allow for the noise. The posterior shrinks short records before the plan sees them, so selecting on it selects much less luck.</div>
-  <aside class="notes"><p>The expected promise of whatever is chosen exceeds its expected delivery whenever estimates are noisy and the choice is the maximum, even when every single estimate is unbiased. Ask the room where else they meet it: the best of several models on a validation set, the vendor whose pilot looked best, the highest-scoring candidate.</p><p>Source: Smith and Winkler (2006), The optimizer's curse: skepticism and postdecision surprise in decision analysis, Management Science 52(3).</p></aside>
+  <p class="small mt frag" data-frag="c">This is the <dfn data-term="optimiser's curse|optimiser’s curse|the curse">optimiser's curse</dfn>: what is chosen because it looks best was partly luck.</p>
+  <div class="callout tip small frag" data-frag="d"><b>The cure.</b> Choose on estimates that already allow for the noise. The posterior shrinks short records before the plan sees them.</div>
+  <aside class="notes"><p>Read step 1. Ask the heading: errors go both ways, so why do they not cancel in the plan?</p><p>Press 1: the plan picks from one side. Press 2: the result and its name. Press 3: the cure. Ask the room where else they meet it: the best of several models on a validation set, the vendor whose pilot looked best, the highest-scoring candidate.</p><p>The expected promise of whatever is chosen exceeds its expected delivery whenever estimates are noisy and the choice is the maximum, even when every single estimate is unbiased.</p><p>Source: Smith and Winkler (2006), The optimizer's curse: skepticism and postdecision surprise in decision analysis, Management Science 52(3).</p></aside>
 </section>
 
-<section class="slide" id="curse-not-reporting" data-label="Not only bias" data-lo="LO5">
-  <div class="kicker">Lab 4.2, stretch</div>
-  <h2>Correcting the reporting bias does not lift the curse</h2>
+<section class="slide" id="curse-not-reporting" data-label="Corrected rates" data-lo="LO5">
+  <div class="kicker">The same plan, corrected</div>
+  <h2>Correct the raw rates for under-reporting: is the curse gone?</h2>
   <div class="cols cols-3">
-    <div class="stat"><div class="big">901</div><div class="lbl">bursts avoided promised by a plan on raw rates divided by 0.7 where there are no sensors</div></div>
-    <div class="stat"><div class="big">699</div><div class="lbl">what the posterior expects of the same 24 districts</div></div>
-    <div class="stat"><div class="big">583</div><div class="lbl">what the true rates give</div></div>
+    <div class="stat"><div class="big">901</div><div class="lbl">avoided bursts promised, with raw rates divided by 0.7 where there are no sensors</div></div>
+    <div class="stat frag" data-frag="a"><div class="big">699</div><div class="lbl">what the posterior expects of the same 24 districts</div></div>
+    <div class="stat frag" data-frag="b"><div class="big">583</div><div class="lbl">what the true rates give</div></div>
   </div>
-  <p class="small mt">The correction fixes the level of the rates, not their noise: the plan selects on luck as before, and now promises even more.</p>
-  <aside class="notes"><p>Lab 4.2 stretch, quick run. The division by 0.7 uses the audit's average reporting share. This separates the two problems of the consultant's ranking: a bias (under-reporting), which a correction can remove, and noise, which only pooling can tame. The capstone memo states which of the two its estimates handle.</p></aside>
+  <p class="small mt frag" data-frag="c"><b>No.</b> The correction fixes the level of the rates, not their noise: the plan selects on luck as before, and now promises even more.</p>
+  <aside class="notes"><p>Ask the heading and take a vote.</p><p>Press 1: what the posterior expects. Press 2: the truth. Press 3: why.</p><p>From the Lab 4.2 stretch, quick run. The division by 0.7 uses the audit's average reporting share. This separates the two problems of the consultant's ranking: a bias (under-reporting), which a correction can remove, and noise, which only pooling can tame. The capstone memo states which of the two its estimates handle.</p></aside>
 </section>
 
 <section class="slide" id="remaining-risk" data-label="Remaining risk" data-lo="LO5">
-  <div class="kicker">Responsible use: Lab 4.2, task 5</div>
+  <div class="kicker">What the plan does not fund</div>
   <h2>Name who carries the risk the plan leaves, and where the model knows least</h2>
   <div class="cols cols-2">
-    <div class="card c-coral flat"><h4>Largest unfunded risks</h4><p class="small mb0">Large urban districts with sensors (D116, D087, D014): many bursts expected, but each kilometre is cheap to leave. Their residents and crews carry the bursts the plan does not prevent.</p></div>
-    <div class="card c-purple flat"><h4>Least known</h4><p class="small mb0">Rural districts without sensors, with intervals wider than their median: their rates rest on the audit prior. The memo names them, and session 3 prices finding out.</p></div>
+    <div class="card c-coral flat"><h4>Largest unfunded risks</h4><p class="small mb0"><span class="frag" data-frag="a">Large urban districts with sensors (D116, D087, D014): many bursts expected, few per kilometre. Their residents and crews carry the bursts the plan does not prevent.</span></p></div>
+    <div class="card c-purple flat"><h4>Least known</h4><p class="small mb0"><span class="frag" data-frag="b">Rural districts without sensors, with intervals wider than their median: their rates rest on the audit prior. The memo names them.</span></p></div>
   </div>
-  <aside class="notes"><p>This is the check the catalog entry names for responsible use on Day 4. The capstone memo has the same two paragraphs. A plan that reports only the funded list hides a choice about who waits.</p></aside>
+  <aside class="notes"><p>Ask: 96 districts get nothing from this plan. Which kind of district is left with the most bursts?</p><p>Press 1: the large urban ones, because a low rate on many kilometres is still many bursts. Ask: and where are we least sure? Press 2.</p><p>From Lab 4.2 task 5. The capstone memo has the same two paragraphs. A plan that reports only the funded list hides a choice about who waits. Session 3 prices finding out more.</p></aside>
 </section>
 
 <section class="slide" id="check-curse" data-lo="LO5">
@@ -244,45 +246,45 @@ p_top10 = (ranks &lt;= 10).mean(axis=0)                  # probability of being 
 
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
-<section class="slide" id="voi-idea" data-label="Value of information" data-lo="LO5">
+<section class="slide" id="voi-idea" data-label="Before buying data" data-lo="LO5">
   <div class="kicker">What more data is worth</div>
-  <h2>Information is worth what it would change in the decision</h2>
+  <h2>What is a survey worth before you have seen its result?</h2>
   <div class="flow">
     <div class="step c-navy"><b>Perfect information</b>Decide in each draw knowing the true rate; average; subtract today's best</div>
     <div class="arrow frag" data-frag="b">→</div><div class="step c-amber frag" data-frag="b"><b>The real survey</b>Simulate its result (15% error), update, decide, average</div>
     <div class="arrow frag" data-frag="c">→</div><div class="step c-teal frag" data-frag="c"><b>Against its price</b>Buy where the value exceeds SAR 45,000 per district</div>
   </div>
-  <div class="callout tip mt frag"><b>No change, no value.</b> A district whose best action holds across its whole posterior gains nothing from a survey.</div>
-  <aside class="notes"><p>EVPI is the expected value of perfect information, an upper bound; EVSI, the expected value of sample information, values the actual survey by preposterior analysis. The update in Lab 4.3 reweights the posterior draws by the survey's likelihood, which needs no new fit.</p><p>Source: Raiffa and Schlaifer (1961), Applied Statistical Decision Theory, for the preposterior analysis.</p></aside>
+  <div class="callout tip mt frag" data-frag="d"><b>No change, no value.</b> The <dfn>value of information</dfn> is the loss it is expected to save by changing the decision.</div>
+  <aside class="notes"><p>The offer: an acoustic leak survey of the 76 districts without sensors. Read the first step: the best any data could do. Press 1: the survey we can actually buy. Press 2: its price.</p><p>Ask: in one district, waiting is the best action in all 2,000 draws. What is a survey worth there? Press 3: nothing.</p><p>The next slides compute the first two steps. The update in Lab 4.3 reweights the posterior draws by the survey's likelihood, which needs no new fit.</p><p>Source: Raiffa and Schlaifer (1961), Applied Statistical Decision Theory.</p></aside>
 </section>
 
-<section class="slide" id="evpi-by-hand" data-label="EVPI by hand" data-lo="LO5">
+<section class="slide" id="evpi-by-hand" data-label="Knowing the rate" data-lo="LO5">
   <div class="kicker">The worked example again</div>
-  <h2>Perfect information is worth SAR 0.65 million in the 10 km district</h2>
+  <h2>What is it worth to know the true rate of the 10 km district?</h2>
   <table class="t small">
     <tr><th>If you knew the true rate</th><th class="num">0.10</th><th class="num">0.20</th><th class="num">0.45</th><th class="num">Average</th></tr>
-    <tr><td>Best action</td><td class="num">wait</td><td class="num">repair</td><td class="num">re-pipe</td><td class="num">–</td></tr>
-    <tr><td>Its loss, SAR million</td><td class="num">1.60</td><td class="num">3.12</td><td class="num">4.72</td><td class="num">3.15</td></tr>
+    <tr><td>Best action</td><td class="num"><span class="frag" data-frag="a">wait</span></td><td class="num"><span class="frag" data-frag="a">repair</span></td><td class="num"><span class="frag" data-frag="a">re-pipe</span></td><td class="num"><span class="frag" data-frag="a">–</span></td></tr>
+    <tr><td>Its loss, SAR million</td><td class="num"><span class="frag" data-frag="a">1.60</span></td><td class="num"><span class="frag" data-frag="a">3.12</span></td><td class="num"><span class="frag" data-frag="a">4.72</span></td><td class="num"><span class="frag" data-frag="a">3.15</span></td></tr>
   </table>
-  <p class="small mt">Deciding now (repair) has an expected loss of 3.80. Knowing first would lower it to 3.15. EVPI = 3.80 − 3.15 = 0.65.</p>
-  <div class="callout tip small mt"><b>An upper bound.</b> No survey of this district, however good, is worth more than SAR 0.65 million.</div>
-  <aside class="notes"><p>Same three illustrative draws as the session 1 table. EVPI is also the expected opportunity loss of today's choice: how much the uncertainty costs on average, measured against the best choice in each draw. Lab 4.3 does this for 76 districts and 2,000 draws in one line of array code.</p></aside>
+  <p class="small mt frag" data-frag="b">Deciding now (repair) has an expected loss of 3.80; knowing first, 3.15. The difference, 0.65, is the <dfn data-term="expected value of perfect information|EVPI">expected value of perfect information</dfn>, EVPI.</p>
+  <div class="callout tip small frag" data-frag="c"><b>An upper bound.</b> No survey of this district, however good, is worth more than SAR 0.65 million.</div>
+  <aside class="notes"><p>Use the session 1 table on the board. Ask: if you knew the rate, which action would you take in each column, and what would it cost on average? Two minutes.</p><p>Press 1: the row and its average. Ask for the last subtraction. Press 2: 0.65, and its name. Press 3: how to use it.</p><p>EVPI is also the expected opportunity loss of today's choice: how much the uncertainty costs on average, measured against the best choice in each draw. Lab 4.3 does this for 76 districts and 2,000 draws in one line of array code.</p></aside>
 </section>
 
-<section class="slide" id="evpi-settles" data-label="EVPI first" data-lo="LO5">
-  <div class="kicker">Lab 4.3, task 2</div>
-  <h2>EVPI settles the full offer before any simulation</h2>
+<section class="slide" id="evpi-settles" data-label="The full offer" data-lo="LO5">
+  <div class="kicker">A cheap first screen</div>
+  <h2>Could the full offer be worth its price?</h2>
   <div class="cols cols-3">
-    <div class="stat"><div class="big">2.38</div><div class="lbl">SAR million: perfect information on all 76 districts without sensors</div></div>
     <div class="stat"><div class="big">3.42</div><div class="lbl">SAR million: the full survey's price, 76 × 45,000</div></div>
-    <div class="stat"><div class="big">18</div><div class="lbl">districts whose EVPI exceeds the price per district</div></div>
+    <div class="stat frag" data-frag="a"><div class="big">2.38</div><div class="lbl">SAR million: perfect information on all 76</div></div>
+    <div class="stat frag" data-frag="b"><div class="big">18</div><div class="lbl">districts whose EVPI exceeds the price per district</div></div>
   </div>
-  <p class="small mt">Even perfect knowledge of all 76 rates saves less than the offer costs. Only the 18 can be worth surveying; EVSI decides which.</p>
-  <aside class="notes"><p>Quick-run numbers. This is the cheap first screen in any value-of-information question: compute the bound, and stop wherever it is below the price.</p></aside>
+  <p class="small mt frag" data-frag="c">Even perfect knowledge of all 76 rates saves less than the offer costs. Only the 18 can be worth surveying.</p>
+  <aside class="notes"><p>Ask: is perfect information on all 76 districts worth more than 3.42? Take a vote.</p><p>Press 1: less, 2.38. Press 2: district by district, 18 pass. Press 3: what is settled, and what is still open.</p><p>From Lab 4.3 task 2, quick run. This is the first screen in any value-of-information question: compute the bound, and stop wherever it is below the price.</p></aside>
 </section>
 
-<section class="slide" id="evsi-steps" data-label="EVSI" data-lo="LO5">
-  <div class="kicker">Preposterior simulation</div>
+<section class="slide" id="evsi-steps" data-label="A pretended survey" data-lo="LO5">
+  <div class="kicker">A survey with 15% error</div>
   <h2>Simulate the survey before buying it</h2>
   <div class="flow">
     <div class="step c-navy"><b>1 · Pretend</b>take one posterior draw as the truth</div>
@@ -290,38 +292,38 @@ p_top10 = (ranks &lt;= 10).mean(axis=0)                  # probability of being 
     <div class="arrow frag" data-frag="c">→</div><div class="step c-amber frag" data-frag="c"><b>3 · Update</b>reweight every draw by that result; choose again</div>
     <div class="arrow frag" data-frag="d">→</div><div class="step c-teal frag" data-frag="d"><b>4 · Score</b>the new choice's loss under the pretended truth, against today's</div>
   </div>
-  <div class="callout tip mt frag"><b>EVSI</b> is the average saving over many pretended truths: 600 in the course's quick run.</div>
-  <aside class="notes"><p>The decision to buy is made before the results exist, so the results must be simulated from what is known now: the posterior. A district where every plausible result leads to the same action has an EVSI of zero, however uncertain its rate.</p></aside>
+  <p class="small mt frag" data-frag="e">The average saving over many pretended truths is the <dfn data-term="expected value of sample information|EVSI">expected value of sample information</dfn>, EVSI. Working it out before the data exist is <dfn data-term="preposterior">preposterior</dfn> simulation.</p>
+  <aside class="notes"><p>We must decide to buy before the results exist, so we simulate them. Press 1: a survey result for the pretended truth. Press 2: update and choose again. Ask: under which rate do we work out the loss of the new choice?</p><p>Press 3: the pretended truth, not the survey's result. Press 4: the average and the two names.</p><p>The results must be simulated from what is known now: the posterior. The course's quick run uses 600 pretended truths. A district where every plausible result leads to the same action has an EVSI of zero, however uncertain its rate.</p></aside>
 </section>
 
 <section class="slide" id="reweight-code" data-label="Reweighting" data-lo="LO5">
-  <div class="kicker">Lab 4.3, task 3</div>
+  <div class="kicker">The update step as code</div>
   <h2>The updated posterior is the same draws with new weights</h2>
   <pre class="code s" data-file="Lab 4.3"><code class="language-python">obs = L[outer, j] + rng.normal(0, SD, N_OUTER)           # one survey result per pretended truth
 lw = -0.5 * ((obs[:, None] - L[None, :, j]) / SD) ** 2    # its log likelihood under every draw
 w = np.exp(lw - lw.max(axis=1, keepdims=True))
 w /= w.sum(axis=1, keepdims=True)
 post_cost = w @ C[:, :, j].T                              # expected loss of each action after the survey</code></pre>
-  <p class="small mt">No refit: importance weights turn today's posterior into tomorrow's.</p>
-  <aside class="notes"><p>L is the log of the posterior rates, C the loss array of Lab 4.1. Subtracting the maximum before exponentiating avoids overflow. The method holds while the survey is not much sharper than the posterior; if a 15% error were 1%, a few draws would carry all the weight and a refit or more draws would be needed. Check the effective number of draws behind the weights when you reuse this.</p></aside>
+  <p class="small mt frag">It fails when the survey is much sharper than the posterior: a few draws would carry all the weight.</p>
+  <aside class="notes"><p>Walk the lines: a result, its log likelihood, the weights, the new expected losses. No refit: this is Day 3's importance sampling again. Ask: when would this shortcut fail?</p><p>Press 1: the answer. If the 15% error were 1%, a refit or more draws would be needed. Check the effective number of draws behind the weights when you reuse this.</p><p>From Lab 4.3 task 3. L is the log of the posterior rates, C the loss array of Lab 4.1. Subtracting the maximum before exponentiating avoids overflow.</p></aside>
 </section>
 
 <section class="slide" id="survey-numbers" data-label="The survey" data-lo="LO5">
-  <div class="kicker">Lab 4.3, tasks 2 to 4</div>
-  <h2>Decline the full survey; propose 16 districts</h2>
+  <div class="kicker">Value against price</div>
+  <h2>What would you answer to the survey offer?</h2>
   <table class="t small">
     <tr><th></th><th class="num">Price, SAR million</th><th class="num">Value, SAR million</th></tr>
     <tr><td>Perfect information, 76 districts</td><td class="num">–</td><td class="num">2.38</td></tr>
-    <tr><td>Full survey as offered, 76 districts</td><td class="num">3.42</td><td class="num">1.81</td></tr>
-    <tr class="hl"><td>Targeted survey, 16 districts</td><td class="num">0.72</td><td class="num">1.21</td></tr>
+    <tr><td>Full survey as offered, 76 districts</td><td class="num">3.42</td><td class="num"><span class="frag" data-frag="a">1.81</span></td></tr>
+    <tr><td><span class="frag" data-frag="b">Targeted survey, 16 districts</span></td><td class="num"><span class="frag" data-frag="b">0.72</span></td><td class="num"><span class="frag" data-frag="b">1.21</span></td></tr>
   </table>
-  <p class="small mt">The 16 are mostly rural districts close to a decision threshold, with uncertain rates.</p>
-  <aside class="notes"><p>The targeted survey buys two thirds of the value for a fifth of the price. Two of the 18 districts with EVPI above the price fall out once the survey's 15% error is counted.</p></aside>
+  <p class="small mt frag" data-frag="c"><b>Decline the full survey; propose 16 districts.</b> Most are rural, close to a decision threshold, with uncertain rates.</p>
+  <aside class="notes"><p>Ask: perfect information was worth 2.38. How much of that is left with a 15% error?</p><p>Press 1: 1.81, still far below the price. Ask: what would you offer instead? Press 2: the districts where EVSI exceeds 45,000. Press 3: the answer to the offer.</p><p>From Lab 4.3 tasks 2 to 4. The targeted survey buys two thirds of the value for a fifth of the price. Two of the 18 districts with EVPI above the price fall out once the survey's error is counted.</p></aside>
 </section>
 
-<section class="slide" id="where-value-sits" data-label="Where value sits" data-lo="LO5">
-  <div class="kicker">Lab 4.3, task 4</div>
-  <h2>The value sits where a result could change a costly choice</h2>
+<section class="slide" id="where-value-sits" data-label="Four districts" data-lo="LO5">
+  <div class="kicker">Where the value sits</div>
+  <h2>Why is a survey worth so much in these four districts?</h2>
   <table class="t small">
     <tr><th>District</th><th>Kind</th><th class="num">km</th><th class="num">EVPI, SAR</th><th class="num">EVSI, SAR</th></tr>
     <tr><td>D134</td><td>suburban</td><td class="num">78</td><td class="num">167,000</td><td class="num">143,000</td></tr>
@@ -329,19 +331,23 @@ post_cost = w @ C[:, :, j].T                              # expected loss of eac
     <tr><td>D046</td><td>suburban</td><td class="num">20</td><td class="num">174,000</td><td class="num">101,000</td></tr>
     <tr><td>D060</td><td>rural</td><td class="num">5</td><td class="num">127,000</td><td class="num">98,000</td></tr>
   </table>
-  <p class="small mt">Value = how likely the result changes the action × how much is at stake when it does. Uncertainty alone is not enough.</p>
-  <aside class="notes"><p>Quick run, rounded to the nearest thousand riyals. D134 is long, so a small change in its rate moves millions between actions; D138 is short but sits right at a threshold between repair and re-piping. D046 loses two fifths of its EVPI to the survey's error: its decision needs a sharper answer than 15% gives.</p></aside>
+  <ul class="bullets small mt">
+    <li class="frag">D134 is long: a small change in its rate moves millions between actions.</li>
+    <li class="frag">D138 is short but sits right at a threshold.</li>
+    <li class="frag"><b>Value = how likely the result changes the action × how much is at stake.</b></li>
+  </ul>
+  <aside class="notes"><p>Ask: D134 has 78 km and D138 has 3. Why do they have similar values?</p><p>Press 1: the long one. Press 2: the short one. Press 3: the rule behind both. Uncertainty alone is not enough.</p><p>From Lab 4.3 task 4, quick run, rounded to the nearest thousand riyals. D046 loses two fifths of its EVPI to the survey's error: its decision needs a sharper answer than 15% gives.</p></aside>
 </section>
 
 <section class="slide" id="voi-budget" data-label="Budget" data-lo="LO5">
-  <div class="kicker">Lab 4.3, stretch</div>
-  <h2>Under a fixed budget, information pays only if it moves money</h2>
+  <div class="kicker">SAR 40 million, again</div>
+  <h2>Does a survey keep its value when the budget is fixed?</h2>
   <ul class="bullets small">
     <li>Lab 4.3 values each district's survey as if its action were free to change.</li>
-    <li>Within SAR 40 million, a district that moves up must push another below the funding line.</li>
-    <li>So the per-district values are an upper guide: the targeted survey's expected net value, SAR 0.49 million, is a ceiling to discuss, not a promise.</li>
+    <li class="frag">Within SAR 40 million, a district that moves up must push another below the funding line.</li>
+    <li class="frag">So the targeted survey's expected net value, SAR 0.49 million, is a ceiling to discuss, not a promise.</li>
   </ul>
-  <aside class="notes"><p>0.49 = 1.21 − 0.72, Lab 4.3 stretch. The full answer would rerun session 2's plan inside the preposterior loop; the capstone may do so for a small problem. The reporting prior is the other route to the same value: a sharper audit would shrink the survey's value.</p></aside>
+  <aside class="notes"><p>Ask: the survey shows that one more district should be re-piped. What happens to the plan?</p><p>Press 1: something else leaves it. Press 2: what that does to our figure.</p><p>0.49 = 1.21 − 0.72, Lab 4.3 stretch. The full answer would rerun session 2's plan inside the simulation; the capstone may do so for a small problem. A sharper audit of reporting is the other route to the same value: it would shrink what the survey adds.</p></aside>
 </section>
 
 <section class="slide" id="check-voi" data-lo="LO5">
@@ -372,14 +378,14 @@ post_cost = w @ C[:, :, j].T                              # expected loss of eac
   <div class="kicker">Reviewing a Bayesian analysis</div>
   <h2>Six questions, in the order of the workflow</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Priors</h4><p class="small mb0">Stated, justified, checked by prior predictive simulation?</p></div>
-    <div class="card c-cyan"><h4>Computation</h4><p class="small mb0">Four chains, R-hat under 1.01, ESS, divergences explained?</p></div>
-    <div class="card c-navy"><h4>Structure</h4><p class="small mb0">Pooling suited to unequal groups, and defended?</p></div>
-    <div class="card c-amber"><h4>Measurement</h4><p class="small mb0">Is what was recorded what happened?</p></div>
-    <div class="card c-purple"><h4>Checking</h4><p class="small mb0">Predictive checks and a comparison of models?</p></div>
-    <div class="card c-coral"><h4>Decision</h4><p class="small mb0">Losses, uncertainty, remaining risk, value of data?</p></div>
+    <div class="card c-teal"><h4>Priors</h4><p class="small mb0"><span class="frag" data-frag="a">Stated, justified, checked by prior predictive simulation?</span></p></div>
+    <div class="card c-cyan"><h4>Computation</h4><p class="small mb0"><span class="frag" data-frag="a">Four chains, R-hat under 1.01, ESS, divergences explained?</span></p></div>
+    <div class="card c-navy"><h4>Structure</h4><p class="small mb0"><span class="frag" data-frag="b">Pooling suited to unequal groups, and defended?</span></p></div>
+    <div class="card c-amber"><h4>Measurement</h4><p class="small mb0"><span class="frag" data-frag="b">Is what was recorded what happened?</span></p></div>
+    <div class="card c-purple"><h4>Checking</h4><p class="small mb0"><span class="frag" data-frag="c">Predictive checks and a comparison of models?</span></p></div>
+    <div class="card c-coral"><h4>Decision</h4><p class="small mb0"><span class="frag" data-frag="c">Losses, uncertainty, remaining risk, value of data?</span></p></div>
   </div>
-  <aside class="notes"><p>Each card is a day of the course. A review that finds a flaw quotes the report and says what it does to the decision; "the priors could be better" is not a finding.</p><p>Source: Gelman et al. (2020), Bayesian Workflow; the WAMBS checklist of Depaoli and van de Schoot (2017) for priors and computation.</p></aside>
+  <aside class="notes"><p>Only the six headings show. Ask: under each heading, what is the one question you would put to a report? Two minutes, in pairs.</p><p>Press 1: Day 1's two. Press 2: Day 2's two. Press 3: the last two days.</p><p>A review that finds a flaw quotes the report and says what it does to the decision; "the priors could be better" is not a finding.</p><p>Source: Gelman et al. (2020), Bayesian Workflow; the WAMBS checklist of Depaoli and van de Schoot (2017) for priors and computation.</p></aside>
 </section>
 
 <section class="slide" id="finding-form" data-label="A finding" data-lo="LO6">
@@ -387,62 +393,63 @@ post_cost = w @ C[:, :, j].T                              # expected loss of eac
   <h2>Quote the report, show the evidence, say what it changes</h2>
   <div class="cols cols-3">
     <div class="card c-navy"><h4>Quote</h4><p class="small mb0">"All R-hat values were below 1.1, which shows convergence."</p></div>
-    <div class="card c-amber"><h4>Evidence</h4><p class="small mb0">Two chains of 500 draws; the threshold is 1.01; 37 divergences were dismissed.</p></div>
-    <div class="card c-coral"><h4>Consequence</h4><p class="small mb0">The fit is unproven, yet a sound fit of the same no-pooling model would rank the same districts: a smaller effect than the structure.</p></div>
+    <div class="card c-amber"><h4>Evidence</h4><p class="small mb0"><span class="frag" data-frag="a">Two chains of 500 draws; the threshold is 1.01; 37 divergences were dismissed.</span></p></div>
+    <div class="card c-coral"><h4>Consequence</h4><p class="small mb0"><span class="frag" data-frag="b">The fit is unproven, yet a sound fit of the same no-pooling model would rank the same districts.</span></p></div>
   </div>
-  <aside class="notes"><p>The quote comes from the consultant's report in labs/data/review. The third card is where most reviews stop short: the consequence is what lets the flaws be ranked. Participants write six findings in this form in Lab 4.4.</p></aside>
+  <aside class="notes"><p>The quote comes from the consultant's report in labs/data/review. Ask: what in the report would you put next to this sentence?</p><p>Press 1: the evidence. Ask: and what does it change in the list of districts? Press 2: very little.</p><p>The third card is where most reviews stop short: the consequence is what lets the flaws be ranked. Participants write six findings in this form in Lab 4.4.</p></aside>
 </section>
 
 <section class="slide" id="consultant-top" data-label="The evidence" data-lo="LO6">
-  <div class="kicker">Lab 4.4, task 3</div>
+  <div class="kicker">The consultant's list</div>
   <h2>The consultant's top six, raw and pooled</h2>
   <table class="t small">
-    <tr><th>District</th><th>Kind</th><th>Sensors</th><th class="num">Raw rate</th><th class="num">Posterior median (90%)</th></tr>
-    <tr><td>D010</td><td>rural</td><td>no</td><td class="num">0.51</td><td class="num">0.39 (0.26 to 0.60)</td></tr>
-    <tr class="hl"><td>D017</td><td>suburban</td><td>yes</td><td class="num">0.50</td><td class="num">0.40 (0.30 to 0.54)</td></tr>
-    <tr class="hl"><td>D073</td><td>rural</td><td>yes</td><td class="num">0.50</td><td class="num">0.25 (0.15 to 0.39)</td></tr>
-    <tr><td>D113</td><td>rural</td><td>no</td><td class="num">0.42</td><td class="num">0.32 (0.19 to 0.53)</td></tr>
-    <tr><td>D067</td><td>rural</td><td>no</td><td class="num">0.41</td><td class="num">0.38 (0.23 to 0.60)</td></tr>
-    <tr><td>D118</td><td>rural</td><td>no</td><td class="num">0.40</td><td class="num">0.41 (0.25 to 0.67)</td></tr>
+    <tr><th>District</th><th>Kind</th><th>Sensors</th><th class="num">Raw rate</th><th class="num"><span class="frag" data-frag="a">Posterior median (90%)</span></th></tr>
+    <tr><td>D010</td><td>rural</td><td>no</td><td class="num">0.51</td><td class="num"><span class="frag" data-frag="a">0.39 (0.26 to 0.60)</span></td></tr>
+    <tr><td>D017</td><td>suburban</td><td>yes</td><td class="num">0.50</td><td class="num"><span class="frag" data-frag="a">0.40 (0.30 to 0.54)</span></td></tr>
+    <tr><td>D073</td><td>rural</td><td>yes</td><td class="num">0.50</td><td class="num"><span class="frag" data-frag="a">0.25 (0.15 to 0.39)</span></td></tr>
+    <tr><td>D113</td><td>rural</td><td>no</td><td class="num">0.42</td><td class="num"><span class="frag" data-frag="a">0.32 (0.19 to 0.53)</span></td></tr>
+    <tr><td>D067</td><td>rural</td><td>no</td><td class="num">0.41</td><td class="num"><span class="frag" data-frag="a">0.38 (0.23 to 0.60)</span></td></tr>
+    <tr><td>D118</td><td>rural</td><td>no</td><td class="num">0.40</td><td class="num"><span class="frag" data-frag="a">0.41 (0.25 to 0.67)</span></td></tr>
   </table>
-  <aside class="notes"><p>D073 halves under pooling: a few bursts on a short network. D017's raw rate includes the trunk-main year; re-piping its 58 km would cost SAR 23 million, more than half the budget, on one unusual year. The districts without sensors hold their place because the reporting term lifts them back.</p></aside>
+  <p class="small mt frag" data-frag="b">D073's short record halves its rate. D118 holds: the reporting term gives back what pooling takes.</p>
+  <aside class="notes"><p>The room knows from session 2 that D073 drops. Ask: which of the other five keeps its raw rate, and why?</p><p>Press 1: D118. Press 2: the two forces, pooling down and reporting up.</p><p>From Lab 4.4 task 3. D017's raw rate includes the trunk-main year; re-piping its 58 km would cost SAR 23 million, more than half the budget, on one unusual year.</p></aside>
 </section>
 
 <section class="slide" id="rerun-claim" data-label="Rerun a claim" data-lo="LO6">
-  <div class="kicker">Lab 4.4, stretch</div>
+  <div class="kicker">When you doubt a sentence</div>
   <h2>Rerun a claim instead of arguing with it</h2>
   <div class="cols cols-2">
     <div class="card c-coral flat"><h4>The claim</h4><p class="small mb0">13 districts with no recorded burst "need no action for the foreseeable future".</p></div>
-    <div class="card c-teal flat"><h4>The rerun</h4><p class="small mb0">All 13 are rural without sensors. In 4 of them the posterior gives more than 0.7 probability to a rate above 0.2. The Bayes action of Lab 4.1 is repair in 9 and re-pipe in 1.</p></div>
+    <div class="card c-teal flat frag"><h4>The rerun</h4><p class="small mb0">All 13 are rural without sensors. In 4 of them the posterior gives more than 0.7 probability to a rate above 0.2. The Bayes action of Lab 4.1 is repair in 9 and re-pipe in 1.</p></div>
   </div>
-  <p class="small mt">A number recomputed from the report's own data ends an argument that opinions cannot.</p>
-  <aside class="notes"><p>Quick run: the four are D049, D064, D069 and D104; D069 is also one of the three districts the median plug-in got wrong this morning. Zero recorded bursts in a district without sensors is weak evidence of a low rate: the reporting share and the pooling both pull it up.</p></aside>
+  <p class="small mt frag">A number recomputed from the report's own data ends the argument.</p>
+  <aside class="notes"><p>Ask: which array that you already have would test this sentence?</p><p>Press 1: the posterior rates, and the actions of Lab 4.1. Press 2: why this works better than an argument.</p><p>From the Lab 4.4 stretch, quick run: the four are D049, D064, D069 and D104; D069 is also one of the three districts the median plug-in got wrong. Zero recorded bursts in a district without sensors is weak evidence of a low rate: the reporting share and the pooling both pull it up.</p></aside>
 </section>
 
 <section class="slide" id="rank-flaws" data-label="Ranking" data-lo="LO6">
-  <div class="kicker">Lab 4.4, task 3</div>
+  <div class="kicker">Six flaws, one page of the director's time</div>
   <h2>Rank the flaws by what they do to the decision, not by how wrong they look</h2>
   <ol class="bullets small">
-    <li><b>Structure.</b> No pooling: small districts top the list on noise; 13 zero-burst districts are declared safe.</li>
-    <li><b>Measurement.</b> Unrecorded bursts read as low risk in 76 districts.</li>
-    <li><b>Decision.</b> A ranking of means taken as the plan: no losses, intervals, remaining risk or survey price.</li>
-    <li><b>Computation.</b> Two chains, R-hat against 1.1, 37 divergences dismissed.</li>
-    <li><b>Priors</b> and <b>checking</b>: Normal(0, 100) called uninformative; R² as fit.</li>
+    <li class="frag"><b>Structure.</b> No pooling: small districts top the list on noise; 13 zero-burst districts are declared safe.</li>
+    <li class="frag"><b>Measurement.</b> Unrecorded bursts read as low risk in 76 districts.</li>
+    <li class="frag"><b>Decision.</b> A ranking of means taken as the plan: no losses, intervals, remaining risk or survey price.</li>
+    <li class="frag"><b>Computation.</b> Two chains, R-hat against 1.1, 37 divergences dismissed.</li>
+    <li class="frag"><b>Priors</b> and <b>checking</b>: Normal(0, 100) called uninformative; R² as fit.</li>
   </ol>
-  <aside class="notes"><p>Computation looks worst to a statistician and changes the list least here: a correct fit of a no-pooling model still ranks D073 high. Other rankings pass if argued by effect on the decision. LO6 asks for at least four of the six found.</p></aside>
+  <aside class="notes"><p>Ask: put the six headings of the checklist in order for this report, largest effect on the list of districts first. Two minutes; hear two orders.</p><p>Press once per line, 1 to 5, and compare.</p><p>Computation looks worst to a statistician and changes the list least here: a correct fit of a no-pooling model still ranks D073 high. Other rankings pass if argued by effect on the decision. At least four of the six flaws should be found in Lab 4.4.</p></aside>
 </section>
 
 <section class="slide" id="capstone-brief" data-label="Capstone" data-lo="LO6">
-  <div class="kicker">Lab 4.4, task 4</div>
+  <div class="kicker">Choosing your brief</div>
   <h2>Every capstone brief is a choice of a few among many, under uncertainty</h2>
   <table class="t small">
     <tr><th>Brief</th><th>Choose</th><th>The small groups</th></tr>
-    <tr><td>Water losses</td><td>12 of 60 metered zones for pressure valves</td><td>zones with few measured nights</td></tr>
-    <tr><td>School inspections</td><td>30 follow-up visits among 200 schools</td><td>schools with one visit on record</td></tr>
-    <tr><td>Clinic waiting times</td><td>an extra doctor in 5 of 40 clinics</td><td>clinics with few recorded waits</td></tr>
+    <tr><td>Water losses</td><td>12 of 60 metered zones for pressure valves</td><td><span class="frag" data-frag="a">zones with few measured nights</span></td></tr>
+    <tr><td>School inspections</td><td>30 follow-up visits among 200 schools</td><td><span class="frag" data-frag="b">schools with one visit on record</span></td></tr>
+    <tr><td>Clinic waiting times</td><td>an extra doctor in 5 of 40 clinics</td><td><span class="frag" data-frag="c">clinics with few recorded waits</span></td></tr>
   </table>
-  <p class="small mt">Bring today's habits: the Bayes action, probabilities of being among the worst, a promise checked against the posterior, and a price on more data.</p>
-  <aside class="notes"><p>The briefs are in labs/capstone/briefs.json with synthetic data. Ask each participant which brief's small groups they expect to matter most; that is usually the right brief for them, because it is where pooling and the optimiser's curse will show.</p></aside>
+  <p class="small mt frag" data-frag="d">Bring today's habits: the Bayes action, probabilities of being among the worst, an honest promise, and a price on more data.</p>
+  <aside class="notes"><p>For each brief, ask: what would a small group be here, the one whose record is too thin to trust?</p><p>Presses 1 to 3: one brief each. Press 4: what to carry over.</p><p>The briefs are in labs/capstone/briefs.json with synthetic data. Ask each participant which brief's small groups they expect to matter most; that is usually the right brief for them, because it is where pooling and the optimiser's curse will show.</p></aside>
 </section>
 
 <section class="slide" id="check-review" data-lo="LO6">
@@ -469,12 +476,12 @@ post_cost = w @ C[:, :, j].T                              # expected loss of eac
   <div class="kicker">Day 4 · wrap-up</div>
   <h2>Four things to keep</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Average the loss, then choose</h4><p class="small mb0">The Bayes action uses the whole posterior; a plug-in is right only when the loss is a straight line.</p></div>
-    <div class="card c-navy"><h4>Rank with probabilities, promise honestly</h4><p class="small mb0">Choosing on raw estimates selects luck; check every plan's promise against the posterior.</p></div>
-    <div class="card c-coral"><h4>Price information by the decision</h4><p class="small mb0">Data are worth buying only where they can change what you do.</p></div>
-    <div class="card c-purple"><h4>Review by effect</h4><p class="small mb0">Quote, show the evidence, say what changes.</p></div>
+    <div class="card c-teal frag"><h4>Average the loss, then choose</h4><p class="small mb0">A plug-in of the mean is right only when the loss is a straight line.</p></div>
+    <div class="card c-navy frag"><h4>Rank with probabilities, promise honestly</h4><p class="small mb0">Choosing on raw estimates selects luck; check every promise against the posterior.</p></div>
+    <div class="card c-coral frag"><h4>Price information by the decision</h4><p class="small mb0">Data are worth buying only where they can change what you do.</p></div>
+    <div class="card c-purple frag"><h4>Review by effect</h4><p class="small mb0">Quote, show the evidence, say what changes.</p></div>
   </div>
-  <aside class="notes"><p>Close the teaching days by returning to the director of asset management, who now has a plan of 44 districts with an honest interval, a counter-offer for the survey and a reply to the consultant. Ask what the director would still need before the board.</p></aside>
+  <aside class="notes"><p>The director of asset management now has a plan of 44 districts with an honest interval, a counter-offer for the survey and a reply to the consultant. Ask: what would the director still need before the board?</p><p>Then press once per card.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">

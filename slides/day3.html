@@ -25,60 +25,62 @@
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
 <section class="slide" id="ppc-idea" data-label="The idea" data-lo="LO3">
-  <div class="kicker">Posterior predictive checks</div>
+  <div class="kicker">Ask the model for data</div>
   <h2>A model that fits should be able to produce data like yours</h2>
   <div class="flow">
     <div class="step c-navy"><b>1 · Draw</b>parameters from the posterior</div>
     <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · Replicate</b>700 district-years from the model with those parameters</div>
     <div class="arrow frag" data-frag="c">→</div><div class="step c-teal frag" data-frag="c"><b>3 · Compare</b>a statistic of the replicates with the same statistic of the data</div>
   </div>
-  <div class="callout tip mt frag"><b>Choose the statistic for the decision.</b> The total number of bursts fits almost any model; the variation from year to year decides how sure Day 4 can be.</div>
-  <aside class="notes"><p>Press once per step. Ask the room which statistic a Poisson model would always get right: the total, because the rate is fitted to it (Lab 3.1: observed 3,894, replicated median 3,889). A check on a statistic the model was fitted to proves nothing.</p><p>Handover from DS-301: it simulates the share of zeros from a fitted count model and fits a negative binomial, both by maximum likelihood. Do not teach either again; what is new here is replicating from the whole posterior and choosing the statistic for the decision.</p></aside>
+  <p class="small mt frag" data-frag="c">This is a <dfn data-term="posterior predictive check|posterior predictive">posterior predictive check</dfn>: Day 1's check of the prior, now with the posterior.</p>
+  <div class="callout tip small frag" data-frag="d"><b>Choose the statistic for the decision.</b> The total number of bursts fits almost any model; the variation from year to year decides how sure Day 4 can be.</div>
+  <aside class="notes"><p>Press 1: replicate. Press 2: compare, and the name. Then ask: which statistic would a Poisson model always get right, whatever is wrong with it?</p><p>Press 3: the total, because the rate is fitted to it (Lab 3.1: observed 3,894, replicated median 3,889). A check on a statistic the model was fitted to proves nothing.</p><p>What is new here is replicating from the whole posterior and choosing the statistic for the decision. Depth on count models fitted by maximum likelihood is in DS-301.</p></aside>
 </section>
 
 <section class="slide" id="two-statistics" data-label="Two statistics" data-lo="LO3">
-  <div class="kicker">Lab 3.1, task 2</div>
-  <h2>The Poisson model cannot produce the year-to-year variation in the burst records</h2>
+  <div class="kicker">The Poisson model of Day 2, checked</div>
+  <h2>Two statistics of the records, against the model's replicates</h2>
   <table class="t small">
-    <tr><th>Districts over 10 km</th><th class="num">Observed</th><th class="num">Poisson replicates, 90%</th><th class="num">p</th></tr>
-    <tr class="hl"><td>Dispersion: variance of the five yearly counts over their mean</td><td class="num">2.32</td><td class="num">0.87 to 1.13</td><td class="num">0.000</td></tr>
-    <tr><td>Share of district-years with no burst</td><td class="num">0.048</td><td class="num">0.021 to 0.050</td><td class="num">0.12</td></tr>
+    <tr><th>Districts over 10 km</th><th class="num">Observed</th><th class="num">Poisson replicates, 90%</th><th class="num">Replicates as extreme</th></tr>
+    <tr><td>Dispersion: variance of the five yearly counts over their mean</td><td class="num">2.32</td><td class="num"><span class="frag" data-frag="a">0.87 to 1.13</span></td><td class="num"><span class="frag" data-frag="a">0.000</span></td></tr>
+    <tr><td>Share of district-years with no burst</td><td class="num">0.048</td><td class="num"><span class="frag" data-frag="b">0.021 to 0.050</span></td><td class="num"><span class="frag" data-frag="b">0.12</span></td></tr>
   </table>
-  <p class="small mt">The dispersion fails outright. The quiet years sit at the edge of the Poisson range without leaving it: not every statistic exposes a misfit.</p>
-  <aside class="notes"><p>Numbers from the course's quick run. The p-value is the share of replicates at least as extreme as the data; near 0 or 1 is a warning, not a test with a threshold. Point out that one useful statistic was enough here; in the capstone, participants choose their statistics before they look, so they are not chosen to pass.</p></aside>
+  <p class="small mt frag" data-frag="c">The records are <dfn data-term="overdispersion|overdispersed">overdispersed</dfn>: they vary more than a Poisson, whose variance equals its mean. The quiet years sit at the edge of the range without leaving it: <b>not every statistic exposes a misfit.</b></p>
+  <aside class="notes"><p>Read the observed dispersion, 2.32. Ask: in data simulated from a Poisson model, what would this number be?</p><p>Press 1: about 1, and never near 2.32. Press 2: the quiet years, at the edge of what the model produces. Press 3: the name, and the lesson.</p><p>Numbers from Lab 3.1 task 2, quick run. One useful statistic was enough here; in the capstone, participants choose their statistics before they look, so they are not chosen to pass.</p></aside>
 </section>
 
-<section class="slide" id="ppc-pvalue" data-label="p-values" data-lo="LO3">
-  <div class="kicker">Reading the p-value of a check</div>
-  <h2>A posterior predictive p-value says where the data sit among the replicates</h2>
+<section class="slide" id="ppc-pvalue" data-label="As extreme" data-lo="LO3">
+  <div class="kicker">Reading the last column</div>
+  <h2>Where do the data sit among the replicates?</h2>
   <ul class="bullets small">
-    <li>p is the share of replicates at least as extreme as the observed statistic.</li>
-    <li>Near 0 or 1: the model rarely produces data like these. The dispersion's p of 0.000 is that case.</li>
-    <li>Near 0.5: no evidence against the model on this statistic. It is not proof that the model is right.</li>
-    <li>The data are used twice, to fit and to check, so these p-values are cautious: a misfit has to be clear to show.</li>
+    <li>The share of replicates at least as extreme as the data is the <dfn data-term="posterior predictive p-value|p-value">posterior predictive p-value</dfn>, p.</li>
+    <li class="frag">Near 0 or 1: the model rarely produces data like these. The dispersion's p of 0.000 is that case.</li>
+    <li class="frag">Near 0.5: no evidence against the model on this statistic. It is not proof that the model is right.</li>
+    <li class="frag">The data are used twice, to fit and to check, so these p-values are cautious: a misfit has to be clear to show.</li>
   </ul>
-  <aside class="notes"><p>There is no 0.05 rule here; the p-value locates the data, it does not test a null hypothesis. The quiet years' 0.12 is a nudge to look again, not a failure. Because the posterior was fitted to the same data, a model can pass a check it would fail on new data, which is why session 2 scores held-out data.</p><p>Source: Gelman, Meng and Stern (1996), Posterior predictive assessment of model fitness via realized discrepancies, Statistica Sinica 6.</p></aside>
+  <aside class="notes"><p>Name the column. Press 1: the two ends. Then ask: a check gives p = 0.5. What have you learnt about the model?</p><p>Press 2: little; only that this statistic does not speak against it. Press 3: why a pass is weak evidence.</p><p>There is no 0.05 rule here; the p-value locates the data, it does not test a null hypothesis. The quiet years' 0.12 is a nudge to look again, not a failure. Because the posterior was fitted to the same data, a model can pass a check it would fail on new data, which is why session 2 scores held-out data.</p><p>Source: Gelman, Meng and Stern (1996), Posterior predictive assessment of model fitness via realized discrepancies, Statistica Sinica 6.</p></aside>
 </section>
 
-<section class="slide" id="negbin" data-label="Negative binomial" data-lo="LO3">
-  <div class="kicker">Lab 3.1, task 3</div>
-  <h2>A negative binomial lets each year vary more than a Poisson</h2>
-  <div class="cols cols-2">
+<section class="slide" id="negbin" data-label="Wider counts" data-lo="LO3">
+  <div class="kicker">Room for good and bad years</div>
+  <h2>Let each year vary more than a Poisson allows</h2>
+  <div class="callout recap"><b>Recap.</b> A <dfn>negative binomial</dfn> is a count distribution with one parameter more than the Poisson: the shape φ. Its variance is mean + mean² / φ.</div>
+  <div class="cols cols-2 mt">
     <pre class="code s" data-file="Lab 3.1"><code class="language-python">phi = numpyro.sample("phi", dist.Gamma(2.0, 0.2))
 numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
 # variance = mean + mean**2 / phi</code></pre>
     <ul class="bullets small">
-      <li>φ = 7.0, 90% interval 5.6 to 9.0 (the generating value was 6).</li>
-      <li>Both statistics now sit inside the replicates: p = 0.34 and 0.48.</li>
-      <li>Weather, pressure surges and repair campaigns move a district's year; the Poisson has no room for them.</li>
+      <li class="frag">Weather, pressure surges and repair campaigns move a district's year; the Poisson has no room for them.</li>
+      <li class="frag">φ = 7.0, 90% interval 5.6 to 9.0 (the generating value was 6).</li>
+      <li class="frag">Both statistics now sit inside the replicates: p = 0.34 and 0.48.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The Gamma(2, 0.2) prior has mean 10: mild extra variation expected, large values (close to Poisson) allowed. A participant who writes NegativeBinomial with (total_count, probs) instead of NegativeBinomial2 gets a different parameterisation: the lab's check catches the wrong mean.</p></aside>
+  <aside class="notes"><p>Read the recap line and the two lines of code. Ask: what moves a district's bursts from one year to the next, apart from chance?</p><p>Press 1: our list. Press 2: the fitted shape; a small φ means much extra variation, a huge φ is a Poisson. Press 3: the same two checks, passed.</p><p>From Lab 3.1 tasks 3 and 4. The Gamma(2, 0.2) prior has mean 10: mild extra variation expected, large values (close to Poisson) allowed. A participant who writes NegativeBinomial with (total_count, probs) instead of NegativeBinomial2 gets a different parameterisation: the lab's check catches the wrong mean. Depth is in DS-301.</p></aside>
 </section>
 
-<section class="slide" id="rootogram" data-label="Rootogram" data-lo="LO3" data-read="scaled">
-  <div class="kicker">Lab 3.1, stretch</div>
-  <h2>A histogram of all district-years cannot tell the two models apart</h2>
+<section class="slide" id="rootogram" data-label="All counts" data-lo="LO3" data-read="scaled">
+  <div class="kicker">One more statistic</div>
+  <h2>Both models against the histogram of all 700 district-years</h2>
   <div class="figure">
     <svg viewBox="0 0 640 280" role="img" aria-label="Rootogram from the course's run: square roots of the observed frequencies of district-years with 0 to 10 bursts as bars; the Poisson and the negative binomial curves lie almost on top of each other and both follow the bars">
       <title>Observed counts against two models</title>
@@ -86,15 +88,18 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
       <g fill="currentColor" opacity="0.25">
         <rect x="70" y="68" width="40" height="172"/><rect x="120" y="119" width="40" height="121"/><rect x="170" y="149" width="40" height="91"/><rect x="220" y="166" width="40" height="74"/><rect x="270" y="166" width="40" height="74"/><rect x="320" y="175" width="40" height="65"/><rect x="370" y="186" width="40" height="54"/><rect x="420" y="176" width="40" height="64"/><rect x="470" y="179" width="40" height="61"/><rect x="520" y="188" width="40" height="52"/><rect x="570" y="196" width="40" height="44"/>
       </g>
-      <polyline points="90,71 140,120 190,152 240,164 290,170 340,173 390,176 440,180 490,184 540,187 590,190" fill="none" stroke="#e4572e" stroke-width="3"/>
-      <polyline points="90,68 140,119 190,150 240,163 290,170 340,174 390,178 440,182 490,185 540,188 590,192" fill="none" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="8 5"/>
-      <text x="430" y="60" font-size="16" fill="#e4572e">Poisson</text>
-      <text x="430" y="85" font-size="16" fill="#2a9d8f">negative binomial</text>
+      <g class="frag" data-frag="a">
+        <polyline points="90,71 140,120 190,152 240,164 290,170 340,173 390,176 440,180 490,184 540,187 590,190" fill="none" stroke="#e4572e" stroke-width="3"/>
+        <polyline points="90,68 140,119 190,150 240,163 290,170 340,174 390,178 440,182 490,185 540,188 590,192" fill="none" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="8 5"/>
+        <text x="430" y="60" font-size="16" fill="#e4572e">Poisson</text>
+        <text x="430" y="85" font-size="16" fill="#2a9d8f">negative binomial</text>
+      </g>
       <text x="330" y="270" font-size="16" text-anchor="middle" fill="currentColor">bursts in a district-year (0 to 10)</text>
     </svg>
-    <div class="caption">Square root of the frequencies, from the course's quick run. The dispersion within each district, 2.32 against Poisson replicates of 0.87 to 1.13, separates the same two models at once.</div>
+    <div class="caption">Square root of the frequencies (a rootogram), from the course's quick run.</div>
   </div>
-  <aside class="notes"><p>Ask the room to predict the stretch's picture before showing it: most expect the Poisson to miss. It does not, because the district effects already spread the counts across districts; the extra variation is within each district from year to year, and a histogram of all 700 district-years mixes it with the differences between districts. The lesson is the session's: a check exposes a misfit only if its statistic looks where the misfit is. The quiet years tell the same story (p = 0.12): district effects already give small districts their zeros.</p></aside>
+  <p class="small frag" data-frag="b"><b>This histogram cannot tell the two models apart.</b> The dispersion within each district, 2.32 against Poisson replicates of 0.87 to 1.13, separates them at once.</p>
+  <aside class="notes"><p>Only the observed bars show. Ask: draw the Poisson curve in the air. Where will it miss the bars? Most expect a clear miss.</p><p>Press 1: both curves follow the bars. Press 2: the statistic that does see the difference.</p><p>The district effects already spread the counts across districts; the extra variation is within each district from year to year, and a histogram of all 700 district-years mixes it with the differences between districts. The lesson is the session's: a check exposes a misfit only if its statistic looks where the misfit is. The quiet years tell the same story (p = 0.12): district effects already give small districts their zeros. From the Lab 3.1 stretch.</p></aside>
 </section>
 
 <section class="slide" id="statistics-for-decision" data-label="Which statistics" data-lo="LO3">
@@ -102,13 +107,13 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
   <h2>Choose the statistics before looking, from what the decision needs</h2>
   <table class="t small">
     <tr><th>Statistic</th><th>The decision it protects</th></tr>
-    <tr><td>Variation within a district from year to year</td><td>how wide every interval is on Day 4</td></tr>
-    <tr><td>Share of quiet years in busy districts</td><td>whether a district with no recorded burst is called safe</td></tr>
-    <tr><td>Largest year of each district</td><td>whether one event, such as a trunk main, drives a ranking</td></tr>
-    <tr><td>Total bursts in the network</td><td>none: the fit forces it</td></tr>
+    <tr><td>Variation within a district from year to year</td><td><span class="frag" data-frag="a">how wide every interval is on Day 4</span></td></tr>
+    <tr><td>Share of quiet years in busy districts</td><td><span class="frag" data-frag="b">whether a district with no recorded burst is called safe</span></td></tr>
+    <tr><td>Largest year of each district</td><td><span class="frag" data-frag="c">whether one event, such as a trunk main, drives a ranking</span></td></tr>
+    <tr><td>Total bursts in the network</td><td><span class="frag" data-frag="d">none: the fit forces it</span></td></tr>
   </table>
-  <p class="small mt">Written down first, a check cannot be chosen because it passes.</p>
-  <aside class="notes"><p>Lab 3.1 computes the first two. The third is a suggestion for the capstone, where each participant names their statistics in the README before running the checks. A check list chosen after seeing the plots is a list of checks that passed.</p></aside>
+  <p class="small mt frag" data-frag="d">Written down first, a check cannot be chosen because it passes.</p>
+  <aside class="notes"><p>For each of the first three rows, ask: if the model gets this statistic wrong, what goes wrong in Day 4's plan?</p><p>Presses 1 to 3: one row each. Press 4: the total, which the room has already met, and the rule.</p><p>Lab 3.1 computes the first two. The third is a suggestion for the capstone, where each participant names their statistics in the README before running the checks. A check list chosen after seeing the plots is a list of checks that passed.</p></aside>
 </section>
 
 <section class="slide" id="check-ppc" data-lo="LO3">
@@ -135,69 +140,68 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
 
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
-<section class="slide" id="loo-idea" data-label="Leave-one-out" data-lo="LO3">
-  <div class="kicker">Comparing models by predictive accuracy</div>
-  <h2>Score each model on the district-years it did not see</h2>
-  <div class="cols cols-2">
-    <ul class="bullets small">
-      <li><b>elpd</b>: the expected log predictive density of a new district-year; higher is better.</li>
-      <li>Leave-one-out refits 700 times; PSIS-LOO approximates all of them from one fit by importance sampling.</li>
-      <li><b>Pareto k</b> says, for each point, whether the approximation can be trusted (below about 0.7).</li>
-    </ul>
-    <div class="card c-teal flat"><h4>Why not R² or the fit to the data</h4><p class="small mb0">Any model with more parameters fits the data it saw better. Predicting what it did not see is the fair contest.</p></div>
-  </div>
-  <aside class="notes"><p>The consultant's report on Day 4 offers R² of observed against fitted as evidence of fit; this slide is the answer to it. p_loo, the effective number of parameters, is a useful aside: the hierarchical Poisson spends 158 of them because it explains extra variation with district effects.</p><p>Source: Vehtari, Gelman and Gabry (2017), Practical Bayesian model evaluation using leave-one-out cross-validation and WAIC.</p></aside>
+<section class="slide" id="loo-idea" data-label="Comparing models" data-lo="LO3">
+  <div class="kicker">Three models of the same 700 district-years</div>
+  <h2>Which model should we use?</h2>
+  <p class="lead">A colleague proposes the one that fits the data best.</p>
+  <ul class="bullets small">
+    <li class="frag">Any model with more parameters fits the data it saw better. Predicting what it did not see is the fair contest.</li>
+    <li class="frag">Leave one district-year out, refit, predict it; repeat for all 700. This is <dfn data-term="leave-one-out cross-validation|leave-one-out">leave-one-out cross-validation</dfn>.</li>
+    <li class="frag">The score is the expected log predictive density of a new district-year, <dfn>elpd</dfn>; higher is better.</li>
+  </ul>
+  <aside class="notes"><p>Ask: what is wrong with choosing the model with the best fit, or the highest R²?</p><p>Press 1: it always rewards more parameters. Press 2: the fair contest, done 700 times. Press 3: the score.</p><p>The consultant's report on Day 4 offers R² of observed against fitted as evidence of fit; this slide is the answer to it.</p><p>Source: Vehtari, Gelman and Gabry (2017), Practical Bayesian model evaluation using leave-one-out cross-validation and WAIC.</p></aside>
 </section>
 
-<section class="slide" id="elpd-meaning" data-label="elpd" data-lo="LO3">
+<section class="slide" id="elpd-meaning" data-label="The score" data-lo="LO3">
   <div class="kicker">What elpd measures</div>
   <h2>elpd adds up the log probability given to each held-out district-year</h2>
   <pre class="code s"><code>elpd_loo = sum over i of log p(y_i | all data except i)</code></pre>
   <ul class="bullets small mt">
-    <li>Lab 3.2's difference of 110 over 700 district-years is 0.16 per district-year.</li>
-    <li>e<sup>0.16</sup> = 1.17: the negative binomial gives each held-out count about 17% more probability, as a geometric mean, than the hierarchical Poisson.</li>
-    <li>The log score punishes a model that is too sure of a wrong count, which is the Poisson's failing here.</li>
+    <li>In Lab 3.2 the negative binomial leads the hierarchical Poisson by 110 over 700 district-years: 0.16 per district-year.</li>
+    <li class="frag">e<sup>0.16</sup> = 1.17: it gives each held-out count about 17% more probability, as a geometric mean.</li>
+    <li class="frag">The log score punishes a model that is too sure of a wrong count, which is the Poisson's failing here.</li>
   </ul>
-  <aside class="notes"><p>110.4 / 700 = 0.158 from the quick run of Lab 3.2. The log score is a strictly proper scoring rule: a model scores best on average by reporting its honest predictive distribution, not a sharper or vaguer one.</p><p>Source: Gneiting and Raftery (2007), Strictly proper scoring rules, prediction, and estimation, Journal of the American Statistical Association 102.</p></aside>
+  <aside class="notes"><p>Read the formula and the first point. Ask: 0.16 on the log scale. How much more probability is that for one count?</p><p>Press 1: about 17%. Ask: what kind of mistake costs most under a log score? Press 2: being sure and wrong.</p><p>110.4 / 700 = 0.158 from the quick run of Lab 3.2. The log score is a strictly proper scoring rule: a model scores best on average by reporting its honest predictive distribution, not a sharper or vaguer one.</p><p>Source: Gneiting and Raftery (2007), Strictly proper scoring rules, prediction, and estimation, Journal of the American Statistical Association 102.</p></aside>
 </section>
 
-<section class="slide" id="psis-how" data-label="PSIS" data-lo="LO3">
-  <div class="kicker">How PSIS-LOO avoids 700 refits</div>
+<section class="slide" id="psis-how" data-label="One fit" data-lo="LO3">
+  <div class="kicker">Avoiding 700 refits</div>
   <h2>Reweight the draws of one fit as if each point had been left out</h2>
   <div class="flow">
     <div class="step c-navy"><b>1 · Weight</b>each draw by 1 / p(y_i | draw): draws that predicted point i badly count more</div>
     <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · Smooth</b>replace the largest weights by a fitted Pareto tail</div>
-    <div class="arrow frag" data-frag="c">→</div><div class="step c-teal frag" data-frag="c"><b>3 · Check</b>k, the shape of that tail, says whether the weights can be trusted</div>
+    <div class="arrow frag" data-frag="c">→</div><div class="step c-teal frag" data-frag="c"><b>3 · Check</b><dfn>Pareto k</dfn>, the shape of that tail, says whether the weights can be trusted</div>
   </div>
-  <div class="callout tip mt frag"><b>Above 0.7</b>, leaving the point out would move the posterior too far for reweighting to follow.</div>
-  <aside class="notes"><p>The threshold depends weakly on the number of draws, min(1 − 1/log10 S, 0.7); with thousands of draws it is 0.7. A high k is also a diagnostic of the model: the point is influential, as D017's trunk-main year is on the next slides.</p><p>Source: Vehtari, Simpson, Gelman, Yao and Gabry (2024), Pareto smoothed importance sampling, Journal of Machine Learning Research 25.</p></aside>
+  <p class="small mt frag" data-frag="d">Reweighting draws is <dfn>importance sampling</dfn>; with the smoothing, the method is <dfn data-term="PSIS-LOO|PSIS">PSIS-LOO</dfn>.</p>
+  <div class="callout tip small frag" data-frag="e"><b>Above 0.7</b>, leaving the point out would move the posterior too far for reweighting to follow.</div>
+  <aside class="notes"><p>Press 1: tame the few huge weights. Press 2: the tail's shape is a warning light. Press 3: the names (Pareto-smoothed importance sampling). Press 4: the threshold.</p><p>The threshold depends weakly on the number of draws, min(1 − 1/log10 S, 0.7); with thousands of draws it is 0.7. A high k is also a diagnostic of the model: the point is influential, as the pareto-k slide shows.</p><p>Source: Vehtari, Simpson, Gelman, Yao and Gabry (2024), Pareto smoothed importance sampling, Journal of Machine Learning Research 25.</p></aside>
 </section>
 
-<section class="slide" id="loo-table" data-label="Comparison" data-lo="LO3">
-  <div class="kicker">Lab 3.2, tasks 2 and 3</div>
-  <h2>The negative binomial hierarchy predicts best, by far more than its error</h2>
+<section class="slide" id="loo-table" data-label="Three models" data-lo="LO3">
+  <div class="kicker">Reading the comparison</div>
+  <h2>Three models, scored on district-years they did not see</h2>
   <table class="t small">
-    <tr><th>Model</th><th class="num">elpd</th><th class="num">p_loo</th><th class="num">Difference from best</th><th class="num">SE of difference</th></tr>
-    <tr class="hl"><td>Hierarchical negative binomial</td><td class="num">-1,393</td><td class="num">66</td><td class="num">0</td><td class="num">–</td></tr>
-    <tr><td>Hierarchical Poisson</td><td class="num">-1,503</td><td class="num">158</td><td class="num">-110</td><td class="num">23</td></tr>
-    <tr><td>Complete pooling, Poisson</td><td class="num">-1,710</td><td class="num">22</td><td class="num">-317</td><td class="num">54</td></tr>
+    <tr><th>Model</th><th class="num">elpd</th><th class="num">Effective parameters (p_loo)</th><th class="num">Difference from best</th><th class="num">SE of difference</th></tr>
+    <tr><td>Hierarchical negative binomial</td><td class="num">-1,393</td><td class="num">66</td><td class="num">0</td><td class="num">–</td></tr>
+    <tr><td>Hierarchical Poisson</td><td class="num">-1,503</td><td class="num">158</td><td class="num">-110</td><td class="num"><span class="frag" data-frag="a">23</span></td></tr>
+    <tr><td>Complete pooling, Poisson</td><td class="num">-1,710</td><td class="num">22</td><td class="num">-317</td><td class="num"><span class="frag" data-frag="a">54</span></td></tr>
   </table>
-  <p class="small mt">Read the difference against its own standard error, not against the elpd's: about 5 standard errors here.</p>
-  <aside class="notes"><p>Quick-run numbers. The standard error of each model's own elpd (34 to 74) is much larger than that of the difference: the models' errors share most of their noise, so compare the difference with the standard error of the difference. ArviZ 1.x prints a worse model's difference as negative; the lab asks for round_to="none" to get unrounded numbers.</p></aside>
+  <p class="small mt frag" data-frag="b"><b>The negative binomial hierarchy predicts best, by far more than its error:</b> about 5 standard errors. Read the difference against its own standard error, not against the elpd's.</p>
+  <aside class="notes"><p>Read the first four columns. Ask: both hierarchies have the same districts and predictors. Why does the Poisson use 158 effective parameters and the negative binomial 66? Because the Poisson has only its district effects to explain the extra variation.</p><p>Press 1: the standard errors of the differences. Let the room divide. Press 2: the reading.</p><p>From Lab 3.2 tasks 2 and 3, quick run. The standard error of each model's own elpd (34 to 74) is much larger than that of the difference: the models' errors share most of their noise. ArviZ 1.x prints a worse model's difference as negative; the lab asks for round_to="none" to get unrounded numbers.</p></aside>
 </section>
 
-<section class="slide" id="pareto-k" data-label="Pareto k" data-lo="LO3">
-  <div class="kicker">Lab 3.2, task 4</div>
-  <h2>D017's 2023 is the year a trunk main failed: keep it, choose a model it does not overturn</h2>
+<section class="slide" id="pareto-k" data-label="One year" data-lo="LO3">
+  <div class="kicker">A point that sways the comparison</div>
+  <h2>D017 had 54 bursts in 2023, against 18 to 27 in its other years</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>The Poisson hierarchy flags six district-years above 0.7, D017 in 2023 among them: 54 bursts against 18 to 27 in its other years.</li>
-      <li>The negative binomial expects some unusual years: it flags one, at 0.71.</li>
-      <li>The pipe network engineer confirms the failure. The year is real; deleting it would understate risk.</li>
+      <li>The Poisson hierarchy flags six district-years with k above 0.7, this one among them.</li>
+      <li class="frag">The pipe network engineer confirms that a trunk main failed. The year is real; deleting it would understate risk.</li>
+      <li class="frag">The negative binomial expects some unusual years: it flags one, at 0.71. Choose a model that one year does not overturn.</li>
     </ul>
-    <div class="card c-coral flat"><h4>A flagged point is a question</h4><p class="small mb0">Ask what happened before deciding what to do. An error is corrected; an event is modelled.</p></div>
+    <div class="card c-coral flat frag"><h4>A flagged point is a question</h4><p class="small mb0">Ask what happened before deciding what to do. An error is corrected; an event is modelled.</p></div>
   </div>
-  <aside class="notes"><p>Quick-run numbers; the count of flagged points varies a little with the seed, and the lab checks only that D017 2023 is among them and that the negative binomial has fewer. The stretch leaves out whole districts: there 43 to 59 districts exceed 0.7 under the hierarchies, so importance sampling cannot be trusted and K-fold refits are the honest tool. The consultant's raw rate for D017 on Day 4 includes the 2023 year.</p></aside>
+  <aside class="notes"><p>Read the heading and the first point. Ask: what do you do with this year? Delete it, keep it, or something else first?</p><p>Press 1: somebody called the engineer, and it is real. Press 2: so the model has to cope with it. Press 3: the rule for any flagged point.</p><p>From Lab 3.2 task 4, quick run; the count of flagged points varies a little with the seed, and the lab checks only that D017 2023 is among them and that the negative binomial has fewer. The stretch leaves out whole districts: there 43 to 59 districts exceed 0.7 under the hierarchies, so importance sampling cannot be trusted and refits are the honest tool. The consultant's raw rate for D017 on Day 4 includes the 2023 year.</p></aside>
 </section>
 
 <section class="slide" id="when-k-high" data-label="Which unit" data-lo="LO3">
@@ -205,12 +209,12 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
   <h2>Leave out what the decision will meet next</h2>
   <table class="t small">
     <tr><th>The question</th><th>Leave out</th><th>Tool</th></tr>
-    <tr><td>Next year of a known district</td><td>one district-year</td><td>PSIS-LOO; refit the few points above 0.7</td></tr>
-    <tr><td>A district the model has not seen</td><td>a whole district</td><td>K-fold by district: under PSIS, dozens of districts exceed 0.7</td></tr>
-    <tr><td>A region added next year</td><td>a group of districts</td><td>K-fold by group</td></tr>
+    <tr><td>Next year of a known district</td><td><span class="frag" data-frag="a">one district-year</span></td><td><span class="frag" data-frag="a">PSIS-LOO; refit the few points above 0.7</span></td></tr>
+    <tr><td>A district the model has not seen</td><td><span class="frag" data-frag="b">a whole district</span></td><td><span class="frag" data-frag="b"><dfn data-term="K-fold cross-validation|K-fold">K-fold</dfn> by district: split the districts into K parts, refit without each. Under PSIS, dozens exceed 0.7</span></td></tr>
+    <tr><td>A region added next year</td><td><span class="frag" data-frag="c">a group of districts</span></td><td><span class="frag" data-frag="c">K-fold by group</span></td></tr>
   </table>
-  <p class="small mt">Day 4 decides for known districts, so leaving out district-years is the right contest here.</p>
-  <aside class="notes"><p>Lab 3.2's stretch under the two hierarchies: 43 and 59 districts in the quick run, 36 and 62 in full mode. The count moves with the run; the conclusion does not. K-fold with 10 folds costs 10 fits instead of one; for a decision about districts never seen it is the honest price. The choice of unit is part of the model comparison, and the capstone README states it.</p></aside>
+  <p class="small mt frag" data-frag="d">Day 4 decides for known districts, so leaving out district-years is the right contest here.</p>
+  <aside class="notes"><p>The heading is the rule; the room applies it. For each row, ask: what would you leave out to imitate this question?</p><p>Presses 1 to 3: one row each. Ask: which row is our decision on Day 4? Press 4.</p><p>Lab 3.2's stretch under the two hierarchies: 43 and 59 districts in the quick run, 36 and 62 in full mode. The count moves with the run; the conclusion does not. K-fold with 10 folds costs 10 fits instead of one; for a decision about districts never seen it is the honest price. The choice of unit is part of the model comparison, and the capstone README states it.</p></aside>
 </section>
 
 <section class="slide" id="check-loo" data-lo="LO3">
@@ -238,55 +242,44 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
 <section class="slide" id="one-run-proves-little" data-label="One run" data-lo="LO4">
-  <div class="kicker">Is the code right</div>
-  <h2>One successful recovery proves little</h2>
+  <div class="kicker">A colleague tested the model</div>
+  <h2>One simulated dataset, and both parameters recovered</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>A colleague simulated one dataset and recovered both parameters: α and β inside their 90% intervals.</li>
-      <li>The model still has an error. One run passes by luck as easily as by being right.</li>
-      <li>A correct model misses the truth 10% of the time; a wrong one can cover it often.</li>
+      <li>Simulate from known values, fit, and look for them in the posterior: <dfn>parameter recovery</dfn>. Here α and β fall inside their 90% intervals.</li>
+      <li class="frag"><b>One successful recovery proves little.</b> The model still has an error; one run passes by luck as easily as by being right.</li>
+      <li class="frag">A correct model misses the truth 10% of the time; a wrong one can cover it often.</li>
     </ul>
-    <div class="card c-purple flat"><h4>Lab 3.3's starting point</h4><p class="small mb0">20 northern districts, 445 km, a Poisson rate with an age effect. The simulator is right; one line of the model is not.</p></div>
+    <div class="card c-purple flat frag"><h4>Lab 3.3's starting point</h4><p class="small mb0">20 northern districts, 445 km, a Poisson rate with an age effect. The simulator is right; one line of the model is not.</p></div>
   </div>
-  <aside class="notes"><p>Do not reveal the line. Ask the room how they test their own model code today; most will say "it ran and the numbers looked sensible". That is what the colleague did.</p></aside>
+  <aside class="notes"><p>Ask: how do you test your own model code today? Most will say "it ran and the numbers looked sensible". The colleague did more: read the first point.</p><p>Press 1: and it was not enough. Press 2: why one run can mislead in both directions. Press 3: the case of Lab 3.3.</p><p>Do not say which line; the room finds it in the lab, and the slide after the lab shows it.</p></aside>
 </section>
 
-<section class="slide" id="recovery-vs-sbc" data-label="Two tests" data-lo="LO4">
-  <div class="kicker">Two ways to test model code</div>
-  <h2>Recovery tests one truth; calibration tests the whole prior's range</h2>
+<section class="slide" id="recovery-vs-sbc" data-label="A stronger test" data-lo="LO4">
+  <div class="kicker">Testing model code</div>
+  <h2>How would you make luck less likely?</h2>
+  <p class="small frag" data-frag="a">Repeat the recovery with many truths drawn from the prior: <dfn data-term="simulation-based calibration|calibration">simulation-based calibration</dfn>.</p>
   <table class="t small">
-    <tr><th></th><th>Parameter recovery</th><th>Simulation-based calibration</th></tr>
-    <tr><td>Truths tested</td><td>one, chosen by you</td><td>100, drawn from the prior</td></tr>
-    <tr><td>Fits</td><td class="num">1</td><td class="num">100</td></tr>
-    <tr><td>Passes by luck</td><td>often</td><td>rarely</td></tr>
-    <tr><td>Finds a prior five times too narrow</td><td>only if the chosen truth is far from the prior's centre</td><td>yes</td></tr>
+    <tr><th></th><th>Parameter recovery</th><th><span class="frag" data-frag="b">Simulation-based calibration</span></th></tr>
+    <tr><td>Truths tested</td><td>one, chosen by you</td><td><span class="frag" data-frag="b">100, drawn from the prior</span></td></tr>
+    <tr><td>Fits</td><td class="num">1</td><td class="num"><span class="frag" data-frag="b">100</span></td></tr>
+    <tr><td>Passes by luck</td><td>often</td><td><span class="frag" data-frag="b">rarely</span></td></tr>
+    <tr><td>Finds a prior of the wrong width</td><td>only if the chosen truth is far from the prior's centre</td><td><span class="frag" data-frag="b">yes</span></td></tr>
   </table>
-  <aside class="notes"><p>Recovery is still the right first step: it is cheap and catches gross errors such as a wrong sign or a missing offset. Calibration is what a model that feeds a capital plan deserves. The colleague chose a truth near the prior's centre, so recovery passed.</p></aside>
+  <aside class="notes"><p>Read the column for parameter recovery. Ask the heading and take two ideas.</p><p>Press 1: many truths, and from the prior. Press 2: what that buys, row by row.</p><p>Recovery is still the right first step: it is cheap and catches gross errors such as a wrong sign or a missing offset. Calibration is what a model that feeds a capital plan deserves.</p></aside>
 </section>
 
-<section class="slide" id="sbc-steps" data-label="Calibration" data-lo="LO4">
-  <div class="kicker">Simulation-based calibration</div>
-  <h2>If the code is right, the truth's rank among the draws is uniform</h2>
+<section class="slide" id="sbc-steps" data-label="The truth's rank" data-lo="LO4">
+  <div class="kicker">Calibration, step by step</div>
+  <h2>Where does the truth rank among the draws?</h2>
   <div class="flow">
     <div class="step c-navy"><b>1 · Simulate</b>parameters from the prior, then data</div>
     <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · Fit</b>the model to those data: 99 draws</div>
     <div class="arrow frag" data-frag="c">→</div><div class="step c-amber frag" data-frag="c"><b>3 · Rank</b>count draws below the true value: 0 to 99</div>
     <div class="arrow frag" data-frag="d">→</div><div class="step c-teal frag" data-frag="d"><b>4 · Repeat</b>100 times; plot each parameter's ranks</div>
   </div>
-  <div class="callout tip mt frag"><b>Shapes to read.</b> Flat: right. U: posterior too narrow. Hump: too wide. Slope: biased.</div>
-  <aside class="notes"><p>The argument in one sentence: averaged over the prior, the posterior is the prior, so a true value drawn from the prior is just another draw from the posterior and its rank is uniform. Any departure is a mismatch between the simulator and the fitted model, in code or in maths.</p><p>Source: Talts, Betancourt, Simpson, Vehtari and Gelman (2018), Validating Bayesian Inference Algorithms with Simulation-Based Calibration.</p></aside>
-</section>
-
-<section class="slide" id="sbc-result" data-label="Found" data-lo="LO4">
-  <div class="kicker">Lab 3.3, tasks 3 to 5</div>
-  <h2>β's ranks pile up at both ends: its prior is five times too narrow</h2>
-  <table class="t small">
-    <tr><th>Share of ranks in the outer fifth (expected 20%)</th><th class="num">α</th><th class="num">β</th></tr>
-    <tr class="hl"><td>Colleague's model</td><td class="num">33% (p = 0.09)</td><td class="num">69% (p &lt; 0.001)</td></tr>
-    <tr><td>Fixed model</td><td class="num">23% (p = 0.44)</td><td class="num">25% (p = 0.66)</td></tr>
-  </table>
-  <pre class="code s mt" data-file="the line"><code class="language-python">beta = numpyro.sample("beta", dist.Normal(0.3, 0.2 ** 2))   # a variance where the scale belongs</code></pre>
-  <aside class="notes"><p>Quick run, 100 simulations. α is pulled a little too (33%, not significant at 100 simulations) because a wrong β pushes the intercept to compensate: look first at the parameter with the strongest signal. NumPyro, like Stan and SciPy, takes a standard deviation; some textbooks write the normal with a variance. This is one of the most common real errors in hand-written models.</p></aside>
+  <div class="callout tip small mt frag" data-frag="e"><b>If the code is right, every rank is equally likely.</b> The <dfn>rank histogram</dfn> is flat.</div>
+  <aside class="notes"><p>One press per step, 1 to 3. Then ask: the code is right. After 100 simulations, which ranks are the most common?</p><p>Press 4: none of them.</p><p>The argument in one sentence: averaged over the prior, the posterior is the prior, so a true value drawn from the prior is just another draw from the posterior and its rank is uniform. Any departure is a mismatch between the simulator and the fitted model, in code or in maths.</p><p>Source: Talts, Betancourt, Simpson, Vehtari and Gelman (2018), Validating Bayesian Inference Algorithms with Simulation-Based Calibration.</p></aside>
 </section>
 
 <section class="slide" id="rank-shapes" data-label="Shapes" data-lo="LO4">
@@ -295,23 +288,23 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
   <table class="t small">
     <tr><th>Shape</th><th>The posterior is</th><th>A typical cause</th></tr>
     <tr><td>Flat</td><td>right</td><td>–</td></tr>
-    <tr class="hl"><td>U: piles at both ends</td><td>too narrow</td><td>a prior in the model narrower than the simulator's, as today</td></tr>
-    <tr><td>Hump in the middle</td><td>too wide</td><td>a prior in the model wider than the simulator's</td></tr>
-    <tr><td>Slope to one side</td><td>biased</td><td>a wrong sign, offset or exposure</td></tr>
+    <tr><td>U: piles at both ends</td><td><span class="frag" data-frag="a">too narrow</span></td><td><span class="frag" data-frag="a">a prior in the model narrower than the simulator's</span></td></tr>
+    <tr><td>Hump in the middle</td><td><span class="frag" data-frag="b">too wide</span></td><td><span class="frag" data-frag="b">a prior in the model wider than the simulator's</span></td></tr>
+    <tr><td>Slope to one side</td><td><span class="frag" data-frag="c">biased</span></td><td><span class="frag" data-frag="c">a wrong sign, offset or exposure</span></td></tr>
   </table>
-  <p class="small mt">Read the shape, not single bars: with 100 simulations, a bin of a tenth expects 10 ranks, give or take 3.</p>
-  <aside class="notes"><p>The give or take is the binomial standard deviation, the square root of 100 × 0.1 × 0.9. A sampler that cannot reach part of the posterior also bends the histogram; that is why divergences are checked in every calibration fit.</p></aside>
+  <p class="small mt frag" data-frag="d">Read the shape, not single bars: with 100 simulations, a bin of a tenth expects 10 ranks, give or take 3.</p>
+  <aside class="notes"><p>Draw the U on the board. Ask: the truth often lands outside almost all draws. Is the posterior too narrow or too wide?</p><p>Press 1: too narrow. Ask the same for the hump. Press 2. Press 3: the slope. Press 4: how much noise to allow.</p><p>The give or take is the binomial standard deviation, the square root of 100 × 0.1 × 0.9. A sampler that cannot reach part of the posterior also bends the histogram; that is why divergences are checked in every calibration fit.</p></aside>
 </section>
 
 <section class="slide" id="sbc-limits" data-label="Limits" data-lo="LO4">
-  <div class="kicker">What calibration does not do</div>
-  <h2>Calibration tests the code against the simulator, not the model against the world</h2>
+  <div class="kicker">After a passed calibration</div>
+  <h2>What a flat histogram tells you, and what it does not</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>It finds</h4><p class="small mb0">Coding errors, wrong parameterisations, a sampler that cannot fit the model.</p></div>
-    <div class="card c-coral"><h4>It misses</h4><p class="small mb0">The same mistake in both the simulator and the model; a model that is wrong about the case organisation, the water authority.</p></div>
-    <div class="card c-purple"><h4>It costs</h4><p class="small mb0">100 fits per calibration. Small models and short chains make it a few minutes on a laptop.</p></div>
+    <div class="card c-coral"><h4>It misses</h4><p class="small mb0"><span class="frag" data-frag="a">The same mistake in both the simulator and the model; a model that is wrong about the water authority. <b>It tests the code against the simulator, not the model against the world.</b></span></p></div>
+    <div class="card c-purple frag" data-frag="b"><h4>It costs</h4><p class="small mb0">100 fits per calibration. Small models and short chains make it a few minutes on a laptop.</p></div>
   </div>
-  <aside class="notes"><p>Session 1's checks test the model against the data; this session tests the code against its own assumptions. The capstone asks for both. The stretch item calibrates a derived quantity, the rate at age 40, which participants report to the director of asset management.</p></aside>
+  <aside class="notes"><p>Read the first card. Ask: name one error that a passed calibration would never show.</p><p>Press 1: anything the simulator and the model share. Press 2: the price.</p><p>Session 1's checks test the model against the data; this session tests the code against its own assumptions. The capstone asks for both. The stretch item calibrates a derived quantity, the rate at age 40, which participants report to the director of asset management.</p></aside>
 </section>
 
 <section class="slide" id="check-sbc" data-lo="LO4">
@@ -327,67 +320,78 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
     </div>
     <div class="callout tip why"><b>Why.</b> A right posterior puts the truth anywhere among its draws equally often; a too-wide one rarely puts it in the tails.</div>
   </div>
-  <aside class="notes"><p>Answer: C. A typical cause is a prior in the model wider than the simulator's, the mirror image of today's error.</p></aside>
+  <aside class="notes"><p>Answer: C. A typical cause is a prior in the model wider than the simulator's, the mirror image of the U shape. Do not say which shape Lab 3.3 shows.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-3" data-auto="lab" data-lab="3.3">
-  <aside class="notes"><p>The tutor may explain ranks; it does not point at the line. The calibration loop takes a few minutes; start it, then read the code while it runs. Usual problems: ranking against the prior instead of the posterior; refitting with a new compiled sampler per simulation (slow; the lab gives make_fitter); fixing alpha's prior too, which changes nothing.</p></aside>
+  <aside class="notes"><p>The tutor may explain ranks; it does not point at the line. The next slide shows the line: keep it back until the room has finished. The calibration loop takes a few minutes; start it, then read the code while it runs. Usual problems: ranking against the prior instead of the posterior; refitting with a new compiled sampler per simulation (slow; the lab gives make_fitter); fixing alpha's prior too, which changes nothing.</p></aside>
+</section>
+
+<section class="slide" id="sbc-result" data-label="After the lab" data-lo="LO4">
+  <div class="kicker">What the calibration found</div>
+  <h2>The ranks before and after the fix</h2>
+  <table class="t small">
+    <tr><th>Share of ranks in the outer fifth (expected 20%)</th><th class="num">α</th><th class="num">β</th></tr>
+    <tr><td>Colleague's model</td><td class="num"><span class="frag" data-frag="a">33% (p = 0.09)</span></td><td class="num"><span class="frag" data-frag="a">69% (p &lt; 0.001)</span></td></tr>
+    <tr><td>Fixed model</td><td class="num"><span class="frag" data-frag="b">23% (p = 0.44)</span></td><td class="num"><span class="frag" data-frag="b">25% (p = 0.66)</span></td></tr>
+  </table>
+  <p class="small mt frag" data-frag="c"><b>β's ranks pile up at both ends: its prior is five times too narrow.</b></p>
+  <pre class="code s frag" data-frag="c" data-file="the line"><code class="language-python">beta = numpyro.sample("beta", dist.Normal(0.3, 0.2 ** 2))   # a variance where the scale belongs</code></pre>
+  <aside class="notes"><p>Show this only after the lab. Ask: which parameter did your ranks point to, and how many of them were in the outer fifth? Press 1: the course's run. Press 2: after the fix. Ask someone to read out the line they changed. Press 3.</p><p>From Lab 3.3 tasks 3 to 5, 100 simulations. α is pulled a little too (33%, not significant at 100 simulations) because a wrong β pushes the intercept to compensate: look first at the parameter with the strongest signal. NumPyro, like Stan and SciPy, takes a standard deviation; some textbooks write the normal with a variance. This is one of the most common real errors in hand-written models. The colleague's one truth lay near the prior's centre, so recovery passed.</p></aside>
 </section>
 
 <!-- Session 4 -->
 
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
-<section class="slide" id="power-scaling" data-label="Power-scaling" data-lo="LO3">
+<section class="slide" id="power-scaling" data-label="Weaker, stronger" data-lo="LO3">
   <div class="kicker">How much the priors matter</div>
   <h2>Make the priors a little weaker and a little stronger, and see what moves</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>Raise the prior density to a power: 0.8 weakens it, 1.25 strengthens it.</li>
-      <li>Reweight the existing draws by importance sampling: no refit needed.</li>
-      <li>Report the shift of each decision quantity in posterior standard deviations.</li>
+      <li><dfn data-term="power-scaling">Power-scaling</dfn> raises the prior density to a power: 0.8 weakens it, 1.25 strengthens it.</li>
+      <li class="frag">Reweight the existing draws by importance sampling: no refit needed.</li>
+      <li class="frag">Report the shift of each decision quantity in posterior standard deviations.</li>
     </ul>
-    <div class="stack">
-      <div class="stat"><div class="big">0.03</div><div class="lbl">largest shift, in posterior sd (rural rate)</div></div>
-    </div>
+    <div class="stat frag"><div class="big">0.03</div><div class="lbl">largest shift, in posterior sd (rural rate)</div></div>
   </div>
-  <aside class="notes"><p>Quick-run number. Shifts below about 0.1 sd say the data dominate these priors. Lab 3.4 writes the reweighting by hand in about ten lines, over the priors on α, β, τ and φ; the reporting prior is left out on purpose, because Lab 2.4 already showed it carries its answer. ArviZ 1.x offers the same diagnostic as az.psense_summary, and R users meet it as the priorsense package.</p><p>Source: Kallioinen, Paananen, Bürkner and Vehtari (2024), Detecting and diagnosing prior and likelihood sensitivity with power-scaling.</p></aside>
+  <aside class="notes"><p>Press 1: cheap, because the draws are reused. Press 2: the unit of the answer. Ask: how far will the rural rate move, in posterior standard deviations? Take numbers.</p><p>Press 3: 0.03. Shifts below about 0.1 sd say the data dominate these priors.</p><p>Quick-run number. Lab 3.4 writes the reweighting by hand in about ten lines, over the priors on α, β, τ and φ; the reporting prior is left out on purpose, because Lab 2.4 already showed it carries its answer. ArviZ 1.x offers the same diagnostic as az.psense_summary, and R users meet it as the priorsense package.</p><p>Source: Kallioinen, Paananen, Bürkner and Vehtari (2024), Detecting and diagnosing prior and likelihood sensitivity with power-scaling.</p></aside>
 </section>
 
-<section class="slide" id="prior-vs-likelihood" data-label="Two sensitivities" data-lo="LO3">
+<section class="slide" id="prior-vs-likelihood" data-label="Scaling both" data-lo="LO3">
   <div class="kicker">Two kinds of sensitivity</div>
   <h2>Scaling the likelihood too separates three different situations</h2>
   <table class="t small">
     <tr><th>Prior moves it</th><th>Likelihood moves it</th><th>Reading</th></tr>
-    <tr><td>no</td><td>yes</td><td>the data dominate: τ and the rural rate here, prior shifts of 0.03 sd or less</td></tr>
-    <tr><td>yes</td><td>no</td><td>the data say little; the prior carries the answer, as the reporting share did in Lab 2.4</td></tr>
-    <tr><td>yes</td><td>yes</td><td>prior and data disagree: a conflict to explain, not to hide</td></tr>
+    <tr><td>no</td><td>yes</td><td><span class="frag" data-frag="a">the data dominate: τ and the rural rate here, prior shifts of 0.03 sd or less</span></td></tr>
+    <tr><td>yes</td><td>no</td><td><span class="frag" data-frag="b">the data say little; the prior carries the answer, as the reporting share did in Lab 2.4</span></td></tr>
+    <tr><td>yes</td><td>yes</td><td><span class="frag" data-frag="c">prior and data disagree: a conflict to explain, not to hide</span></td></tr>
   </table>
-  <aside class="notes"><p>Lab 3.4 scales only the priors; the reporting row is Lab 2.4's finding, where changing the audit prior moved the corrected rural rates almost one for one. Scaling the likelihood is the same reweighting with the log likelihood in place of the log prior.</p><p>Source: Kallioinen, Paananen, Bürkner and Vehtari (2024), Detecting and diagnosing prior and likelihood sensitivity with power-scaling.</p></aside>
+  <aside class="notes"><p>Press 1: the case we have just seen. Ask, for the second row: a number moves with the prior and not with the data. Where did we meet that yesterday?</p><p>Press 2: the reporting share. Ask: and if both move it? Press 3.</p><p>Lab 3.4 scales only the priors; the reporting row is Lab 2.4's finding, where changing the audit prior moved the corrected rural rates almost one for one. Scaling the likelihood is the same reweighting with the log likelihood in place of the log prior.</p><p>Source: Kallioinen, Paananen, Bürkner and Vehtari (2024), Detecting and diagnosing prior and likelihood sensitivity with power-scaling.</p></aside>
 </section>
 
-<section class="slide" id="three-priors" data-label="Three priors" data-lo="LO3">
-  <div class="kicker">Lab 3.4, tasks 2 and 3</div>
-  <h2>Three priors on the spread, one list of districts</h2>
+<section class="slide" id="three-priors" data-label="Refits" data-lo="LO3">
+  <div class="kicker">Priors someone could defend</div>
+  <h2>Refit with three priors on the spread between districts</h2>
   <table class="t small">
     <tr><th>Prior on τ</th><th class="num">τ (median)</th><th class="num">Rural, no sensors, rate</th><th class="num">Top 15 shared with base</th></tr>
-    <tr><td>HalfNormal(0.2)</td><td class="num">0.31</td><td class="num">0.235</td><td class="num">15</td></tr>
-    <tr class="hl"><td>HalfNormal(0.5), base</td><td class="num">0.32</td><td class="num">0.232</td><td class="num">15</td></tr>
-    <tr><td>HalfNormal(2.0)</td><td class="num">0.32</td><td class="num">0.229</td><td class="num">15</td></tr>
+    <tr><td>HalfNormal(0.2)</td><td class="num"><span class="frag" data-frag="a">0.31</span></td><td class="num"><span class="frag" data-frag="a">0.235</span></td><td class="num"><span class="frag" data-frag="a">15</span></td></tr>
+    <tr><td>HalfNormal(0.5), base</td><td class="num">0.32</td><td class="num">0.232</td><td class="num"><span class="frag" data-frag="a">15</span></td></tr>
+    <tr><td>HalfNormal(2.0)</td><td class="num"><span class="frag" data-frag="a">0.32</span></td><td class="num"><span class="frag" data-frag="a">0.229</span></td><td class="num"><span class="frag" data-frag="a">15</span></td></tr>
   </table>
-  <p class="small mt">With 140 districts, the data pin τ; the prior on the spread does not change the plan.</p>
-  <aside class="notes"><p>Contrast with Lab 2.4: there the counts taught the model almost nothing about reporting, so the audit prior carried the answer. Sensitivity is a property of each prior and each question, not of the model as a whole. The stretch tries a Gamma(2, 1) prior on φ: φ moves from 7.0 to 6.3, the rural rate does not move.</p></aside>
+  <p class="small mt frag" data-frag="b"><b>Three priors, one list of districts.</b> With 140 districts, the data pin τ; the prior on the spread does not change the plan.</p>
+  <aside class="notes"><p>The base is the prior we have used since Day 2; the others are 2.5 times tighter and 4 times wider. Ask: how many of the 15 worst districts will change?</p><p>Press 1: none. Press 2: why.</p><p>From Lab 3.4 tasks 2 and 3. Contrast with Lab 2.4: there the counts taught the model almost nothing about reporting, so the audit prior carried the answer. Sensitivity is a property of each prior and each question, not of the model as a whole. The stretch tries a Gamma(2, 1) prior on φ: φ moves from 7.0 to 6.3, the rural rate does not move.</p></aside>
 </section>
 
-<section class="slide" id="which-prior-matters" data-label="What matters" data-lo="LO3">
+<section class="slide" id="which-prior-matters" data-label="For the director" data-lo="LO3">
   <div class="kicker">The summary for the director</div>
-  <h2>The prior that matters is the one on reporting, and it rests on one audit</h2>
+  <h2>Three sentences about the priors</h2>
   <ol class="bullets small">
-    <li>The priors on spread and shape barely move the decision quantities.</li>
-    <li>The reporting prior moves the rural no-sensor rates almost one for one (Lab 2.4's stretch).</li>
-    <li>So the money for better information goes to reporting, not to refining the model: Day 4, session 3.</li>
+    <li class="frag">The priors on spread and shape barely move the decision quantities.</li>
+    <li class="frag"><b>The prior that matters is the one on reporting, and it rests on one audit.</b> It moves the rural no-sensor rates almost one for one (Lab 2.4's stretch).</li>
+    <li class="frag">So the money for better information goes to reporting, not to refining the model: Day 4, session 3.</li>
   </ol>
-  <aside class="notes"><p>This is the three-sentence summary Lab 3.4 asks for, written for a director. A summary that says "the model is robust to the priors" without naming the one prior that matters fails the LO3 standard.</p></aside>
+  <aside class="notes"><p>Ask each pair to write the three sentences they would give the director. Two minutes; hear one pair.</p><p>Press once per sentence, 1 to 3, and compare.</p><p>Lab 3.4 asks for this summary. A summary that says "the model is robust to the priors" without naming the one prior that matters falls short of what the course asks.</p></aside>
 </section>
 
 <section class="slide" id="sensitivity-in-memo" data-label="In the memo" data-lo="LO3">
@@ -395,10 +399,10 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
   <h2>The memo states the priors tested and the one that carries its answer</h2>
   <ol class="bullets small">
     <li>What was varied, and how: power-scaling at 0.8 and 1.25; three priors on τ.</li>
-    <li>What moved, and by how much: at most 0.03 posterior sd; the 15 highest-rate districts unchanged.</li>
-    <li>The prior the data cannot check: the reporting share, Beta(14, 6) from one audit, and what the plan would do at the ends of its interval.</li>
+    <li class="frag">What moved, and by how much: at most 0.03 posterior sd; the 15 highest-rate districts unchanged.</li>
+    <li class="frag">The prior the data cannot check: the reporting share, Beta(14, 6) from one audit, and what the plan would do at the ends of its interval.</li>
   </ol>
-  <aside class="notes"><p>The third line is the bridge to Day 4: a prior that carries its answer is where better data have value, which is why the leak survey targets the districts without sensors. The capstone rubric's model criterion asks for these three lines.</p></aside>
+  <aside class="notes"><p>The director hears three sentences; the memo carries the numbers behind them. Press 1: the result. Press 2: the prior that needs its source.</p><p>The third line is the bridge to Day 4: a prior that carries its answer is where better data have value, which is why the leak survey targets the districts without sensors. The capstone rubric's model criterion asks for these three lines.</p></aside>
 </section>
 
 <section class="slide" id="check-sensitivity" data-lo="LO3">
@@ -425,16 +429,16 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
   <div class="kicker">Day 3 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Check what the decision needs</h4><p class="small mb0">Choose statistics the fit does not force; the variation from year to year sank the Poisson.</p></div>
-    <div class="card c-coral"><h4>Test the code, not one run</h4><p class="small mb0">Calibration over many simulations found a line that one recovery missed.</p></div>
-    <div class="card c-purple"><h4>Name the prior that matters</h4><p class="small mb0">Spread and shape priors barely move the plan; the reporting prior does.</p></div>
+    <div class="card c-teal frag"><h4>Check what the decision needs</h4><p class="small mb0">Choose statistics the fit does not force; the variation from year to year sank the Poisson.</p></div>
+    <div class="card c-coral frag"><h4>Test the code, not one run</h4><p class="small mb0">Calibration over many simulations found a line that one recovery missed.</p></div>
+    <div class="card c-purple frag"><h4>Name the prior that matters</h4><p class="small mb0">Spread and shape priors barely move the plan; the reporting prior does.</p></div>
   </div>
-  <aside class="notes"><p>Ask each table for the one row of today's comparison table that would change the director's decision if it had gone the other way. Usually: the dispersion check, because it widens every district's interval.</p></aside>
+  <aside class="notes"><p>Ask each table which one of today's results would change the director's decision if it had gone the other way. Usually: the dispersion check, because it widens every district's interval.</p><p>Then press once per card.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Day 4: Bayesian decisions</h2>
-  <p class="lead">Tomorrow turns the posterior into decisions: the Bayes action, honest rankings and the price of more data. Read the consultant's report in labs/data/review before you come: Lab 4.4 reviews it.</p>
-  <aside class="notes"><p>Day 4 uses a supplied posterior, data/posterior/rates.npz, from the model chosen today, so a participant who did not finish Day 3 starts level. Bring a calculator or a notebook for the decision table on the first slide.</p></aside>
+  <p class="lead">Tomorrow turns the posterior into decisions: an action for each district, honest rankings and the price of more data. Read the consultant's report in labs/data/review before you come: Lab 4.4 reviews it.</p>
+  <aside class="notes"><p>Day 4 uses a supplied posterior, data/posterior/rates.npz, from the model chosen today, so a participant who did not finish Day 3 starts level. Bring a calculator or a notebook for the decision table in the first session.</p></aside>
 </section>

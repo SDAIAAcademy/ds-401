@@ -27,12 +27,12 @@
 <section class="slide" id="recall-clustered" data-label="Grouped data" data-lo="LO2">
   <div class="kicker">Counts that come in groups</div>
   <h2>Five years of one district are alike</h2>
-  <div class="callout recap"><b>Recap.</b> Repeated counts from one group carry less information than separate ones. <dfn data-term="clustered standard error">Clustered standard errors</dfn> widen the intervals for that and leave the estimates as they are.</div>
+  <div class="callout recap"><b>Recap.</b> Repeated counts from one group carry less information than separate ones. <dfn data-term="clustered standard error">Clustered standard errors</dfn> widen the intervals for that.</div>
   <ul class="bullets small mt">
-    <li class="frag">The correction says nothing about each district's own rate.</li>
+    <li class="frag">The correction leaves every estimate as it was. It says nothing about each district's own rate.</li>
     <li class="frag">Today: 140 district rates, each estimated. How far the districts differ becomes a parameter of the model.</li>
   </ul>
-  <aside class="notes"><p>Read the recap line; it is all the room needs. Ask: you have corrected the intervals. What can you now tell the director about D043, the 1.2 km district?</p><p>Press 1: nothing new. Press 2: what we do instead.</p><p>Nothing about random effects is assumed; this session builds them from first principles. Depth on clustered standard errors is in DS-301.</p></aside>
+  <aside class="notes"><p>Read the recap line; it is all the room needs. Ask: the intervals are now corrected. What has that changed in the estimate for D043, the 1.2 km district?</p><p>Press 1: nothing; the director knows no more about D043 than before. Press 2: what we do instead.</p><p>Nothing about random effects is assumed; this session builds them from first principles. Depth on clustered standard errors is in DS-301.</p></aside>
 </section>
 
 <section class="slide" id="three-poolings" data-label="Three ways" data-lo="LO2">
@@ -71,8 +71,9 @@ tau = numpyro.sample("tau", dist.HalfNormal(0.5))
 with numpyro.plate("district", J):
     eta = numpyro.sample("eta", dist.Normal(alpha, tau))   # the population
 numpyro.sample("y", dist.Poisson(jnp.exp(log_km + eta[d])), obs=y)</code></pre>
-  <p class="small mt frag">The spread τ has a prior like any other unknown. Its posterior sets the pooling between the two extremes.</p>
-  <aside class="notes"><p>Walk the code; stop at the line for <code>eta</code>. Press 1: τ is learned, not chosen.</p><p>The prior on τ, HalfNormal(0.5), puts 95% of its weight on τ below about 1: the typical district (one standard deviation) rarely sits more than a factor of e (2.7) away from what the mean predicts. Lab 3.4 tests how much that choice matters. This is the centred form; it samples well on all 140 districts, and session 3 shows where it does not.</p></aside>
+  <p class="small mt">In the code, <code>eta</code> is a district's whole log rate: α + η_j of the last slide.</p>
+  <p class="small frag">The spread τ has a prior like any other unknown. Its posterior sets the pooling between the two extremes.</p>
+  <aside class="notes"><p>Walk the code; stop at the line for <code>eta</code>: it is centred on α, while η_j on the last slide was centred on 0. It is the same model. Press 1: τ is learned, not chosen.</p><p>The prior on τ, HalfNormal(0.5), puts 95% of its weight on τ below about 1: the typical district (one standard deviation) rarely sits more than a factor of e (2.7) away from what the mean predicts. Lab 3.4 tests how much that choice matters. This is the centred form; it samples well on all 140 districts, and session 3 shows where it does not.</p></aside>
 </section>
 
 <section class="slide" id="shrinkage-factor" data-label="Own record" data-lo="LO2">
@@ -123,7 +124,7 @@ numpyro.sample("y", dist.Poisson(jnp.exp(log_km + eta[d])), obs=y)</code></pre>
     <div class="stat frag" data-frag="a"><div class="big">16%</div><div class="lbl">of the real difference survives</div></div>
   </div>
   <div class="callout warn small mt frag" data-frag="b"><b>Pooling towards one rate hides how much riskier the rural districts are.</b> Most kilometres are urban, so the common rate is an urban rate. A plan built on these estimates under-invests where the pipes are oldest.</div>
-  <aside class="notes"><p>Rural districts really burst about twice as often as the common rate: exp(0.73) is 2.1. Ask: what part of that gap is left in the pooled estimates? Take a percentage.</p><p>Press 1: 16%. Ask who is harmed if the plan uses these estimates. Press 2: the rural districts.</p><p>From Lab 2.1 task 4. The true gap uses data/truth.json, which real data never has. On real data the warning sign is the shrinkage table: rural estimates are mostly borrowed, so ask whether they are borrowed from the right population. Make this check whenever groups of very different size are pooled.</p></aside>
+  <aside class="notes"><p>Rural districts really burst about twice as often as the common rate: exp(0.73) is 2.1. Ask: what part of that gap is left in the pooled estimates? Take a percentage.</p><p>Press 1: 16%. Ask: what goes wrong in a re-piping plan built on these estimates? Press 2: it spends too little where the pipes are oldest.</p><p>From Lab 2.1 task 4. The true gap uses data/truth.json, which real data never has. On real data the warning sign is the shrinkage table: rural estimates are mostly borrowed, so ask whether they are borrowed from the right population. Make this check whenever groups of very different size are pooled.</p></aside>
 </section>
 
 <section class="slide" id="defend-pooling" data-label="Defence" data-lo="LO2">
@@ -218,13 +219,14 @@ eta = mu + tau * z             # district effect around it</code></pre>
 
 <section class="slide" id="group-predictor-cost" data-label="Choosing predictors" data-lo="LO2">
   <div class="kicker">Choosing group-level predictors</div>
-  <h2>A good group-level predictor is known for every group and plausibly causal</h2>
+  <h2>Which of these would you add to the model?</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Material, age</h4><p class="small mb0">Known for all 140; engineering reasons to expect an effect.</p></div>
+    <div class="card c-teal"><h4>Material, age</h4><p class="small mb0">Already in the model.</p></div>
     <div class="card c-amber"><h4>Pressure, soil</h4><p class="small mb0"><span class="frag" data-frag="a">Plausible; the case organisation, a water authority, has them for urban districts only. A missing value is a modelling problem of its own.</span></p></div>
     <div class="card c-coral frag" data-frag="b"><h4>District kind</h4><p class="small mb0">Known for all, but stands for several things at once, including how bursts are recorded.</p></div>
   </div>
-  <aside class="notes"><p>Read the first card. Ask: pressure and soil both make pipes burst. What would you ask the engineer before adding them?</p><p>Press 1: for which districts they are known. Press 2: the rural flag of the last slide, judged by the same two tests.</p><p>Pressure and soil are not in the course data: they are examples of the questions a capstone README should answer for its own predictors.</p></aside>
+  <p class="small mt frag" data-frag="c"><b>A good group-level predictor is known for every group and plausibly causal.</b> Material and age pass both tests.</p>
+  <aside class="notes"><p>Read the two visible titles. Ask: pressure and soil both make pipes burst. What would you ask the engineer before adding them?</p><p>Press 1: for which districts they are known. Press 2: the rural flag of the last slide: known everywhere, but not a cause. Press 3: the two tests, in one sentence.</p><p>Pressure and soil are not in the course data: they are examples of the questions a capstone README should answer for its own predictors.</p></aside>
 </section>
 
 <section class="slide" id="check-predictors" data-lo="LO2">
@@ -371,7 +373,7 @@ eta = deterministic("eta", mu + tau * z)</code></pre>
 
 <section class="slide" id="reported-not-happened" data-label="Two kinds of district" data-lo="LO2">
   <div class="kicker">With and without sensors</div>
-  <h2>Rural districts without sensors report 30% fewer bursts per kilometre</h2>
+  <h2>Rural districts without sensors report 29% fewer bursts per kilometre</h2>
   <div class="cols cols-2 mid">
     <div class="stack">
       <div class="bars">
@@ -401,7 +403,7 @@ eta = deterministic("eta", mu + tau * z)</code></pre>
   <p class="small mt frag" data-frag="c">A record that differs from what happened has a <dfn>measurement error</dfn>; here the model includes it.</p>
   <pre class="code s frag" data-frag="c" data-file="Lab 2.4"><code class="language-python">p = jnp.where(sensors, 1.0, p_raw)      # p_raw ~ Beta(14, 6)
 y ~ Poisson(exp(log_km + eta[d] + log(p)[d]))</code></pre>
-  <aside class="notes"><p>Press 1: each burst has a chance p of being reported. Press 2: the recorded count is Poisson again, with the mean multiplied by p; the same holds for the wider count model of Day 3. Ask: the counts cannot tell us p. Where could its value come from?</p><p>Press 3: the name, and in the code a prior on p. The next slide gives the source of that prior.</p><p>Districts with sensors have p = 1 by assumption: an assumption the memo states.</p></aside>
+  <aside class="notes"><p>Press 1: each burst has a chance p of being reported. Press 2: the recorded count is Poisson again, with the mean multiplied by p; the same holds for the wider count model of Day 3.</p><p>Press 3: the name, and in the code a prior on p, because the counts cannot tell us its value. The next slide gives the source of that prior.</p><p>Districts with sensors have p = 1 by assumption: an assumption the memo states.</p></aside>
 </section>
 
 <section class="slide" id="audit-prior" data-label="The 2024 audit" data-lo="LO1 LO2">

@@ -145,11 +145,11 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
   <h2>Which model should we use?</h2>
   <p class="lead">A colleague proposes the one that fits the data best.</p>
   <ul class="bullets small">
-    <li class="frag">Any model with more parameters fits the data it saw better. Predicting what it did not see is the fair contest.</li>
+    <li class="frag">Adding parameters usually improves the fit to the data already seen. Predicting unseen data is the fair contest.</li>
     <li class="frag">Leave one district-year out, refit, predict it; repeat for all 700. This is <dfn data-term="leave-one-out cross-validation|leave-one-out">leave-one-out cross-validation</dfn>.</li>
     <li class="frag">The score is the expected log predictive density of a new district-year, <dfn>elpd</dfn>; higher is better.</li>
   </ul>
-  <aside class="notes"><p>Ask: what is wrong with choosing the model with the best fit, or the highest R²?</p><p>Press 1: it always rewards more parameters. Press 2: the fair contest, done 700 times. Press 3: the score.</p><p>The consultant's report on Day 4 offers R² of observed against fitted as evidence of fit; this slide is the answer to it.</p><p>Source: Vehtari, Gelman and Gabry (2017), Practical Bayesian model evaluation using leave-one-out cross-validation and WAIC.</p></aside>
+  <aside class="notes"><p>Ask: what is wrong with choosing the model with the best fit, or the highest R²?</p><p>Press 1: it usually rewards more parameters, useful or not. Press 2: the fair contest, done 700 times. Press 3: the score.</p><p>The consultant's report on Day 4 offers R² of observed against fitted as evidence of fit; this slide is the answer to it.</p><p>Source: Vehtari, Gelman and Gabry (2017), Practical Bayesian model evaluation using leave-one-out cross-validation and WAIC.</p></aside>
 </section>
 
 <section class="slide" id="elpd-meaning" data-label="The score" data-lo="LO3">
@@ -205,16 +205,16 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
 </section>
 
 <section class="slide" id="when-k-high" data-label="Which unit" data-lo="LO3">
-  <div class="kicker">When k is high, or the question is different</div>
-  <h2>Leave out what the decision will meet next</h2>
+  <div class="kicker">Choosing the cross-validation</div>
+  <h2>Three questions about the same model</h2>
   <table class="t small">
     <tr><th>The question</th><th>Leave out</th><th>Tool</th></tr>
     <tr><td>Next year of a known district</td><td><span class="frag" data-frag="a">one district-year</span></td><td><span class="frag" data-frag="a">PSIS-LOO; refit the few points above 0.7</span></td></tr>
     <tr><td>A district the model has not seen</td><td><span class="frag" data-frag="b">a whole district</span></td><td><span class="frag" data-frag="b"><dfn data-term="K-fold cross-validation|K-fold">K-fold</dfn> by district: split the districts into K parts, refit without each. Under PSIS, dozens exceed 0.7</span></td></tr>
     <tr><td>A region added next year</td><td><span class="frag" data-frag="c">a group of districts</span></td><td><span class="frag" data-frag="c">K-fold by group</span></td></tr>
   </table>
-  <p class="small mt frag" data-frag="d">Day 4 decides for known districts, so leaving out district-years is the right contest here.</p>
-  <aside class="notes"><p>The heading is the rule; the room applies it. For each row, ask: what would you leave out to imitate this question?</p><p>Presses 1 to 3: one row each. Ask: which row is our decision on Day 4? Press 4.</p><p>Lab 3.2's stretch under the two hierarchies: 43 and 59 districts in the quick run, 36 and 62 in full mode. The count moves with the run; the conclusion does not. K-fold with 10 folds costs 10 fits instead of one; for a decision about districts never seen it is the honest price. The choice of unit is part of the model comparison, and the capstone README states it.</p></aside>
+  <p class="small mt frag" data-frag="d"><b>Leave out what the decision will meet next.</b> Day 4 decides for known districts, so leaving out district-years is the right contest here.</p>
+  <aside class="notes"><p>Read the three questions. Ask: so far we left out one district-year at a time. For which of these questions is that the wrong test?</p><p>Press 1: it is right for the first, with refits where k is high. Presses 2 and 3: wrong for the other two, and what to do instead. Ask: which row is our decision on Day 4? Press 4: the first, and the rule behind all three.</p><p>Lab 3.2's stretch under the two hierarchies: 43 and 59 districts in the quick run, 36 and 62 in full mode. The count moves with the run; the conclusion does not. K-fold with 10 folds costs 10 fits instead of one; for a decision about districts never seen it is the honest price. The choice of unit is part of the model comparison, and the capstone README states it.</p></aside>
 </section>
 
 <section class="slide" id="check-loo" data-lo="LO3">
@@ -247,7 +247,7 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
   <div class="cols cols-2">
     <ul class="bullets small">
       <li>Simulate from known values, fit, and look for them in the posterior: <dfn>parameter recovery</dfn>. Here α and β fall inside their 90% intervals.</li>
-      <li class="frag"><b>One successful recovery proves little.</b> The model still has an error; one run passes by luck as easily as by being right.</li>
+      <li class="frag"><b>One successful recovery proves little.</b> The model still has an error; one run can pass by luck.</li>
       <li class="frag">A correct model misses the truth 10% of the time; a wrong one can cover it often.</li>
     </ul>
     <div class="card c-purple flat frag"><h4>Lab 3.3's starting point</h4><p class="small mb0">20 northern districts, 445 km, a Poisson rate with an age effect. The simulator is right; one line of the model is not.</p></div>
@@ -264,7 +264,7 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
     <tr><td>Truths tested</td><td>one, chosen by you</td><td>100, drawn from the prior</td></tr>
     <tr><td>Fits</td><td>1</td><td>100</td></tr>
     <tr><td>Passes by luck</td><td>often</td><td>rarely</td></tr>
-    <tr><td>Finds a prior of the wrong width</td><td>only if the chosen truth is far from the prior's centre</td><td>yes</td></tr>
+    <tr><td>Finds an error that shows only for some true values</td><td>only if you chose such a value</td><td>usually: the truths cover the prior</td></tr>
   </table>
   <aside class="notes"><p>Ask the heading and take two ideas before any press.</p><p>Press 1: many truths, and from the prior. Press 2: what that buys, row by row.</p><p>Recovery is still the right first step: it is cheap and catches gross errors such as a wrong sign or a missing offset. Calibration is what a model that feeds a capital plan deserves.</p></aside>
 </section>
@@ -335,9 +335,10 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
     <tr><td>Colleague's model</td><td class="num"><span class="frag" data-frag="a">33% (p = 0.09)</span></td><td class="num"><span class="frag" data-frag="a">69% (p &lt; 0.001)</span></td></tr>
     <tr><td>Fixed model</td><td class="num"><span class="frag" data-frag="b">23% (p = 0.44)</span></td><td class="num"><span class="frag" data-frag="b">25% (p = 0.66)</span></td></tr>
   </table>
+  <p class="caption">p, from a chi-square test: how often flat ranks would give ten bins this uneven. It tests all ten bins, not the share.</p>
   <p class="small mt frag" data-frag="c"><b>β's ranks pile up at both ends: its prior is five times too narrow.</b></p>
   <pre class="code s frag" data-frag="c" data-file="the line"><code class="language-python">beta = numpyro.sample("beta", dist.Normal(0.3, 0.2 ** 2))   # a variance where the scale belongs</code></pre>
-  <aside class="notes"><p>Show this only after the lab. Ask: which parameter did your ranks point to, and how many of them were in the outer fifth? Press 1: the course's run. Press 2: after the fix. Ask someone to read out the line they changed. Press 3.</p><p>From Lab 3.3 tasks 3 to 5, 100 simulations. α is pulled a little too (33%, not significant at 100 simulations) because a wrong β pushes the intercept to compensate: look first at the parameter with the strongest signal. NumPyro, like Stan and SciPy, takes a standard deviation; some textbooks write the normal with a variance. This is one of the most common real errors in hand-written models. The colleague's one truth lay near the prior's centre, so recovery passed.</p></aside>
+  <aside class="notes"><p>Show this only after the lab. Ask: which parameter did your ranks point to, and how many of them were in the outer fifth? Press 1: the course's run. Press 2: after the fix. Ask someone to read out the line they changed. Press 3.</p><p>From Lab 3.3 tasks 3 to 5, 100 simulations. Keep the two figures apart. The p-values test whether all ten bins are equally full; for α that test is not significant (p = 0.09). The share in the outer fifth is a different question: with flat ranks, 33 or more of 100 would come up about twice in 1,000 calibrations, so α's outer share is too high. The line for α is right, but a wrong β pushes the intercept to compensate: look first at the parameter with the strongest signal. NumPyro, like Stan and SciPy, takes a standard deviation; some textbooks write the normal with a variance. This is one of the most common real errors in hand-written models. The colleague's one truth lay near the prior's centre, so recovery passed.</p></aside>
 </section>
 
 <!-- Session 4 -->
@@ -380,7 +381,7 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
     <tr><td>HalfNormal(2.0)</td><td class="num"><span class="frag" data-frag="a">0.32</span></td><td class="num"><span class="frag" data-frag="a">0.229</span></td><td class="num"><span class="frag" data-frag="a">15</span></td></tr>
   </table>
   <p class="small mt frag" data-frag="b"><b>Three priors, one list of districts.</b> With 140 districts, the data pin τ; the prior on the spread does not change the plan.</p>
-  <aside class="notes"><p>The base is the prior we have used since Day 2; the others are 2.5 times tighter and 4 times wider. Ask: how many of the 15 worst districts will change?</p><p>Press 1: none. Press 2: why.</p><p>From Lab 3.4 tasks 2 and 3. Contrast with Lab 2.4: there the counts taught the model almost nothing about reporting, so the audit prior carried the answer. Sensitivity is a property of each prior and each question, not of the model as a whole. The stretch tries a Gamma(2, 1) prior on φ: φ moves from 7.0 to 6.3, the rural rate does not move.</p></aside>
+  <aside class="notes"><p>The base is the prior we have used since Day 2; the others are 2.5 times tighter and 4 times wider, far more than the nudge of power-scaling. Ask: how many of the 15 worst districts will change?</p><p>Press 1: none. Press 2: why.</p><p>From Lab 3.4 tasks 2 and 3. Contrast with Lab 2.4: there the counts taught the model almost nothing about reporting, so the audit prior carried the answer. Sensitivity is a property of each prior and each question, not of the model as a whole. The stretch tries a Gamma(2, 1) prior on φ: φ moves from 7.0 to 6.3, the rural rate does not move.</p></aside>
 </section>
 
 <section class="slide" id="which-prior-matters" data-label="For the director" data-lo="LO3">

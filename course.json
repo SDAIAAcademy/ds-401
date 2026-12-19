@@ -67,6 +67,7 @@
   ],
   "terms": [
     "exposure",
+    "Poisson",
     "offset",
     "likelihood",
     "generative model",

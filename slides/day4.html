@@ -32,7 +32,7 @@
     <li class="frag">Here the futures are 2,000 posterior draws, equally likely, so the weighted average is a plain mean.</li>
     <li class="frag">The result is a cost in riyals. Its mean over the draws is the action's <dfn>expected loss</dfn>: lower is better.</li>
   </ul>
-  <aside class="notes"><p>Read the recap line. Ask: an analyst usually writes down three scenarios and guesses their probabilities. What do we have instead?</p><p>Press 1: 2,000 draws from a checked model, each one possible future. Press 2: the quantity we average, and its name.</p><p>The probabilities are not chosen by the analyst: every draw carries the reporting term, the pooling and the dispersion. Loss and utility are the same idea with opposite signs; this course works in costs. Depth on the expected value of a decision is in DS-201.</p></aside>
+  <aside class="notes"><p>Read the recap line. An analyst usually writes down three scenarios and guesses their probabilities; we have 2,000 posterior draws. Ask: which probability does each draw get?</p><p>Press 1: the same for all, 1 in 2,000, so the weighted average is a plain mean. Press 2: the quantity we average, and its name.</p><p>The probabilities are not chosen by the analyst: every draw carries the reporting term, the pooling and the dispersion. Loss and utility are the same idea with opposite signs; this course works in costs. Depth on the expected value of a decision is in DS-201.</p></aside>
 </section>
 
 <section class="slide" id="decision-table" data-label="Decision table" data-lo="LO5">
@@ -87,7 +87,7 @@
     <tr><td>D091</td><td>rural</td><td>no</td><td>wait</td><td><span class="frag" data-frag="a">repair</span></td><td class="num"><span class="frag" data-frag="b">1.03</span></td></tr>
   </table>
   <p class="small mt frag" data-frag="c">The mean plug-in agrees everywhere: these losses are straight lines in the rate. The median of a skewed posterior sits below its mean.</p>
-  <aside class="notes"><p>Ask: in these three districts the median does too little or too much. Which, and why?</p><p>Press 1: too little, each time. Press 2: the mean is above the median. Press 3: why that matters here, and why the mean is safe.</p><p>From Lab 4.1, tasks 4 and 5. Be honest about the size: with linear losses, deciding on the posterior mean is exactly right, so the Bayesian advantage today is not in this table. It is in the ranking (session 2) and in the survey, where the whole distribution decides the value (session 3). A report of medians is the common case, which is why these three districts are worth showing.</p></aside>
+  <aside class="notes"><p>Ask: in these three districts the Bayes action is a different one. Which, and why does the median miss it?</p><p>Press 1: the next stronger action, each time: the median does too little. Press 2: the mean is above the median. Press 3: why that matters here, and why the mean is safe.</p><p>From Lab 4.1, tasks 4 and 5. Be honest about the size: with linear losses, deciding on the posterior mean is exactly right, so the Bayesian advantage today is not in this table. It is in the ranking (session 2) and in the survey, where the whole distribution decides the value (session 3). A report of medians is the common case, which is why these three districts are worth showing.</p></aside>
 </section>
 
 <section class="slide" id="three-rules" data-label="Three rules" data-lo="LO5">
@@ -317,8 +317,8 @@ post_cost = w @ C[:, :, j].T                              # expected loss of eac
     <tr><td>Full survey as offered, 76 districts</td><td class="num">3.42</td><td class="num"><span class="frag" data-frag="a">1.81</span></td></tr>
     <tr><td><span class="frag" data-frag="b">Targeted survey, 16 districts</span></td><td class="num"><span class="frag" data-frag="b">0.72</span></td><td class="num"><span class="frag" data-frag="b">1.21</span></td></tr>
   </table>
-  <p class="small mt frag" data-frag="c"><b>Decline the full survey; propose 16 districts.</b> Most are rural, close to a decision threshold, with uncertain rates.</p>
-  <aside class="notes"><p>Ask: perfect information was worth 2.38. How much of that is left with a 15% error?</p><p>Press 1: 1.81, still far below the price. Ask: what would you offer instead? Press 2: the districts where EVSI exceeds 45,000. Press 3: the answer to the offer.</p><p>From Lab 4.3 tasks 2 to 4. The targeted survey buys two thirds of the value for a fifth of the price. Two of the 18 districts with EVPI above the price fall out once the survey's error is counted.</p></aside>
+  <p class="small mt frag" data-frag="c"><b>Decline the full survey; propose 16 districts.</b> Two thirds of the value for a fifth of the price.</p>
+  <aside class="notes"><p>Ask: perfect information was worth 2.38. How much of that is left with a 15% error?</p><p>Press 1: 1.81, still far below the price. Ask: 18 districts had an EVPI above the price per district. How many still pass with this error? Press 2: 16, the districts where EVSI exceeds 45,000. Press 3: the answer to the offer.</p><p>From Lab 4.3 tasks 2 to 4. 1.21 is two thirds of 1.81, and 0.72 is a fifth of 3.42. Do not say yet what the 16 have in common: the next slide asks.</p></aside>
 </section>
 
 <section class="slide" id="where-value-sits" data-label="Four districts" data-lo="LO5">
@@ -333,10 +333,10 @@ post_cost = w @ C[:, :, j].T                              # expected loss of eac
   </table>
   <ul class="bullets small mt">
     <li class="frag">D134 is long: a small change in its rate moves millions between actions.</li>
-    <li class="frag">D138 is short but sits right at a threshold.</li>
+    <li class="frag">D138 is short, but its rate sits where the best action changes.</li>
     <li class="frag"><b>Value = how likely the result changes the action × how much is at stake.</b></li>
   </ul>
-  <aside class="notes"><p>Ask: D134 has 78 km and D138 has 3. Why do they have similar values?</p><p>Press 1: the long one. Press 2: the short one. Press 3: the rule behind both. Uncertainty alone is not enough.</p><p>From Lab 4.3 task 4, quick run, rounded to the nearest thousand riyals. D046 loses two fifths of its EVPI to the survey's error: its decision needs a sharper answer than 15% gives.</p></aside>
+  <aside class="notes"><p>Ask: D134 has 78 km and D138 has 3. Why do they have similar values?</p><p>Press 1: the long one. Press 2: the short one. Press 3: the rule behind both. Uncertainty alone is not enough. Most of the 16 districts are rural, with uncertain rates close to a decision threshold.</p><p>From Lab 4.3 task 4, quick run, rounded to the nearest thousand riyals. D046 loses two fifths of its EVPI to the survey's error: its decision needs a sharper answer than 15% gives.</p></aside>
 </section>
 
 <section class="slide" id="voi-budget" data-label="Budget" data-lo="LO5">

@@ -53,15 +53,16 @@ uv run jupyter execute 00_setup_check.ipynb</code></pre>
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
 <section class="slide" id="recap-glm" data-label="Assumed" data-lo="LO1">
-  <div class="kicker">Four ideas in one line each</div>
+  <div class="kicker">Five ideas in one line each</div>
   <h2>What this course assumes</h2>
   <ul class="bullets">
     <li><b>Exposure.</b> A count depends on how much was watched. That amount is the <dfn>exposure</dfn>; here, km of main over one year.</li>
+    <li class="frag"><b>Poisson.</b> The <dfn>Poisson</dfn> is the usual distribution for a count when events come at a steady rate. Its variance equals its mean.</li>
     <li class="frag"><b>Offset.</b> An <dfn>offset</dfn> puts exposure into a count model: log E[bursts] = log km + α + Xβ. The coefficient of log km is fixed at 1.</li>
     <li class="frag"><b>Likelihood.</b> The <dfn>likelihood</dfn> of a candidate rate is how probable it makes the recorded counts.</li>
     <li class="frag"><b>One best value.</b> Maximum likelihood keeps the rate that makes the counts most probable. This week each unknown gets a distribution instead.</li>
   </ul>
-  <aside class="notes"><p>One press per line, half a minute each: a refresher, not a lesson. In line 2, α is the log rate of the base district and Xβ the effects of material and age, so the model describes a rate per km.</p><p>The lines are all the room needs today. Depth is in DS-301; the pre-work notebook practises the likelihood.</p></aside>
+  <aside class="notes"><p>One press per line, half a minute each: a refresher, not a lesson. In line 3, α is the log rate of the base district and Xβ the effects of material and age, so the model describes a rate per km.</p><p>The lines are all the room needs today. Depth is in DS-301; the pre-work notebook practises the likelihood.</p></aside>
 </section>
 
 <section class="slide" id="generative-story" data-label="A story in steps" data-lo="LO1">
@@ -273,13 +274,13 @@ w = w / w.sum()   # posterior weights on the grid</code></pre>
   <div class="cols cols-2">
     <ul class="bullets small">
       <li>A median, an interval, a probability: functions of the draws.</li>
-      <li class="frag" data-frag="a">Next year's bursts in D017: compute them in every draw, then summarise.</li>
+      <li class="frag" data-frag="a">Next year's expected bursts in D017: compute them in every draw, then summarise.</li>
       <li class="frag" data-frag="b">The decision on Day 4 is a cost computed in every draw, then averaged.</li>
     </ul>
     <pre class="code s frag" data-frag="a" data-file="Lab 1.3, task 5"><code class="language-python">mu = np.exp(a + b @ X[j]) * km[j]   # one value per draw
 np.quantile(mu, [0.5, 0.05, 0.95])</code></pre>
   </div>
-  <aside class="notes"><p>Ask: you want an interval for next year's bursts in D017. What do you compute in each draw?</p><p>Press 1: compute in each draw, then summarise. Press 2: the same habit for money.</p><p>Stress the habit: never summarise early. Averaging the rate first and then computing costs gives the wrong expected cost when the cost is not linear (Day 4).</p></aside>
+  <aside class="notes"><p>Ask: you want an interval for next year's expected bursts in D017. What do you compute in each draw?</p><p>Press 1: compute in each draw, then summarise. Press 2: the same habit for money.</p><p>Say "expected": the code gives the uncertainty of the mean, rate × km. The count itself also varies around that mean, so its interval is wider; for the count, draw one Poisson value per draw of mu and take the quantiles of those.</p><p>Stress the habit: never summarise early. Averaging the rate first and then computing costs gives the wrong expected cost when the cost is not linear (Day 4).</p></aside>
 </section>
 
 <section class="slide" id="hmc-intuition" data-label="Sampler moves" data-lo="LO1">
@@ -291,7 +292,7 @@ np.quantile(mu, [0.5, 0.05, 0.95])</code></pre>
     <div class="card c-teal frag"><h4>Momentum</h4><p class="small mb0">A random push, drawn fresh at each iteration.</p></div>
   </div>
   <p class="small mt frag">This is <dfn data-term="Hamiltonian Monte Carlo|HMC">Hamiltonian Monte Carlo</dfn> (HMC). It follows the path in small <dfn data-term="leapfrog step|leapfrog">leapfrog steps</dfn>; the end point is accepted or rejected so that the draws come from the posterior.</p>
-  <aside class="notes"><p>The picture: a frictionless puck on a surface whose height is minus the log posterior, so low ground is high posterior. Press 1: the slope steers it. Then ask: if the puck only followed the slope, where would every path end? At the lowest point, one single best value, and we want the whole distribution.</p><p>Press 2: the random push keeps it moving. Press 3: the name, and how the path is computed. Leapfrog steps follow the path only approximately; accepting or rejecting the end point corrects the error.</p><p>Momentum carries the puck far in one iteration, which is why HMC explores many dimensions where random-walk samplers stall. The gradient comes from automatic differentiation (JAX in NumPyro, Stan's own in Stan).</p><p>Sources: Betancourt (2017), A Conceptual Introduction to Hamiltonian Monte Carlo.</p></aside>
+  <aside class="notes"><p>The picture: a frictionless puck on a surface whose height is minus the log posterior, so low ground is high posterior. Ask, before any press: if the puck only slid downhill, where would every path end?</p><p>Press 1: at the lowest point, because the slope steers it there. That is one single best value, and we want the whole distribution. Press 2: the random push keeps it moving. Press 3: the name, and how the path is computed. Leapfrog steps follow the path only approximately; accepting or rejecting the end point corrects the error.</p><p>Momentum carries the puck far in one iteration, which is why HMC explores many dimensions where random-walk samplers stall. The gradient comes from automatic differentiation (JAX in NumPyro, Stan's own in Stan).</p><p>Sources: Betancourt (2017), A Conceptual Introduction to Hamiltonian Monte Carlo.</p></aside>
 </section>
 
 <section class="slide" id="nuts" data-label="Settings" data-lo="LO1">
@@ -301,9 +302,9 @@ np.quantile(mu, [0.5, 0.05, 0.95])</code></pre>
     <tr><th>Setting</th><th><span class="frag" data-frag="a">When it is wrong</span></th><th><span class="frag" data-frag="b">Who sets it</span></th></tr>
     <tr><td>Path length</td><td><span class="frag" data-frag="a">too short: draws too alike; too long: slow</span></td><td><span class="frag" data-frag="b">the <dfn data-term="No-U-Turn sampler|NUTS">No-U-Turn sampler</dfn> (NUTS): doubles the path until it turns back; the number of doublings is the <dfn>tree depth</dfn></span></td></tr>
     <tr><td>Step size</td><td><span class="frag" data-frag="a">too large for a curved region: the path breaks</span></td><td><span class="frag" data-frag="b"><dfn>warm-up</dfn>, iterations that are then discarded: tuned to a target acceptance rate</span></td></tr>
-    <tr><td>Scale of each parameter</td><td><span class="frag" data-frag="a">very different scales: slow</span></td><td><span class="frag" data-frag="b">warm-up, in the mass matrix</span></td></tr>
+    <tr><td>Scale of each parameter</td><td><span class="frag" data-frag="a">very different scales: slow</span></td><td><span class="frag" data-frag="b">tuned in warm-up</span></td></tr>
   </table>
-  <aside class="notes"><p>Ask: you walk downhill in fog with steps of a fixed size. What goes wrong when the steps are too big, and what when they are too small?</p><p>Press 1: the same for each setting. Press 2: who takes care of it.</p><p>Warm-up draws are tuning, not samples. NumPyro's default target acceptance is 0.8; raising it shrinks the step size, which sometimes hides a geometry problem without fixing it (Lab 2.3 stretch). When the path reaches the maximum tree depth, NUTS stops doubling.</p></aside>
+  <aside class="notes"><p>Ask: you walk downhill in fog with steps of a fixed size. What goes wrong when the steps are too big, and what when they are too small?</p><p>Press 1: the same for each setting. Press 2: who takes care of it.</p><p>Warm-up draws are tuning, not samples. The scales are kept in what the tools call the mass matrix. NumPyro's default target acceptance is 0.8; raising it shrinks the step size, which sometimes hides a geometry problem without fixing it (Lab 2.3 stretch). When the path reaches the maximum tree depth, NUTS stops doubling.</p></aside>
 </section>
 
 <section class="slide" id="numpyro-model" data-label="The model" data-lo="LO1">
@@ -434,10 +435,10 @@ np.quantile(mu, [0.5, 0.05, 0.95])</code></pre>
       <li class="frag">Chains from the same distribution: flat, similar histograms.</li>
       <li class="frag">A chain stuck high or low: a histogram piled at one end. This shows more clearly than in a plot of the draws over time.</li>
     </ul>
-    <pre class="code s" data-file="Lab 1.4, task 4"><code class="language-python">pc = az.plot_rank(fits["fit_C"], var_names=["alpha", "tau"])
-pc.savefig("artifacts/rank_fit_C.png")</code></pre>
+    <pre class="code s" data-file="Lab 1.4, task 4"><code class="language-python">pc = az.plot_rank(fits[name], var_names=["alpha", "tau"])
+pc.savefig(f"artifacts/rank_{name}.png")</code></pre>
   </div>
-  <aside class="notes"><p>Ask: four chains agree. Which shape does each histogram have? Press 1: flat. Ask: and the histogram of a chain that is stuck at high values? Press 2: piled at the right end.</p><p>After the lab, show two saved rank plots from a participant's run: chain 4's ranks pile at the top for α. A plot of the draws over time is called a trace plot. In ArviZ 1.x plotting functions return a PlotCollection; savefig writes it.</p></aside>
+  <aside class="notes"><p>Ask: four chains agree. Which shape does each histogram have? Press 1: flat. Ask: and the histogram of a chain that is stuck at high values? Press 2: piled at the right end.</p><p>The code says <code>name</code> on purpose: choosing the two fits to plot is part of Lab 1.4.</p><p>After the lab, show two saved rank plots from a participant's run: chain 4's ranks pile at the top for α. A plot of the draws over time is called a trace plot. In ArviZ 1.x plotting functions return a PlotCollection; savefig writes it.</p></aside>
 </section>
 
 <section class="slide" id="approximate-inference" data-label="Approximation" data-lo="LO1">

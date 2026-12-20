@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T01:16:04Z",
-    "version": "2027.3.0",
-    "commit": "99077bb"
+    "at": "2026-12-20T10:23:23Z",
+    "version": "2027.3.1",
+    "commit": "1464f34"
   },
   "lang": "en",
   "dir": "ltr",
@@ -285,7 +285,7 @@
       "n": 31,
       "session": 3,
       "title": "Burst rates of each material against PVC of the same age",
-      "text": "Reading the posterior Burst rates of each material against PVC of the same age Asbestos cement 1.85 (1.70 to 2.02) Cast iron 1.33 (1.23 to 1.44) Ductile iron 1.22 (1.13 to 1.31) Age, per 10 years 1.35 (1.30 to 1.39) Rate ratios, posterior medians with 90% intervals; one Poisson rate per material and age (quick run). Asbestos cement bursts nearly twice as often as PVC of the same age.",
+      "text": "Reading the posterior Burst rates of each material against PVC of the same age Asbestos cement 1.85 (1.71 to 2.02) Cast iron 1.33 (1.23 to 1.43) Ductile iron 1.22 (1.13 to 1.31) Age, per 10 years 1.35 (1.30 to 1.40) Rate ratios, posterior medians with 90% intervals; one Poisson rate per material and age (full run). Asbestos cement bursts nearly twice as often as PVC of the same age.",
       "href": "../slides/day1.html#pooled-result"
     },
     {

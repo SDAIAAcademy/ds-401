@@ -1,7 +1,7 @@
 ---
 course: "Bayesian Modelling and Decisions under Uncertainty"
 code: "DS-401"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day1"
 day: 1
 language: "en"
@@ -363,12 +363,12 @@ Diagnostics and comparison: ArviZ in Python; loo and bayesplot in R. Your capsto
 
 | Item | Value |
 | --- | --- |
-| Asbestos cement | 1.85 (1.70 to 2.02) |
-| Cast iron | 1.33 (1.23 to 1.44) |
+| Asbestos cement | 1.85 (1.71 to 2.02) |
+| Cast iron | 1.33 (1.23 to 1.43) |
 | Ductile iron | 1.22 (1.13 to 1.31) |
-| Age, per 10 years | 1.35 (1.30 to 1.39) |
+| Age, per 10 years | 1.35 (1.30 to 1.40) |
 
-Rate ratios, posterior medians with 90% intervals; one Poisson rate per material and age (quick run).
+Rate ratios, posterior medians with 90% intervals; one Poisson rate per material and age (full run).
 
 **Asbestos cement bursts nearly twice as often as PVC of the same age.**
 

@@ -1,7 +1,7 @@
 ---
 course: "Bayesian Modelling and Decisions under Uncertainty"
 code: "DS-401"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -32,6 +32,10 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Session 3 · Fitting with Hamiltonian Monte Carlo**: Why sampling replaces the grid, and how HMC and NUTS move through a posterior
 - **Session 4 · Reading the computation**: The diagnostics that decide whether a fit can be read, and when an approximation is enough
 
+#### [day1#course-map] The course at a glance
+
+*Bayesian Modelling and Decisions under Uncertainty*
+
 #### [day1#the-decision] Every model this week ends in one decision about pipes
 
 *The case organisation: a water authority*
@@ -40,17 +44,15 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **The data.** Five years of reported bursts, 2021 to 2025, from networks of 1.2 km to 198 km. Synthetic, with known generating values.
 - **The difficulty.** A third of the districts recorded fewer than five bursts in five years, and most rural districts have no sensors.
 
-Day 1 builds the workflow on one model. Day 2 pools districts, Day 3 checks the models, Day 4 decides.
-
-#### [day1#prework-classification] Real asset and customer records stay out of a hosted notebook until classified
+#### [day1#prework-classification] May the authority's real files go into a hosted notebook?
 
 *From the pre-work*
 
-- The pre-work asked you to classify the water authority's real burst and customer files under the national data classification levels.
-- Burst counts per district: an internal record. Customer addresses on a burst ticket: personal data under the Personal Data Protection Law.
-- This course uses only synthetic files, so Colab is allowed here. At work, the classification decides where a notebook may run.
+The pre-work asked you to classify them under the national data classification levels.
 
-- **Ask data protection first.** The data protection officer signs off before a real extract leaves the water authority's systems.
+- **Burst counts per district:** an internal record.
+- **Burst tickets with customers' addresses:** personal data under the Personal Data Protection Law.
+- **So not before they are classified.** The classification decides where a notebook may run, and the data protection officer signs off before a real extract leaves the authority's systems. This course's files are synthetic, so Colab is allowed here.
 
 #### [day1#setup-check] One notebook proves your setup: run it now
 
@@ -81,30 +83,35 @@ uv run jupyter execute 00_setup_check.ipynb
 
 Course map: Day 1 of 4, session 1 of 4
 
-#### [day1#recap-glm] You have fitted this count model before, by maximum likelihood
+#### [day1#recap-glm] What this course assumes
 
-*Recap from DS-301*
+*Five ideas in one line each*
 
-- Counts with an exposure: log E[bursts] = log km + α + Xβ.
-- The offset fixes the coefficient of log km at 1, so β describes a rate.
-- Overdispersion and the negative binomial: Day 3 returns to them.
-
-- **What changes this week.** Each unknown gets a distribution, not one best value. The decision on Day 4 uses the whole distribution.
+- **Exposure.** A count depends on how much was watched. That amount is the exposure; here, km of main over one year.
+- **Poisson.** The Poisson is the usual distribution for a count when events come at a steady rate. Its variance equals its mean.
+- **Offset.** An offset puts exposure into a count model: log E[bursts] = log km + α + Xβ. The coefficient of log km is fixed at 1.
+- **Likelihood.** The likelihood of a candidate rate is how probable it makes the recorded counts.
+- **One best value.** Maximum likelihood keeps the rate that makes the counts most probable. This week each unknown gets a distribution instead.
 
 #### [day1#generative-story] Write the story that produces the bursts, then run it forwards
 
-*A model is a simulator*
+*From a rate to a record*
 
 1. **1 · Rate** bursts per km of main per year
 2. **2 · Exposure** times the district's km, for one year
 3. **3 · Count** a Poisson draw with that mean
-4. **4 · Record** what was reported (Day 2)
+4. **4 · Register** the bursts somebody noticed (Day 2)
 
-If you can simulate the data, you can test every later step against a truth you chose.
+A model that can simulate its data is a generative model. You can test every later step against a truth you chose.
 
-#### [day1#bayes-rule] The posterior weighs every candidate rate by prior and data
+#### [day1#bayes-rule] Two sources say which burst rates are believable
 
-*Prior times likelihood*
+*What engineers know, and what was counted*
+
+- Before the data: the engineers expect about one burst per 10 km a year. Written as a distribution over the rate, that is the prior.
+- For each candidate rate, multiply the prior by the likelihood.
+- Scale the results to add up to 1: the posterior, what you believe after the data. This is Bayes' rule.
+- Work in logs and subtract the maximum: products of many probabilities underflow to zero.
 
 ```python
 # file: Lab 1.1, task 3
@@ -113,42 +120,40 @@ w = np.exp(lp - lp.max())
 w = w / w.sum()   # posterior weights on the grid
 ```
 
-- Work on the log scale: products of many probabilities underflow.
-- Subtract the maximum before exponentiating.
-- The normalising constant is the sum of the weights.
+#### [day1#small-and-large] The same calculation for the shortest network and the longest
 
-#### [day1#small-and-large] Five years say little about a 1.2 km district
-
-*Lab 1.1, task 4*
+*One prior, five years, two lengths*
 
 | District | km | Bursts, 5 years | Median rate | 90% interval |
 | --- | --- | --- | --- | --- |
-| D043, rural | 1.2 | 2 | 0.194 | 0.058 to 0.523 |
 | D011, urban | 198.0 | 87 | 0.087 | 0.073 to 0.104 |
+| D043, rural | 1.2 | 2 | 0.194 | 0.058 to 0.523 |
 
-Same prior, same five years: the small district's interval is 15 times wider, and its median still leans on the prior's centre.
+A 90% posterior interval (or credible interval) holds the rate with probability 0.90.
+
+**Five years say little about a 1.2 km district.** Its interval is 15 times wider, and its median still leans on the prior's centre.
 
 #### [day1#grid-limit] A grid works for one rate and fails for 140
 
-*Why we need a sampler*
+*From one rate to 140*
 
-**10^280** grid points for 140 rates at 100 points each
+- **100** grid points for one rate
+- **10^280** grid points for 140 rates at 100 points each
 
-- The grid grows exponentially with the number of unknowns.
-- Almost all of its points have negligible posterior weight.
-- A sampler spends its effort where the weight is: session 3.
+- The grid grows exponentially with the number of unknowns, and almost all of its points have negligible posterior weight.
+- A sampler draws values of all the unknowns together, and draws more often where the posterior weight is high.
 
-#### [day1#workflow-map] A Bayesian workflow is a loop, not a fit
+#### [day1#workflow-map] Where each day's work fits
 
-*The week as a workflow*
+*The week in five steps*
 
-1. **Prior predictive** Day 1
-2. **Fit and diagnose** Days 1 and 2
-3. **Check and compare** Day 3
-4. **Calibrate the code** Day 3
+1. **Test the prior** Day 1
+2. **Fit, and check the fit** Days 1 and 2
+3. **Check and compare models** Day 3
+4. **Test the code** Day 3
 5. **Decide** Day 4
 
-> **A failed check sends you back.** A model is expanded or replaced, and every step runs again.
+> **A Bayesian workflow is a loop, not a fit.** A failed check sends you back: the model is expanded or replaced, and every step runs again.
 
 #### [day1#check-grid] A narrow posterior
 
@@ -194,60 +199,63 @@ Course map: Day 1 of 4, session 2 of 4
 
 | Prior on the log rate | 5th percentile | Median | 95th percentile |
 | --- | --- | --- | --- |
-| N(0, 10), "flat-looking" | 0.00000013 | 0.78 | 17,000,000 |
-| N(log 0.1, 1), weakly informative | 0.019 | 0.10 | 0.52 |
-| N(log 0.5, 0.05), tight | 0.46 | 0.50 | 0.54 |
+| N(0, 10), a contractor's | 0.00000013 | 0.78 | 17,000,000 |
+| N(log 0.1, 1), from the engineers | 0.019 | 0.10 | 0.52 |
+| N(log 0.5, 0.05), a vendor's | 0.46 | 0.50 | 0.54 |
 
-Bursts per km of main per year, from 1,000 prior draws (Lab 1.2, task 1, quick run).
+N(centre, spread) is a normal distribution. Bursts per km of main per year, from 1,000 prior draws (quick run).
 
-#### [day1#flat-not-harmless] The "harmless" flat prior predicts impossible district-years
+#### [day1#flat-not-harmless] A contractor calls the flat prior N(0, 10) "harmless"
 
-*Lab 1.2, tasks 2 and 3*
+*Letting the data speak*
 
-**37%** of simulated district-years above 500 bursts under N(0, 10)
+No district in the region has ever had 500 bursts in a year.
 
-- No district in the region has ever had 500 bursts in a year.
+**37%** of district-years simulated from N(0, 10) pass 500 bursts
+
 - With little data, such a prior pulls small districts towards absurd values.
 - With a lot of data it hardly matters, which is how it hides.
 
 #### [day1#prior-predictive] Simulate data from the prior alone, then ask an engineer
 
-*Prior predictive simulation*
+*Before any data*
 
 1. **1 · Draw** parameters from the prior
 2. **2 · Simulate** a year in all 140 districts
 3. **3 · Compare** with statements written before the data
 
+This is a prior predictive check.
+
 > **Not the burst counts.** Tuning a prior to the observed data uses the data twice and makes the posterior too sure.
 
-#### [day1#too-tight] A prior can also be wrong by being too sure
+#### [day1#too-tight] The vendor's prior against the engineers' second statement
 
-*The other failure*
+*Two statements, three priors*
 
 | Prior | District-years above 500 | Network totals in 300 to 3,000 |
 | --- | --- | --- |
-| N(0, 10) | 37% | 10% |
-| N(log 0.1, 1) | 0% | 73% |
-| N(log 0.5, 0.05) | 0% | 0% |
+| N(0, 10), contractor | 37% | 10% |
+| N(log 0.1, 1), engineers | 0% | 73% |
+| N(log 0.5, 0.05), vendor | 0% | 0% |
 
-The vendor's tight prior never breaks the first statement, yet it rules out every network total the engineers call plausible.
+**A prior can also be wrong by being too sure.** The vendor's never breaks the first statement, yet it rules out every network total the engineers call plausible.
 
 #### [day1#reason-per-prior] Every prior in the notebook carries one sentence of reason
 
-*The evidence LO1 asks for*
+*Writing the reason down*
 
 - **α ~ Normal(log 0.1, 1).** Centred on the engineers' "one burst per 10 km a year"; 73% of simulated network totals within their plausible range.
-- **β age ~ Normal(0, 0.5).** Median rate ratio 1.0 per 10 years, 95th percentile 2.3: "might double, never five times".
+- **β age ~ Normal(0, 0.5).** exp(β) is a rate ratio: what the rate is multiplied by, here for 10 more years. Median 1.0, 95th percentile 2.3: "might double, never five times".
 
-> **A reason quotes a number or a statement.** "Weakly informative" alone is a label, not a reason.
+> **A reason quotes a number or a statement.** "It is the usual choice" is a label, not a reason.
 
-#### [day1#weakly-informative] Weakly informative: rules out the impossible, stays open on the plausible
+#### [day1#weakly-informative] Rule out the impossible, stay open on the plausible
 
-*A working definition*
+*How much a prior says*
 
 - **Too vague.** Puts weight on rates no pipe ever had. Harms small districts.
-- **Weakly informative.** Spans every rate an engineer would accept, and little beyond.
-- **Informative.** Carries a measurement: an audit, an earlier study. Day 2 uses one for reporting.
+- **Open on the plausible.** Spans every rate an engineer would accept, and little beyond: weakly informative.
+- **Carries a measurement.** An audit, an earlier study: an informative prior. Day 2 uses one.
 
 #### [day1#check-prior] Choosing the prior
 
@@ -289,10 +297,10 @@ Course map: Day 1 of 4, session 3 of 4
 
 #### [day1#draws-not-formulas] A pile of posterior draws answers any question you can compute
 
-*Monte Carlo*
+*Working with draws*
 
 - A median, an interval, a probability: functions of the draws.
-- A derived quantity, such as next year's bursts in D017, is computed draw by draw.
+- Next year's expected bursts in D017: compute them in every draw, then summarise.
 - The decision on Day 4 is a cost computed in every draw, then averaged.
 
 ```python
@@ -301,29 +309,29 @@ mu = np.exp(a + b @ X[j]) * km[j]   # one value per draw
 np.quantile(mu, [0.5, 0.05, 0.95])
 ```
 
-#### [day1#hmc-intuition] HMC rolls a particle across the posterior using its gradient
+#### [day1#hmc-intuition] How can a sampler move far and still stay where the weight is?
 
-*Hamiltonian Monte Carlo*
+*A puck on a landscape*
 
 - **Position.** The current values of all parameters.
-- **Momentum.** A random push, drawn fresh at each iteration.
 - **Gradient.** The slope of the log posterior steers the path towards high density.
+- **Momentum.** A random push, drawn fresh at each iteration.
 
-The path is followed in small leapfrog steps; the end point is accepted or rejected so that the draws come from the posterior.
+This is Hamiltonian Monte Carlo (HMC). It follows the path in small leapfrog steps; the end point is accepted or rejected so that the draws come from the posterior.
 
-#### [day1#nuts] NUTS chooses the path length; warm-up chooses the step size
+#### [day1#nuts] Three settings, and none of them set by hand
 
-*The No-U-Turn sampler*
+*Settings of the path*
 
-| Setting | Who sets it | What goes wrong |
+| Setting | When it is wrong | Who sets it |
 | --- | --- | --- |
-| Path length | NUTS: doubles the path until it turns back | Paths that hit the maximum tree depth: slow |
-| Step size | Warm-up: tuned to a target acceptance rate | Too large for a curved region: divergences |
-| Mass matrix | Warm-up: the scale of each parameter | Very different scales: slow mixing |
+| Path length | too short: draws too alike; too long: slow | the No-U-Turn sampler (NUTS): doubles the path until it turns back; the number of doublings is the tree depth |
+| Step size | too large for a curved region: the path breaks | warm-up, iterations that are then discarded: tuned to a target acceptance rate |
+| Scale of each parameter | very different scales: slow | tuned in warm-up |
 
 #### [day1#numpyro-model] The model is the generative story, written as code
 
-*Lab 1.3, task 1*
+*The model as code*
 
 ```python
 # file: Lab 1.3
@@ -338,7 +346,9 @@ The same function simulates data when `y` is missing and conditions on it when `
 
 #### [day1#tool-slot] The labs use NumPyro; the workflow is the same in every tool
 
-*Probabilistic programming: interchangeable examples*
+*Interchangeable examples*
+
+In a probabilistic programming language you write the model; the tool supplies the sampler.
 
 - **Stan.** Through CmdStanPy or CmdStanR; compiles a model to C++.
 - **PyMC.** With Bambi for formula-style models.
@@ -347,18 +357,20 @@ The same function simulates data when `y` is missing and conditions on it when `
 
 Diagnostics and comparison: ArviZ in Python; loo and bayesplot in R. Your capstone may use any of them.
 
-#### [day1#pooled-result] Asbestos cement bursts nearly twice as often as PVC of the same age
+#### [day1#pooled-result] Burst rates of each material against PVC of the same age
 
-*Lab 1.3, task 3*
+*Reading the posterior*
 
 | Item | Value |
 | --- | --- |
 | Asbestos cement | 1.85 (1.70 to 2.02) |
-| Age, per 10 years | 1.35 (1.30 to 1.39) |
 | Cast iron | 1.33 (1.23 to 1.44) |
 | Ductile iron | 1.22 (1.13 to 1.31) |
+| Age, per 10 years | 1.35 (1.30 to 1.39) |
 
-Rate ratios against PVC, posterior medians with 90% intervals, complete-pooling Poisson model (quick run).
+Rate ratios, posterior medians with 90% intervals; one Poisson rate per material and age (quick run).
+
+**Asbestos cement bursts nearly twice as often as PVC of the same age.**
 
 #### [day1#check-offset] The offset
 
@@ -402,16 +414,18 @@ Course map: Day 1 of 4, session 4 of 4
 
 *Before reading any posterior*
 
-| Diagnostic | Course threshold, four chains | What it detects |
+The labs run four chains: independent runs of the sampler from different starts.
+
+| What can go wrong | The number | Course threshold |
 | --- | --- | --- |
-| Rank-normalised R-hat | below 1.01 | chains that disagree |
-| Bulk and tail ESS | at least 400 | too few independent draws for the centre or the tails |
-| Divergences | zero, or explained | regions the integrator could not follow |
-| E-BFMI | above 0.3 | momentum that cannot cross energy levels |
+| the chains disagree | rank-normalised R-hat | below 1.01 |
+| too few independent draws, for the centre (bulk) or the tails | bulk and tail effective sample size (ESS) | at least 400 |
+| a path the leapfrog steps could not follow | divergences | zero, or explained |
+| a push too weak to reach every region | E-BFMI | above 0.3 |
 
-#### [day1#rhat-story] No divergence, and still one chain is somewhere else
+#### [day1#rhat-story] Four chains of one fit, and no divergences
 
-*Fit C*
+*A supplied fit*
 
 | Chain | Mean of α |
 | --- | --- |
@@ -420,52 +434,57 @@ Course map: Day 1 of 4, session 4 of 4
 | 3 | -2.403 |
 | 4 | -1.229 |
 
-**1.60** R-hat of fit C
+**1.60** R-hat of this fit
 
-#### [day1#divergences] 741 divergences: the sampler could not reach part of the posterior
+Chains 1 to 3 alone would have looked fine. That is why the default is four chains from different starts.
 
-*Fit B*
+#### [day1#divergences] 741 divergences in 4,000 draws
+
+*Paths that broke*
+
+A model with a separate effect for each small district.
 
 - A divergence is a path whose energy blew up: the step size was too large for the curvature there.
-- The draws then miss that region, and every summary is biased.
-- Fit B is the centred hierarchical model on the small districts: a funnel.
+- The draws then miss that region, and every summary is biased. Deleting the 741 does not bring the region back.
 
-> **Do not just raise target_accept.** It shrinks the step size, often leaving fewer divergences and the same bias. Lab 2.3 changes the model instead.
+> **Do not just raise the target acceptance rate.** It shrinks the step size, often leaving fewer divergences and the same bias. Lab 2.3 changes the model instead.
 
-#### [day1#efficiency-validity] A capped tree costs time; it does not make the draws wrong
+#### [day1#efficiency-validity] A third of the draws reached the cap
 
-*Fit D*
+*To save time, you capped the tree depth*
 
 - **33%** of draws hit the tree-depth cap of 4
 - **1.002** R-hat
 - **1,452** smallest bulk ESS
 
-You capped the tree depth to save time. The chains still mixed, so fit D can be read.
+**A capped tree costs time; it does not make the draws wrong.** The chains still mixed, so this fit can be read.
 
-#### [day1#rank-plots] Rank plots show chains that disagree better than trace plots do
+#### [day1#rank-plots] Rank the draws of all chains together
 
-*Looking at chains*
+*A picture of the chains*
 
-- Rank all draws of a parameter together, then plot each chain's ranks as a histogram.
+- Rank all draws of one parameter, then plot each chain's ranks as a histogram: a rank plot.
 - Chains from the same distribution: flat, similar histograms.
-- A chain stuck high or low: a histogram piled at one end.
+- A chain stuck high or low: a histogram piled at one end. This shows more clearly than in a plot of the draws over time.
 
 ```python
 # file: Lab 1.4, task 4
-pc = az.plot_rank(fits["fit_C"], var_names=["alpha", "tau"])
-pc.savefig("artifacts/rank_fit_C.png")
+pc = az.plot_rank(fits[name], var_names=["alpha", "tau"])
+pc.savefig(f"artifacts/rank_{name}.png")
 ```
 
-#### [day1#approximate-inference] An approximation is fine when the posterior is simple and the question is its centre
+#### [day1#approximate-inference] Can a faster approximation replace the sampler here?
 
-*When approximate inference suffices*
+*Without a sampler*
+
+Variational inference fits a simple distribution to the posterior instead of sampling it.
 
 | 90% interval of β | NUTS | Variational (AutoNormal) |
 | --- | --- | --- |
 | Age per 10 years | 0.265 to 0.334 | 0.253 to 0.326 |
 | Asbestos cement | 0.533 to 0.699 | 0.551 to 0.698 |
 
-Five parameters and 700 counts: close enough for a rate ratio. For 140 district effects, skewed spreads and tail decisions, sample.
+Five parameters and 700 counts: close enough for a rate ratio. **For 140 district effects, skewed spreads and tail decisions, sample.**
 
 #### [day1#check-diagnostics] Which fit to send back
 

@@ -1,7 +1,7 @@
 ---
 course: "Bayesian Modelling and Decisions under Uncertainty"
 code: "DS-401"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -59,8 +59,8 @@ Data Science Track · 4 teaching days + capstone day · 8 min talk and demo · 7
 
 *What a strong defence sounds like*
 
-- **Strong.** "Doubling the value of a serious finding raises the stakes in schools with one visit; I expect three or four of them to enter the 30 visits, at the cost of large schools with known moderate rates." Then the rerun.
 - **Weak.** "The results should be robust." Or: rerunning before saying anything, then describing what changed.
+- **Strong.** "Doubling the value of a serious finding raises the stakes in schools with one visit; I expect three or four of them to enter the 30 visits, at the cost of large schools with known moderate rates." Then the rerun.
 
 #### [capstone#running-order] Who presents when, and who reviews whom
 

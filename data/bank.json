@@ -6,7 +6,7 @@
     "code": "DS-401",
     "title": "Bayesian Modelling and Decisions under Uncertainty",
     "lang": "en",
-    "version": "2027.2.0"
+    "version": "2027.3.0"
   },
   "questions": [
     {
@@ -161,7 +161,7 @@
     {
       "id": "check-pooling-q1",
       "type": "single",
-      "prompt": "D120 is a rural district of 2 km with no burst recorded in five years. What does each model say about its rate?",
+      "prompt": "D120 is a rural district of 2.2 km with no burst recorded in five years. What does each model say about its rate?",
       "options": [
         "No pooling and complete pooling both give it a rate near zero",
         "Partial pooling gives it exactly the common rate",

@@ -1,7 +1,7 @@
 ---
 course: "Bayesian Modelling and Decisions under Uncertainty"
 code: "DS-401"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -55,18 +55,18 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 Course map: Day 4 of 4, session 1 of 4
 
-#### [day4#recall-ev] Expected value over a few scenarios becomes expected loss over the posterior
+#### [day4#recall-ev] What does an action cost when the rate is uncertain?
 
-*Recall from DS-201*
+*From rates to riyals*
 
-- **DS-201.** A handful of scenarios with stated probabilities; each action's payoff weighed by them; the highest expected value wins.
-- **Today.** The scenarios are 2,000 posterior draws, equally likely. The payoff is a loss in riyals. The action with the lowest posterior expected loss is the **Bayes action**.
+> **Recap.** The expected value of an action is the average of its results, each weighted by its probability.
 
-Nothing else is new about the arithmetic. What is new is where the probabilities come from: the model, checked on Day 3.
+- Here the futures are 2,000 posterior draws, equally likely, so the weighted average is a plain mean.
+- The result is a cost in riyals. Its mean over the draws is the action's expected loss: lower is better.
 
 #### [day4#decision-table] Three actions, one loss each, computed for every posterior draw
 
-*Expected loss and the Bayes action*
+*What each action costs*
 
 ```python
 # file: Lab 4.1
@@ -81,7 +81,9 @@ loss(action) = cost_per_km * km + rate * km * 80_000 * (20 - years * reduction)
 
 Synthetic planning numbers (data/costs.json); a burst costs SAR 80,000; horizon 20 years.
 
-#### [day4#bayes-action] Each action wins one draw; only the average can choose
+10 km at 0.10 bursts per km-year, SAR million: wait 1.60, repair 1.76, re-pipe 4.16.
+
+#### [day4#bayes-action] Which action would you fund for this district?
 
 *A worked example*
 
@@ -91,11 +93,11 @@ Synthetic planning numbers (data/costs.json); a burst costs SAR 80,000; horizon 
 | Repair | 1.76 | 3.12 | 6.52 | 3.80 |
 | Re-pipe | 4.16 | 4.32 | 4.72 | 4.40 |
 
-SAR million over 20 years, from the formula on the previous slide.
+SAR million over 20 years.
 
-> **Average the loss, then choose.** A vote of the best action in each draw is a three-way tie here; the expected loss picks repair.
+> **Average the loss, then choose.** Each action wins one draw, so a vote is a tie. The action with the lowest expected loss is the Bayes action: here, repair.
 
-#### [day4#eu-steps] For 140 districts: average the loss over 2,000 draws, then choose
+#### [day4#eu-steps] The same rule for 140 districts and 2,000 draws
 
 *Step by step*
 
@@ -105,9 +107,11 @@ SAR million over 20 years, from the formula on the previous slide.
 
 > **Result.** Wait in 87 districts, repair 38, re-pipe 15.
 
-#### [day4#plug-in] Deciding on the median rate gets three rural districts wrong
+#### [day4#plug-in] What if you decide on the median rate alone?
 
-*Lab 4.1, tasks 4 and 5*
+*Deciding on one number per district*
+
+Putting a single estimate into the loss is a plug-in decision. It agrees with the Bayes action except here:
 
 | District | Kind | Sensors | Median plug-in | Bayes action | Mean / median |
 | --- | --- | --- | --- | --- | --- |
@@ -115,11 +119,11 @@ SAR million over 20 years, from the formula on the previous slide.
 | D069 | rural | no | repair | re-pipe | 1.03 |
 | D091 | rural | no | wait | repair | 1.03 |
 
-The mean plug-in agrees everywhere: these losses are straight lines in the rate. The median sits below the mean of a skewed posterior.
+The mean plug-in agrees everywhere: these losses are straight lines in the rate. The median of a skewed posterior sits below its mean.
 
-#### [day4#three-rules] Three rules on one posterior give three different plans
+#### [day4#three-rules] Three rules on one posterior
 
-*Lab 4.1, stretch*
+*A more cautious rule*
 
 | Rule | Districts that differ from the Bayes action | What it costs |
 | --- | --- | --- |
@@ -127,7 +131,7 @@ The mean plug-in agrees everywhere: these losses are straight lines in the rate.
 | Lowest loss at the median rate | 3 | under-serves skewed rural districts |
 | Lowest 90th percentile of loss (cautious) | 43 | SAR 11.6 million more expected loss |
 
-> **When the loss bends.** A fine above a threshold or a service target makes the loss curved in the rate; then even the mean plug-in fails, and only the whole posterior gives the Bayes action.
+> **When the loss bends.** A service target makes the loss curved in the rate; then even the mean plug-in fails, and only the whole posterior gives the Bayes action.
 
 #### [day4#check-eu] Expected loss or loss at the estimate
 
@@ -177,28 +181,28 @@ ranks = (-rate).argsort(axis=1).argsort(axis=1) + 1   # 2,000 draws × 140 distr
 p_top10 = (ranks <= 10).mean(axis=0)                  # probability of being among the 10 worst
 ```
 
-- Each draw ranks all 140 districts; a district's ranks over the draws are the posterior of its rank.
-- "Among the 10 worst" is then a probability, not a yes or no.
-- The consultant's list is one ranking of raw rates, with no way to show how sure it is.
+- Each draw ranks all 140 districts, so "among the 10 worst" becomes a probability, not a yes or no.
+- Over all districts these probabilities add up to 10: each draw has exactly ten places.
+- The consultant's list is one ranking, with no measure of doubt.
 
-#### [day4#p-worst] No district is surely among the 10 worst
+#### [day4#p-worst] How sure are we that a district is among the 10 worst?
 
-*Lab 4.2, tasks 1 and 2*
+*The 10 worst districts*
 
 | District | Raw rank | Median rank | P(10 worst) |
 | --- | --- | --- | --- |
-| D027, rural | 7 | 4 | 0.80 |
-| D017, suburban | 2 | 7 | 0.75 |
-| D061, rural | 10 | 6 | 0.74 |
 | D010, rural | 1 | 8 | 0.63 |
+| D017, suburban | 2 | 7 | 0.75 |
 | D073, rural | 3 | 26 | 0.09 |
+| D027, rural | 7 | 4 | 0.80 |
+| D061, rural | 10 | 6 | 0.74 |
 
-- **8** districts above 0.5
+- **8** of 140 districts above 0.5
 - **0** districts above 0.9
 
-#### [day4#two-plans] One simple rule, two beliefs about the rates, two plans
+#### [day4#two-plans] One simple rule, two beliefs about the rates
 
-*Lab 4.2, task 3*
+*SAR 40 million to spend*
 
 1. Give each district the action with the largest expected net saving against waiting.
 2. Rank districts by that saving per riyal invested.
@@ -207,45 +211,45 @@ p_top10 = (ranks <= 10).mean(axis=0)                  # probability of being amo
 - **26** districts on raw rates: 16 repairs, 10 re-pipings, SAR 39.7 million
 - **44** districts on the posterior: 30 repairs, 14 re-pipings, SAR 40.0 million
 
-#### [day4#promise-vs-delivery] The raw plan promises 17% more bursts avoided than the posterior expects of it
+#### [day4#promise-vs-delivery] What each plan promises, and what to expect of it
 
-*Lab 4.2, task 4*
+*Holding a plan to its word*
 
 | Bursts avoided over 20 years | Promised | Posterior expects (90%) | True rates |
 | --- | --- | --- | --- |
 | Plan on raw rates | 824 | 704 (583 to 845) | 589 |
 | Plan on the posterior | 721 | 721 (598 to 866) | 615 |
 
-In net saving: the raw plan promises SAR 26.2 million, the posterior expects 16.6, the true rates give 7.4.
+> **The raw plan promises 17% more than the posterior expects of it.** The interval is part of the plan.
 
-> **The interval is part of the plan.** The posterior plan says what it expects and how far it could miss.
+#### [day4#optimisers-curse] The errors are random. Why is the shortfall not?
 
-#### [day4#optimisers-curse] Whatever you choose because it looks best was partly luck
-
-*The optimiser's curse*
+*Why the raw plan falls short*
 
 1. **1 · Noise** short records make some raw rates too high, some too low
-2. **2 · Selection** the plan picks the highest, so it picks the lucky-high ones
+2. **2 · Selection** the plan picks the highest, so it picks many that are too high
 3. **3 · Surprise** the chosen districts fall back to their true rates
 
-> **The cure.** Choose on estimates that already allow for the noise. The posterior shrinks short records before the plan sees them, so selecting on it selects much less luck.
+This is the optimiser's curse: what is chosen because it looks best was partly luck.
 
-#### [day4#curse-not-reporting] Correcting the reporting bias does not lift the curse
+> **The cure.** Choose on estimates that already allow for the noise. The posterior shrinks short records before the plan sees them.
 
-*Lab 4.2, stretch*
+#### [day4#curse-not-reporting] Correct the raw rates for under-reporting: is the curse gone?
 
-- **901** bursts avoided promised by a plan on raw rates divided by 0.7 where there are no sensors
+*The same plan, corrected*
+
+- **901** avoided bursts promised, with raw rates divided by 0.7 where there are no sensors
 - **699** what the posterior expects of the same 24 districts
 - **583** what the true rates give
 
-The correction fixes the level of the rates, not their noise: the plan selects on luck as before, and now promises even more.
+**No.** The correction fixes the level of the rates, not their noise: the plan selects on luck as before, and now promises even more.
 
 #### [day4#remaining-risk] Name who carries the risk the plan leaves, and where the model knows least
 
-*Responsible use: Lab 4.2, task 5*
+*What the plan does not fund*
 
-- **Largest unfunded risks.** Large urban districts with sensors (D116, D087, D014): many bursts expected, but each kilometre is cheap to leave. Their residents and crews carry the bursts the plan does not prevent.
-- **Least known.** Rural districts without sensors, with intervals wider than their median: their rates rest on the audit prior. The memo names them, and session 3 prices finding out.
+- **Largest unfunded risks.** Large urban districts with sensors (D116, D087, D014): many bursts expected, few per kilometre. Their residents and crews carry the bursts the plan does not prevent.
+- **Least known.** Rural districts without sensors, with intervals wider than their median: their rates rest on the audit prior. The memo names them.
 
 #### [day4#check-curse] Whose promise falls short
 
@@ -285,7 +289,7 @@ Rank districts by their probability of being among the 10 worst, build plans on 
 
 Course map: Day 4 of 4, session 3 of 4
 
-#### [day4#voi-idea] Information is worth what it would change in the decision
+#### [day4#voi-idea] What is a survey worth before you have seen its result?
 
 *What more data is worth*
 
@@ -293,9 +297,9 @@ Course map: Day 4 of 4, session 3 of 4
 2. **The real survey** Simulate its result (15% error), update, decide, average
 3. **Against its price** Buy where the value exceeds SAR 45,000 per district
 
-> **No change, no value.** A district whose best action holds across its whole posterior gains nothing from a survey.
+> **No change, no value.** The value of information is the loss it is expected to save by changing the decision.
 
-#### [day4#evpi-by-hand] Perfect information is worth SAR 0.65 million in the 10 km district
+#### [day4#evpi-by-hand] What is it worth to know the true rate of the 10 km district?
 
 *The worked example again*
 
@@ -304,34 +308,34 @@ Course map: Day 4 of 4, session 3 of 4
 | Best action | wait | repair | re-pipe | – |
 | Its loss, SAR million | 1.60 | 3.12 | 4.72 | 3.15 |
 
-Deciding now (repair) has an expected loss of 3.80. Knowing first would lower it to 3.15. EVPI = 3.80 − 3.15 = 0.65.
+Deciding now (repair) has an expected loss of 3.80; knowing first, 3.15. The difference, 0.65, is the expected value of perfect information, EVPI.
 
 > **An upper bound.** No survey of this district, however good, is worth more than SAR 0.65 million.
 
-#### [day4#evpi-settles] EVPI settles the full offer before any simulation
+#### [day4#evpi-settles] Could the full offer be worth its price?
 
-*Lab 4.3, task 2*
+*A cheap first screen*
 
-- **2.38** SAR million: perfect information on all 76 districts without sensors
 - **3.42** SAR million: the full survey's price, 76 × 45,000
+- **2.38** SAR million: perfect information on all 76
 - **18** districts whose EVPI exceeds the price per district
 
-Even perfect knowledge of all 76 rates saves less than the offer costs. Only the 18 can be worth surveying; EVSI decides which.
+Even perfect knowledge of all 76 rates saves less than the offer costs. Only the 18 can be worth surveying.
 
 #### [day4#evsi-steps] Simulate the survey before buying it
 
-*Preposterior simulation*
+*A survey with 15% error*
 
 1. **1 · Pretend** take one posterior draw as the truth
 2. **2 · Survey** simulate its result: the log rate plus noise of sd 0.15
 3. **3 · Update** reweight every draw by that result; choose again
 4. **4 · Score** the new choice's loss under the pretended truth, against today's
 
-> **EVSI** is the average saving over many pretended truths: 600 in the course's quick run.
+The average saving over many pretended truths is the expected value of sample information, EVSI. Working it out before the data exist is preposterior simulation.
 
 #### [day4#reweight-code] The updated posterior is the same draws with new weights
 
-*Lab 4.3, task 3*
+*The update step as code*
 
 ```python
 # file: Lab 4.3
@@ -342,11 +346,11 @@ w /= w.sum(axis=1, keepdims=True)
 post_cost = w @ C[:, :, j].T                              # expected loss of each action after the survey
 ```
 
-No refit: importance weights turn today's posterior into tomorrow's.
+It fails when the survey is much sharper than the posterior: a few draws would carry all the weight.
 
-#### [day4#survey-numbers] Decline the full survey; propose 16 districts
+#### [day4#survey-numbers] What would you answer to the survey offer?
 
-*Lab 4.3, tasks 2 to 4*
+*Value against price*
 
 |  | Price, SAR million | Value, SAR million |
 | --- | --- | --- |
@@ -354,11 +358,11 @@ No refit: importance weights turn today's posterior into tomorrow's.
 | Full survey as offered, 76 districts | 3.42 | 1.81 |
 | Targeted survey, 16 districts | 0.72 | 1.21 |
 
-The 16 are mostly rural districts close to a decision threshold, with uncertain rates.
+**Decline the full survey; propose 16 districts.** Two thirds of the value for a fifth of the price.
 
-#### [day4#where-value-sits] The value sits where a result could change a costly choice
+#### [day4#where-value-sits] Why is a survey worth so much in these four districts?
 
-*Lab 4.3, task 4*
+*Where the value sits*
 
 | District | Kind | km | EVPI, SAR | EVSI, SAR |
 | --- | --- | --- | --- | --- |
@@ -367,15 +371,17 @@ The 16 are mostly rural districts close to a decision threshold, with uncertain 
 | D046 | suburban | 20 | 174,000 | 101,000 |
 | D060 | rural | 5 | 127,000 | 98,000 |
 
-Value = how likely the result changes the action × how much is at stake when it does. Uncertainty alone is not enough.
+- D134 is long: a small change in its rate moves millions between actions.
+- D138 is short, but its rate sits where the best action changes.
+- **Value = how likely the result changes the action × how much is at stake.**
 
-#### [day4#voi-budget] Under a fixed budget, information pays only if it moves money
+#### [day4#voi-budget] Does a survey keep its value when the budget is fixed?
 
-*Lab 4.3, stretch*
+*SAR 40 million, again*
 
 - Lab 4.3 values each district's survey as if its action were free to change.
 - Within SAR 40 million, a district that moves up must push another below the funding line.
-- So the per-district values are an upper guide: the targeted survey's expected net value, SAR 0.49 million, is a ceiling to discuss, not a promise.
+- So the targeted survey's expected net value, SAR 0.49 million, is a ceiling to discuss, not a promise.
 
 #### [day4#check-voi] Which district to survey
 
@@ -432,11 +438,11 @@ Course map: Day 4 of 4, session 4 of 4
 
 - **Quote.** "All R-hat values were below 1.1, which shows convergence."
 - **Evidence.** Two chains of 500 draws; the threshold is 1.01; 37 divergences were dismissed.
-- **Consequence.** The fit is unproven, yet a sound fit of the same no-pooling model would rank the same districts: a smaller effect than the structure.
+- **Consequence.** The fit is unproven, yet a sound fit of the same no-pooling model would rank the same districts.
 
 #### [day4#consultant-top] The consultant's top six, raw and pooled
 
-*Lab 4.4, task 3*
+*The consultant's list*
 
 | District | Kind | Sensors | Raw rate | Posterior median (90%) |
 | --- | --- | --- | --- | --- |
@@ -447,18 +453,20 @@ Course map: Day 4 of 4, session 4 of 4
 | D067 | rural | no | 0.41 | 0.38 (0.23 to 0.60) |
 | D118 | rural | no | 0.40 | 0.41 (0.25 to 0.67) |
 
+D073's short record halves its rate. D118 holds: the reporting term gives back what pooling takes.
+
 #### [day4#rerun-claim] Rerun a claim instead of arguing with it
 
-*Lab 4.4, stretch*
+*When you doubt a sentence*
 
 - **The claim.** 13 districts with no recorded burst "need no action for the foreseeable future".
 - **The rerun.** All 13 are rural without sensors. In 4 of them the posterior gives more than 0.7 probability to a rate above 0.2. The Bayes action of Lab 4.1 is repair in 9 and re-pipe in 1.
 
-A number recomputed from the report's own data ends an argument that opinions cannot.
+A number recomputed from the report's own data ends the argument.
 
 #### [day4#rank-flaws] Rank the flaws by what they do to the decision, not by how wrong they look
 
-*Lab 4.4, task 3*
+*Six flaws, one page of the director's time*
 
 1. **Structure.** No pooling: small districts top the list on noise; 13 zero-burst districts are declared safe.
 2. **Measurement.** Unrecorded bursts read as low risk in 76 districts.
@@ -468,7 +476,7 @@ A number recomputed from the report's own data ends an argument that opinions ca
 
 #### [day4#capstone-brief] Every capstone brief is a choice of a few among many, under uncertainty
 
-*Lab 4.4, task 4*
+*Choosing your brief*
 
 | Brief | Choose | The small groups |
 | --- | --- | --- |
@@ -476,7 +484,7 @@ A number recomputed from the report's own data ends an argument that opinions ca
 | School inspections | 30 follow-up visits among 200 schools | schools with one visit on record |
 | Clinic waiting times | an extra doctor in 5 of 40 clinics | clinics with few recorded waits |
 
-Bring today's habits: the Bayes action, probabilities of being among the worst, a promise checked against the posterior, and a price on more data.
+Bring today's habits: the Bayes action, probabilities of being among the worst, an honest promise, and a price on more data.
 
 #### [day4#check-review] Writing one finding
 
@@ -507,8 +515,8 @@ Review a consultant’s Bayesian analysis of the water authority’s bursts by c
 
 *Day 4 · wrap-up*
 
-- **Average the loss, then choose.** The Bayes action uses the whole posterior; a plug-in is right only when the loss is a straight line.
-- **Rank with probabilities, promise honestly.** Choosing on raw estimates selects luck; check every plan's promise against the posterior.
+- **Average the loss, then choose.** A plug-in of the mean is right only when the loss is a straight line.
+- **Rank with probabilities, promise honestly.** Choosing on raw estimates selects luck; check every promise against the posterior.
 - **Price information by the decision.** Data are worth buying only where they can change what you do.
 - **Review by effect.** Quote, show the evidence, say what changes.
 

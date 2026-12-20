@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T10:25:03Z",
-    "version": "2027.2.0",
-    "commit": "e2dda11"
+    "at": "2026-12-20T01:16:04Z",
+    "version": "2027.3.0",
+    "commit": "99077bb"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-401",
     "code": "DS-401",
-    "version": "2027.2.0",
+    "version": "2027.3.0",
     "title": "Bayesian Modelling and Decisions under Uncertainty",
     "tagline": "Build Bayesian models of uneven data, prove the computation and the code are sound, and turn the posterior into a decision with a price on further data",
     "description": "Participants build Bayesian models that support decisions and judge models built by others. On synthetic burst records from 140 districts of a fictional water utility, they test priors by simulation, fit and diagnose Hamiltonian Monte Carlo, pool small districts hierarchically, check and compare models by predictive accuracy, and verify code by simulation-based calibration. The last day turns posteriors into a replacement plan by its expected loss, the Bayes action, and prices a proposed leak survey by its value of information.",

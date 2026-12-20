@@ -1,7 +1,7 @@
 ---
 course: "Bayesian Modelling and Decisions under Uncertainty"
 code: "DS-401"
-version: "2027.2.0"
+version: "2027.3.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -48,6 +48,10 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Session 3 · Fitting with Hamiltonian Monte Carlo**: Why sampling replaces the grid, and how HMC and NUTS move through a posterior
 - **Session 4 · Reading the computation**: The diagnostics that decide whether a fit can be read, and when an approximation is enough
 
+#### [day1#course-map] The course at a glance
+
+*Bayesian Modelling and Decisions under Uncertainty*
+
 #### [day1#the-decision] Every model this week ends in one decision about pipes
 
 *The case organisation: a water authority*
@@ -56,17 +60,15 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - **The data.** Five years of reported bursts, 2021 to 2025, from networks of 1.2 km to 198 km. Synthetic, with known generating values.
 - **The difficulty.** A third of the districts recorded fewer than five bursts in five years, and most rural districts have no sensors.
 
-Day 1 builds the workflow on one model. Day 2 pools districts, Day 3 checks the models, Day 4 decides.
-
-#### [day1#prework-classification] Real asset and customer records stay out of a hosted notebook until classified
+#### [day1#prework-classification] May the authority's real files go into a hosted notebook?
 
 *From the pre-work*
 
-- The pre-work asked you to classify the water authority's real burst and customer files under the national data classification levels.
-- Burst counts per district: an internal record. Customer addresses on a burst ticket: personal data under the Personal Data Protection Law.
-- This course uses only synthetic files, so Colab is allowed here. At work, the classification decides where a notebook may run.
+The pre-work asked you to classify them under the national data classification levels.
 
-- **Ask data protection first.** The data protection officer signs off before a real extract leaves the water authority's systems.
+- **Burst counts per district:** an internal record.
+- **Burst tickets with customers' addresses:** personal data under the Personal Data Protection Law.
+- **So not before they are classified.** The classification decides where a notebook may run, and the data protection officer signs off before a real extract leaves the authority's systems. This course's files are synthetic, so Colab is allowed here.
 
 #### [day1#setup-check] One notebook proves your setup: run it now
 
@@ -97,30 +99,35 @@ uv run jupyter execute 00_setup_check.ipynb
 
 Course map: Day 1 of 4, session 1 of 4
 
-#### [day1#recap-glm] You have fitted this count model before, by maximum likelihood
+#### [day1#recap-glm] What this course assumes
 
-*Recap from DS-301*
+*Five ideas in one line each*
 
-- Counts with an exposure: log E[bursts] = log km + α + Xβ.
-- The offset fixes the coefficient of log km at 1, so β describes a rate.
-- Overdispersion and the negative binomial: Day 3 returns to them.
-
-- **What changes this week.** Each unknown gets a distribution, not one best value. The decision on Day 4 uses the whole distribution.
+- **Exposure.** A count depends on how much was watched. That amount is the exposure; here, km of main over one year.
+- **Poisson.** The Poisson is the usual distribution for a count when events come at a steady rate. Its variance equals its mean.
+- **Offset.** An offset puts exposure into a count model: log E[bursts] = log km + α + Xβ. The coefficient of log km is fixed at 1.
+- **Likelihood.** The likelihood of a candidate rate is how probable it makes the recorded counts.
+- **One best value.** Maximum likelihood keeps the rate that makes the counts most probable. This week each unknown gets a distribution instead.
 
 #### [day1#generative-story] Write the story that produces the bursts, then run it forwards
 
-*A model is a simulator*
+*From a rate to a record*
 
 1. **1 · Rate** bursts per km of main per year
 2. **2 · Exposure** times the district's km, for one year
 3. **3 · Count** a Poisson draw with that mean
-4. **4 · Record** what was reported (Day 2)
+4. **4 · Register** the bursts somebody noticed (Day 2)
 
-If you can simulate the data, you can test every later step against a truth you chose.
+A model that can simulate its data is a generative model. You can test every later step against a truth you chose.
 
-#### [day1#bayes-rule] The posterior weighs every candidate rate by prior and data
+#### [day1#bayes-rule] Two sources say which burst rates are believable
 
-*Prior times likelihood*
+*What engineers know, and what was counted*
+
+- Before the data: the engineers expect about one burst per 10 km a year. Written as a distribution over the rate, that is the prior.
+- For each candidate rate, multiply the prior by the likelihood.
+- Scale the results to add up to 1: the posterior, what you believe after the data. This is Bayes' rule.
+- Work in logs and subtract the maximum: products of many probabilities underflow to zero.
 
 ```python
 # file: Lab 1.1, task 3
@@ -129,42 +136,40 @@ w = np.exp(lp - lp.max())
 w = w / w.sum()   # posterior weights on the grid
 ```
 
-- Work on the log scale: products of many probabilities underflow.
-- Subtract the maximum before exponentiating.
-- The normalising constant is the sum of the weights.
+#### [day1#small-and-large] The same calculation for the shortest network and the longest
 
-#### [day1#small-and-large] Five years say little about a 1.2 km district
-
-*Lab 1.1, task 4*
+*One prior, five years, two lengths*
 
 | District | km | Bursts, 5 years | Median rate | 90% interval |
 | --- | --- | --- | --- | --- |
-| D043, rural | 1.2 | 2 | 0.194 | 0.058 to 0.523 |
 | D011, urban | 198.0 | 87 | 0.087 | 0.073 to 0.104 |
+| D043, rural | 1.2 | 2 | 0.194 | 0.058 to 0.523 |
 
-Same prior, same five years: the small district's interval is 15 times wider, and its median still leans on the prior's centre.
+A 90% posterior interval (or credible interval) holds the rate with probability 0.90.
+
+**Five years say little about a 1.2 km district.** Its interval is 15 times wider, and its median still leans on the prior's centre.
 
 #### [day1#grid-limit] A grid works for one rate and fails for 140
 
-*Why we need a sampler*
+*From one rate to 140*
 
-**10^280** grid points for 140 rates at 100 points each
+- **100** grid points for one rate
+- **10^280** grid points for 140 rates at 100 points each
 
-- The grid grows exponentially with the number of unknowns.
-- Almost all of its points have negligible posterior weight.
-- A sampler spends its effort where the weight is: session 3.
+- The grid grows exponentially with the number of unknowns, and almost all of its points have negligible posterior weight.
+- A sampler draws values of all the unknowns together, and draws more often where the posterior weight is high.
 
-#### [day1#workflow-map] A Bayesian workflow is a loop, not a fit
+#### [day1#workflow-map] Where each day's work fits
 
-*The week as a workflow*
+*The week in five steps*
 
-1. **Prior predictive** Day 1
-2. **Fit and diagnose** Days 1 and 2
-3. **Check and compare** Day 3
-4. **Calibrate the code** Day 3
+1. **Test the prior** Day 1
+2. **Fit, and check the fit** Days 1 and 2
+3. **Check and compare models** Day 3
+4. **Test the code** Day 3
 5. **Decide** Day 4
 
-> **A failed check sends you back.** A model is expanded or replaced, and every step runs again.
+> **A Bayesian workflow is a loop, not a fit.** A failed check sends you back: the model is expanded or replaced, and every step runs again.
 
 #### [day1#check-grid] A narrow posterior
 
@@ -210,60 +215,63 @@ Course map: Day 1 of 4, session 2 of 4
 
 | Prior on the log rate | 5th percentile | Median | 95th percentile |
 | --- | --- | --- | --- |
-| N(0, 10), "flat-looking" | 0.00000013 | 0.78 | 17,000,000 |
-| N(log 0.1, 1), weakly informative | 0.019 | 0.10 | 0.52 |
-| N(log 0.5, 0.05), tight | 0.46 | 0.50 | 0.54 |
+| N(0, 10), a contractor's | 0.00000013 | 0.78 | 17,000,000 |
+| N(log 0.1, 1), from the engineers | 0.019 | 0.10 | 0.52 |
+| N(log 0.5, 0.05), a vendor's | 0.46 | 0.50 | 0.54 |
 
-Bursts per km of main per year, from 1,000 prior draws (Lab 1.2, task 1, quick run).
+N(centre, spread) is a normal distribution. Bursts per km of main per year, from 1,000 prior draws (quick run).
 
-#### [day1#flat-not-harmless] The "harmless" flat prior predicts impossible district-years
+#### [day1#flat-not-harmless] A contractor calls the flat prior N(0, 10) "harmless"
 
-*Lab 1.2, tasks 2 and 3*
+*Letting the data speak*
 
-**37%** of simulated district-years above 500 bursts under N(0, 10)
+No district in the region has ever had 500 bursts in a year.
 
-- No district in the region has ever had 500 bursts in a year.
+**37%** of district-years simulated from N(0, 10) pass 500 bursts
+
 - With little data, such a prior pulls small districts towards absurd values.
 - With a lot of data it hardly matters, which is how it hides.
 
 #### [day1#prior-predictive] Simulate data from the prior alone, then ask an engineer
 
-*Prior predictive simulation*
+*Before any data*
 
 1. **1 · Draw** parameters from the prior
 2. **2 · Simulate** a year in all 140 districts
 3. **3 · Compare** with statements written before the data
 
+This is a prior predictive check.
+
 > **Not the burst counts.** Tuning a prior to the observed data uses the data twice and makes the posterior too sure.
 
-#### [day1#too-tight] A prior can also be wrong by being too sure
+#### [day1#too-tight] The vendor's prior against the engineers' second statement
 
-*The other failure*
+*Two statements, three priors*
 
 | Prior | District-years above 500 | Network totals in 300 to 3,000 |
 | --- | --- | --- |
-| N(0, 10) | 37% | 10% |
-| N(log 0.1, 1) | 0% | 73% |
-| N(log 0.5, 0.05) | 0% | 0% |
+| N(0, 10), contractor | 37% | 10% |
+| N(log 0.1, 1), engineers | 0% | 73% |
+| N(log 0.5, 0.05), vendor | 0% | 0% |
 
-The vendor's tight prior never breaks the first statement, yet it rules out every network total the engineers call plausible.
+**A prior can also be wrong by being too sure.** The vendor's never breaks the first statement, yet it rules out every network total the engineers call plausible.
 
 #### [day1#reason-per-prior] Every prior in the notebook carries one sentence of reason
 
-*The evidence LO1 asks for*
+*Writing the reason down*
 
 - **α ~ Normal(log 0.1, 1).** Centred on the engineers' "one burst per 10 km a year"; 73% of simulated network totals within their plausible range.
-- **β age ~ Normal(0, 0.5).** Median rate ratio 1.0 per 10 years, 95th percentile 2.3: "might double, never five times".
+- **β age ~ Normal(0, 0.5).** exp(β) is a rate ratio: what the rate is multiplied by, here for 10 more years. Median 1.0, 95th percentile 2.3: "might double, never five times".
 
-> **A reason quotes a number or a statement.** "Weakly informative" alone is a label, not a reason.
+> **A reason quotes a number or a statement.** "It is the usual choice" is a label, not a reason.
 
-#### [day1#weakly-informative] Weakly informative: rules out the impossible, stays open on the plausible
+#### [day1#weakly-informative] Rule out the impossible, stay open on the plausible
 
-*A working definition*
+*How much a prior says*
 
 - **Too vague.** Puts weight on rates no pipe ever had. Harms small districts.
-- **Weakly informative.** Spans every rate an engineer would accept, and little beyond.
-- **Informative.** Carries a measurement: an audit, an earlier study. Day 2 uses one for reporting.
+- **Open on the plausible.** Spans every rate an engineer would accept, and little beyond: weakly informative.
+- **Carries a measurement.** An audit, an earlier study: an informative prior. Day 2 uses one.
 
 #### [day1#check-prior] Choosing the prior
 
@@ -305,10 +313,10 @@ Course map: Day 1 of 4, session 3 of 4
 
 #### [day1#draws-not-formulas] A pile of posterior draws answers any question you can compute
 
-*Monte Carlo*
+*Working with draws*
 
 - A median, an interval, a probability: functions of the draws.
-- A derived quantity, such as next year's bursts in D017, is computed draw by draw.
+- Next year's expected bursts in D017: compute them in every draw, then summarise.
 - The decision on Day 4 is a cost computed in every draw, then averaged.
 
 ```python
@@ -317,29 +325,29 @@ mu = np.exp(a + b @ X[j]) * km[j]   # one value per draw
 np.quantile(mu, [0.5, 0.05, 0.95])
 ```
 
-#### [day1#hmc-intuition] HMC rolls a particle across the posterior using its gradient
+#### [day1#hmc-intuition] How can a sampler move far and still stay where the weight is?
 
-*Hamiltonian Monte Carlo*
+*A puck on a landscape*
 
 - **Position.** The current values of all parameters.
-- **Momentum.** A random push, drawn fresh at each iteration.
 - **Gradient.** The slope of the log posterior steers the path towards high density.
+- **Momentum.** A random push, drawn fresh at each iteration.
 
-The path is followed in small leapfrog steps; the end point is accepted or rejected so that the draws come from the posterior.
+This is Hamiltonian Monte Carlo (HMC). It follows the path in small leapfrog steps; the end point is accepted or rejected so that the draws come from the posterior.
 
-#### [day1#nuts] NUTS chooses the path length; warm-up chooses the step size
+#### [day1#nuts] Three settings, and none of them set by hand
 
-*The No-U-Turn sampler*
+*Settings of the path*
 
-| Setting | Who sets it | What goes wrong |
+| Setting | When it is wrong | Who sets it |
 | --- | --- | --- |
-| Path length | NUTS: doubles the path until it turns back | Paths that hit the maximum tree depth: slow |
-| Step size | Warm-up: tuned to a target acceptance rate | Too large for a curved region: divergences |
-| Mass matrix | Warm-up: the scale of each parameter | Very different scales: slow mixing |
+| Path length | too short: draws too alike; too long: slow | the No-U-Turn sampler (NUTS): doubles the path until it turns back; the number of doublings is the tree depth |
+| Step size | too large for a curved region: the path breaks | warm-up, iterations that are then discarded: tuned to a target acceptance rate |
+| Scale of each parameter | very different scales: slow | tuned in warm-up |
 
 #### [day1#numpyro-model] The model is the generative story, written as code
 
-*Lab 1.3, task 1*
+*The model as code*
 
 ```python
 # file: Lab 1.3
@@ -354,7 +362,9 @@ The same function simulates data when `y` is missing and conditions on it when `
 
 #### [day1#tool-slot] The labs use NumPyro; the workflow is the same in every tool
 
-*Probabilistic programming: interchangeable examples*
+*Interchangeable examples*
+
+In a probabilistic programming language you write the model; the tool supplies the sampler.
 
 - **Stan.** Through CmdStanPy or CmdStanR; compiles a model to C++.
 - **PyMC.** With Bambi for formula-style models.
@@ -363,18 +373,20 @@ The same function simulates data when `y` is missing and conditions on it when `
 
 Diagnostics and comparison: ArviZ in Python; loo and bayesplot in R. Your capstone may use any of them.
 
-#### [day1#pooled-result] Asbestos cement bursts nearly twice as often as PVC of the same age
+#### [day1#pooled-result] Burst rates of each material against PVC of the same age
 
-*Lab 1.3, task 3*
+*Reading the posterior*
 
 | Item | Value |
 | --- | --- |
 | Asbestos cement | 1.85 (1.70 to 2.02) |
-| Age, per 10 years | 1.35 (1.30 to 1.39) |
 | Cast iron | 1.33 (1.23 to 1.44) |
 | Ductile iron | 1.22 (1.13 to 1.31) |
+| Age, per 10 years | 1.35 (1.30 to 1.39) |
 
-Rate ratios against PVC, posterior medians with 90% intervals, complete-pooling Poisson model (quick run).
+Rate ratios, posterior medians with 90% intervals; one Poisson rate per material and age (quick run).
+
+**Asbestos cement bursts nearly twice as often as PVC of the same age.**
 
 #### [day1#check-offset] The offset
 
@@ -418,16 +430,18 @@ Course map: Day 1 of 4, session 4 of 4
 
 *Before reading any posterior*
 
-| Diagnostic | Course threshold, four chains | What it detects |
+The labs run four chains: independent runs of the sampler from different starts.
+
+| What can go wrong | The number | Course threshold |
 | --- | --- | --- |
-| Rank-normalised R-hat | below 1.01 | chains that disagree |
-| Bulk and tail ESS | at least 400 | too few independent draws for the centre or the tails |
-| Divergences | zero, or explained | regions the integrator could not follow |
-| E-BFMI | above 0.3 | momentum that cannot cross energy levels |
+| the chains disagree | rank-normalised R-hat | below 1.01 |
+| too few independent draws, for the centre (bulk) or the tails | bulk and tail effective sample size (ESS) | at least 400 |
+| a path the leapfrog steps could not follow | divergences | zero, or explained |
+| a push too weak to reach every region | E-BFMI | above 0.3 |
 
-#### [day1#rhat-story] No divergence, and still one chain is somewhere else
+#### [day1#rhat-story] Four chains of one fit, and no divergences
 
-*Fit C*
+*A supplied fit*
 
 | Chain | Mean of α |
 | --- | --- |
@@ -436,52 +450,57 @@ Course map: Day 1 of 4, session 4 of 4
 | 3 | -2.403 |
 | 4 | -1.229 |
 
-**1.60** R-hat of fit C
+**1.60** R-hat of this fit
 
-#### [day1#divergences] 741 divergences: the sampler could not reach part of the posterior
+Chains 1 to 3 alone would have looked fine. That is why the default is four chains from different starts.
 
-*Fit B*
+#### [day1#divergences] 741 divergences in 4,000 draws
+
+*Paths that broke*
+
+A model with a separate effect for each small district.
 
 - A divergence is a path whose energy blew up: the step size was too large for the curvature there.
-- The draws then miss that region, and every summary is biased.
-- Fit B is the centred hierarchical model on the small districts: a funnel.
+- The draws then miss that region, and every summary is biased. Deleting the 741 does not bring the region back.
 
-> **Do not just raise target_accept.** It shrinks the step size, often leaving fewer divergences and the same bias. Lab 2.3 changes the model instead.
+> **Do not just raise the target acceptance rate.** It shrinks the step size, often leaving fewer divergences and the same bias. Lab 2.3 changes the model instead.
 
-#### [day1#efficiency-validity] A capped tree costs time; it does not make the draws wrong
+#### [day1#efficiency-validity] A third of the draws reached the cap
 
-*Fit D*
+*To save time, you capped the tree depth*
 
 - **33%** of draws hit the tree-depth cap of 4
 - **1.002** R-hat
 - **1,452** smallest bulk ESS
 
-You capped the tree depth to save time. The chains still mixed, so fit D can be read.
+**A capped tree costs time; it does not make the draws wrong.** The chains still mixed, so this fit can be read.
 
-#### [day1#rank-plots] Rank plots show chains that disagree better than trace plots do
+#### [day1#rank-plots] Rank the draws of all chains together
 
-*Looking at chains*
+*A picture of the chains*
 
-- Rank all draws of a parameter together, then plot each chain's ranks as a histogram.
+- Rank all draws of one parameter, then plot each chain's ranks as a histogram: a rank plot.
 - Chains from the same distribution: flat, similar histograms.
-- A chain stuck high or low: a histogram piled at one end.
+- A chain stuck high or low: a histogram piled at one end. This shows more clearly than in a plot of the draws over time.
 
 ```python
 # file: Lab 1.4, task 4
-pc = az.plot_rank(fits["fit_C"], var_names=["alpha", "tau"])
-pc.savefig("artifacts/rank_fit_C.png")
+pc = az.plot_rank(fits[name], var_names=["alpha", "tau"])
+pc.savefig(f"artifacts/rank_{name}.png")
 ```
 
-#### [day1#approximate-inference] An approximation is fine when the posterior is simple and the question is its centre
+#### [day1#approximate-inference] Can a faster approximation replace the sampler here?
 
-*When approximate inference suffices*
+*Without a sampler*
+
+Variational inference fits a simple distribution to the posterior instead of sampling it.
 
 | 90% interval of β | NUTS | Variational (AutoNormal) |
 | --- | --- | --- |
 | Age per 10 years | 0.265 to 0.334 | 0.253 to 0.326 |
 | Asbestos cement | 0.533 to 0.699 | 0.551 to 0.698 |
 
-Five parameters and 700 counts: close enough for a rate ratio. For 140 district effects, skewed spreads and tail decisions, sample.
+Five parameters and 700 counts: close enough for a rate ratio. **For 140 district effects, skewed spreads and tail decisions, sample.**
 
 #### [day1#check-diagnostics] Which fit to send back
 
@@ -567,23 +586,22 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 Course map: Day 2 of 4, session 1 of 4
 
-#### [day2#recall-clustered] DS-301 corrected the standard errors for grouping; today we model the groups
+#### [day2#recall-clustered] Five years of one district are alike
 
-*Recall from DS-301*
+*Counts that come in groups*
 
-- DS-301: years of one district are alike, so clustered standard errors widen the intervals. The estimates stay the same.
-- That correction says nothing about each district's own rate.
-- Today: 140 district rates, each estimated, with how far districts differ as a parameter of the model.
+> **Recap.** Repeated counts from one group carry less information than separate ones. Clustered standard errors widen the intervals for that.
 
-- **The question LO2 asks.** Not "is pooling allowed?" but "what does this pooling do to which districts, and can you defend it?"
+- The correction leaves every estimate as it was. It says nothing about each district's own rate.
+- Today: 140 district rates, each estimated. How far the districts differ becomes a parameter of the model.
 
-#### [day2#three-poolings] No pooling trusts each district; complete pooling trusts none
+#### [day2#three-poolings] Three ways to estimate 140 district rates
 
-*Three ways to treat 140 districts*
+*140 rates to estimate*
 
-- **No pooling.** One rate per district, each from its own record. Tiny districts get wild estimates; 13 with no recorded burst look perfectly safe.
-- **Complete pooling.** One rate for all (Lab 1.3). Every district is average, including the old asbestos-cement ones.
-- **Partial pooling.** District rates drawn from a common distribution with spread τ. The data decide how much each district borrows.
+- **Each district alone.** One rate per district, from its own record. Tiny districts get wild estimates; 13 with no recorded burst look perfectly safe. This is no pooling.
+- **One rate for all.** Every district is average, including the old asbestos-cement ones. This is complete pooling.
+- **One population.** District rates drawn from a common distribution. The data decide how much each district borrows from the others. This is partial pooling.
 
 #### [day2#population] Each district's rate is a draw from a population of districts
 
@@ -598,11 +616,12 @@ bursts_jt ~ Poisson(rate_j × km_j)
 
 - α: the log rate of a typical district. τ: how far districts differ from it.
 - τ = 0 is complete pooling; τ very large is no pooling.
-- τ is estimated from all 140 districts, so the data decide how much each district borrows.
+- τ is estimated from all 140 districts, so the data decide how much each one borrows.
+- A model whose parameters come from a population with its own parameters is a hierarchical model.
 
 #### [day2#hierarchy-code] One line makes the districts a population
 
-*Lab 2.1, task 1*
+*The hierarchy as code*
 
 ```python
 # file: Lab 2.1
@@ -613,23 +632,25 @@ with numpyro.plate("district", J):
 numpyro.sample("y", dist.Poisson(jnp.exp(log_km + eta[d])), obs=y)
 ```
 
-τ near 0 is complete pooling; τ very large is no pooling. The posterior of τ chooses between them.
+In the code, `eta` is a district's whole log rate: α + η_j of the last slide.
+
+The spread τ has a prior like any other unknown. Its posterior sets the pooling between the two extremes.
 
 #### [day2#shrinkage-factor] Weight on a district's own record = τ² / (τ² + its own noise)
 
 *How far a district is pulled*
 
-| Typical district, τ = 0.56 | Bursts in 5 years | Noise, about 1 / bursts | Weight on own record | Shrinkage |
+The estimate is a weighted average, on the log scale, of the district's own log rate and the population's. The population's weight is the shrinkage.
+
+| Typical district, τ = 0.56, τ² = 0.31 | Bursts in 5 years | Noise, about 1 / bursts | Weight on own record | Shrinkage |
 | --- | --- | --- | --- | --- |
 | Rural | 2 | 0.50 | 0.38 | 0.62 |
 | Suburban | 20 | 0.05 | 0.86 | 0.14 |
 | Urban | 57 | 0.018 | 0.95 | 0.05 |
 
-The estimate is a weighted average of the district's own log rate and the population's, on the log scale. τ² = 0.31.
+#### [day2#shrinkage-by-kind] Shrinkage in the fitted model, by kind of district
 
-#### [day2#shrinkage-by-kind] Rural districts borrow most of their estimate; urban ones keep their own
-
-*Lab 2.1, task 3*
+*The formula was an approximation*
 
 | Item | Value |
 | --- | --- |
@@ -638,6 +659,8 @@ The estimate is a weighted average of the district's own log rate and the popula
 | Urban | 0.04 |
 
 Median shrinkage towards the common rate (0: own estimate, 1: common rate). τ = 0.56, 90% interval 0.49 to 0.65 (quick run).
+
+**Rural districts borrow most of their estimate; urban ones keep their own.**
 
 #### [day2#share-between] Share between districts = τ² / (τ² + the variation of one year's count)
 
@@ -649,32 +672,32 @@ Median shrinkage towards the common rate (0: own estimate, 1: common rate). τ =
 | Suburban | 4.0 | 0.22 | 0.58 |
 | Urban | 11.4 | 0.084 | 0.79 |
 
-A rural year is mostly chance; an urban year mostly reflects the district. The same share is what made DS-301's clustered standard errors wider.
+A rural year is mostly chance; an urban year mostly reflects the district. The same share is what makes clustered standard errors wider.
 
-#### [day2#rural-pull] Pooling towards one rate hides how much riskier the rural districts are
+#### [day2#rural-pull] How much of the real rural difference does the pooled model keep?
 
-*Responsible use: Lab 2.1, task 4*
+*Against the true rates*
 
-- **0.73** true gap of rural districts above the common rate (log scale)
-- **0.11** the gap the estimates keep
+- **0.725** true gap of rural districts above the common rate (log scale)
+- **0.113** the gap the estimates keep
 - **16%** of the real difference survives
 
-> **Who is harmed.** Most kilometres are urban, so the common rate is an urban rate. A plan built on these estimates under-invests where the pipes are oldest.
+> **Pooling towards one rate hides how much riskier the rural districts are.** Most kilometres are urban, so the common rate is an urban rate. A plan built on these estimates under-invests where the pipes are oldest.
 
-#### [day2#defend-pooling] A defence of pooling says what it does to whom
+#### [day2#defend-pooling] Not "is pooling allowed?" but "what does it do, and to whom?"
 
-*LO2's evidence*
+*Defending the choice*
 
-1. Why partial pooling: 51 districts recorded fewer than five bursts; alone, their estimates are noise.
-2. What it does: small districts borrow from the population, here up to half their estimate.
-3. Whom it affects: the rural districts, whose risk it understates while one urban-dominated rate is the target.
-4. What changes next: shrink towards a prediction for each district's material and age.
+1. **Why partial pooling:** 51 districts recorded fewer than five bursts; alone, their estimates are noise.
+2. **What it does:** small districts borrow from the population, here more than half of a typical rural estimate.
+3. **Whom it affects:** the rural districts, whose risk it understates while one urban-dominated rate is the target.
+4. **What changes next:** shrink towards a prediction for each district's material and age.
 
 #### [day2#check-pooling] A district with no recorded burst
 
 *Checkpoint*
 
-**Question:** D120 is a rural district of 2 km with no burst recorded in five years. What does each model say about its rate?
+**Question:** D120 is a rural district of 2.2 km with no burst recorded in five years. What does each model say about its rate?
 
 - A. No pooling and complete pooling both give it a rate near zero
 - B. Partial pooling gives it exactly the common rate
@@ -710,7 +733,7 @@ Course map: Day 2 of 4, session 2 of 4
 
 #### [day2#shrink-to-prediction] Shrink each district towards what its pipes predict, not towards the average
 
-*Group-level predictors*
+*What the pipes say*
 
 ```python
 # file: Lab 2.2
@@ -718,21 +741,21 @@ mu = alpha + X @ beta          # material and age
 eta = mu + tau * z             # district effect around it
 ```
 
+- Material and age are group-level predictors: one value per district, known for all 140.
 - A rural asbestos-cement district of 40 years is now pulled towards the rate of such networks.
 - τ now measures what material and age leave unexplained.
-- The district-level predictors cost no data from the small districts: they are known for all 140.
 
-#### [day2#tau-falls] Material and age explain about half of what made districts differ
+#### [day2#tau-falls] How much of the difference between districts do the pipes explain?
 
-*Lab 2.2, task 3*
+*The spread between districts*
 
 - **0.56** τ without predictors
 - **0.41** τ with material and age
 - **47%** of the variance between districts explained
 
-#### [day2#rural-bias-table] The predictors remove much of the rural bias, not all of it
+#### [day2#rural-bias-table] Is the rural bias gone?
 
-*Lab 2.2, task 4*
+*Estimates against the truth*
 
 | Mean log(estimate / true rate) | Without predictors | With material and age |
 | --- | --- | --- |
@@ -740,25 +763,29 @@ eta = mu + tau * z             # district effect around it
 | Suburban | -0.11 | -0.12 |
 | Urban | -0.06 | -0.07 |
 
-Rural estimates are still about 22% below the truth. Most rural districts have no sensors: session 4.
+**The predictors remove much of the rural bias, not all of it.** Rural estimates are still about 22% below the truth.
 
-#### [day2#rural-indicator] A "rural" predictor fits the records better and the truth worse
+Most rural districts have no sensors: session 4.
 
-*Lab 2.2, stretch*
+#### [day2#rural-indicator] Add a "rural" predictor: do the rural estimates get closer to the truth?
+
+*One more predictor*
 
 - Its coefficient comes out negative: -0.21, 90% interval -0.48 to 0.04.
-- It learns the low *reported* counts of rural districts, most without sensors.
 - Rural estimates move further from their true rates: -0.32 on the log scale.
+- It fits the records better and the truth worse: it learns the low *reported* counts of rural districts, most without sensors.
 
 - **A predictor that stands for a missing variable.** "Rural" here means "no sensors". Model the recording process instead (session 4).
 
-#### [day2#group-predictor-cost] A good group-level predictor is known for every group and plausibly causal
+#### [day2#group-predictor-cost] Which of these would you add to the model?
 
 *Choosing group-level predictors*
 
-- **Material, age.** Known for all 140; engineering reasons to expect an effect.
+- **Material, age.** Already in the model.
 - **Pressure, soil.** Plausible; the case organisation, a water authority, has them for urban districts only. A missing value is a modelling problem of its own.
 - **District kind.** Known for all, but stands for several things at once, including how bursts are recorded.
+
+**A good group-level predictor is known for every group and plausibly causal.** Material and age pass both tests.
 
 #### [day2#check-predictors] What τ means now
 
@@ -798,20 +825,26 @@ Add pipe material and age to the hierarchical model and compare the spread betwe
 
 Course map: Day 2 of 4, session 3 of 4
 
-#### [day2#the-funnel] When τ is small, every district effect must squeeze into a narrow neck
+#### [day2#the-funnel] The draws of one small district's effect, against the spread τ
 
-*Why fit B diverged*
+*The shape the sampler must follow*
 
-Figure: Sketch. In Lab 2.3's quick run, every one of the centred model's 59 divergences had τ below its median; in full mode, all 108.
+Figure: Sketch. In Lab 2.3's quick run, every one of this model's 59 divergences had τ below its median; in full mode, all 108.
 
-#### [day2#centred-vs-noncentred] Non-centred: sample standard district effects, then scale them by τ
+This shape is a funnel. A step size that suits the mouth is far too large for the neck.
+
+#### [day2#centred-vs-noncentred] Sample standard district effects, then scale them by τ
 
 *Same model, different coordinates*
+
+The centred form samples each district's effect directly.
 
 ```python
 # file: centred
 eta = sample("eta", Normal(mu, tau))
 ```
+
+The non-centred form samples z, then builds the effect.
 
 ```python
 # file: non-centred
@@ -821,9 +854,9 @@ eta = deterministic("eta", mu + tau * z)
 
 The joint distribution is identical. In z, the posterior has no funnel: its shape no longer depends on τ.
 
-#### [day2#repair-numbers] The non-centred model samples the 49 small districts cleanly
+#### [day2#repair-numbers] The 49 districts under 4 km, fitted in both forms
 
-*Lab 2.3, task 4*
+*After the rewrite*
 
 |  | Divergences | R-hat | Bulk ESS | E-BFMI |
 | --- | --- | --- | --- | --- |
@@ -832,36 +865,40 @@ The joint distribution is identical. In z, the posterior has no funnel: its shap
 
 Same priors, same 300 warm-up iterations, 2,000 kept draws (quick run).
 
-#### [day2#tau-interval] The centred fit missed the small values of τ
+**The repair is the model's form, not more draws.**
 
-*Lab 2.3, task 5*
+#### [day2#tau-interval] What each form says about τ
+
+*Did the answer change?*
 
 | Item | Value |
 | --- | --- |
 | Centred | 0.095 to 0.491 |
 | Non-centred | 0.018 to 0.514 |
 
-90% intervals of τ for the small districts. Missing small τ means pooling them less than the data allow.
+90% intervals of τ for the small districts; a bar shows the length of its interval.
 
-#### [day2#target-accept-trap] Raising target_accept removed the divergences and not the problem
+**The centred fit missed the small values of τ.** So it pools these districts less than the data allow.
 
-*Lab 2.3, stretch*
+#### [day2#target-accept-trap] The centred form again, with a much smaller step
+
+*Target acceptance rate 0.99*
 
 - **0** divergences at target_accept 0.99
 - **1.144** R-hat, still far above 1.01
 
 - A smaller step reaches a little further into the neck, slowly.
 - The chains still disagree, and τ's interval still starts at 0.061.
-- Change the geometry; do not only shrink the step.
+- **The divergences went, the problem stayed.** Change the geometry; do not only shrink the step.
 
-#### [day2#when-centred] With strong data in every group, the centred form can be the better one
+#### [day2#when-centred] The centred form on 49 small districts, and on all 140
 
-*Not a rule of thumb*
+*The same form, more data*
 
-- **All 140 districts, centred.** No divergence, bulk ESS above 1,000 in Lab 2.1: large districts pin their own effects, so there is no funnel.
 - **49 small districts, centred.** 59 divergences in the quick run: little data per district, the prior's funnel dominates.
+- **All 140 districts, centred.** No divergence, bulk ESS above 1,000 in Lab 2.1: large districts pin their own effects, so there is no funnel.
 
-> **Choose the form by the data, then check.** The diagnostics, not a habit, decide.
+> **Choose the form by the data, then check.** With strong data in every group, the centred form can be the better one. The diagnostics, not a habit, decide.
 
 #### [day2#check-funnel] A divergent hierarchical model
 
@@ -901,30 +938,33 @@ Reproduce the divergences of the centred model on the small districts, locate th
 
 Course map: Day 2 of 4, session 4 of 4
 
-#### [day2#reported-not-happened] Rural districts without sensors report 30% fewer bursts per kilometre
+#### [day2#reported-not-happened] Rural districts without sensors report 29% fewer bursts per kilometre
 
-*Lab 2.4, task 1*
+*With and without sensors*
 
 | Item | Value |
 | --- | --- |
 | With sensors | 0.244 |
 | Without sensors | 0.173 |
 
-- Reported bursts per km-year, rural districts only.
+Reported bursts per km-year, rural districts only.
+
 - Real difference, or bursts nobody recorded?
-- The counts alone cannot say: rate λ with reporting p gives the same counts as rate λp fully reported.
+- The counts alone cannot say: rate λ with reporting share p gives the same counts as rate λp fully reported. The two are not identified by the data.
 
 #### [day2#measurement-model] Model what was recorded as a share of what happened
 
-*Under-reporting as measurement error*
+*From a burst to a record*
 
 1. **True bursts** Poisson(km × rate)
 2. **Each one reported** with probability p
 3. **Recorded bursts** Poisson(km × rate × p)
 
+A record that differs from what happened has a measurement error; here the model includes it.
+
 ```python
 # file: Lab 2.4
-p = jnp.where(sensors, 1.0, p_raw)      # p_raw ~ Beta(14, 6)
+p = jnp.where(sensors, 1.0, p_raw)      # p_raw: prior from the audit, next slide
 y ~ Poisson(exp(log_km + eta[d] + log(p)[d]))
 ```
 
@@ -933,14 +973,14 @@ y ~ Poisson(exp(log_km + eta[d] + log(p)[d]))
 *An informative prior, with its source*
 
 - The leak detection team listened to 6 districts without sensors for a season: 28 of 40 bursts found had been reported.
-- Beta(14, 6): mean 0.70, 90% interval 0.52 to 0.85; the audit at half weight.
+- Beta(14, 6), a distribution over shares: mean 0.70, 90% interval 0.52 to 0.85. That is the audit at half weight.
 - Half weight because six districts in one season may not represent all 76.
 
 - **The reason for this prior.** Cites a measurement, its size and why it was discounted: the standard of Day 1, applied to an informative prior.
 
-#### [day2#bias-removed] The reporting term removes the bias of the districts without sensors
+#### [day2#bias-removed] Districts without sensors, before and after the reporting term
 
-*Lab 2.4, task 4*
+*Estimates against the truth, again*
 
 | Without sensors, mean log(estimate / truth) | Lab 2.2 model | With reporting term |
 | --- | --- | --- |
@@ -948,11 +988,11 @@ y ~ Poisson(exp(log_km + eta[d] + log(p)[d]))
 | Suburban | -0.27 | 0.03 |
 | Urban | -0.37 | -0.05 |
 
-Urban districts without sensors had precise counts; their relative interval widens from 0.55 to 0.69. The reporting share is now their main uncertainty.
+**The bias is gone, and the uncertainty shows.** Urban districts without sensors had precise counts; their relative interval widens from 0.55 to 0.69. The reporting share is now their main uncertainty.
 
 #### [day2#prior-carries-it] The counts taught the model almost nothing about reporting
 
-*Lab 2.4, task 5*
+*What the correction rests on*
 
 **0.98** posterior sd of the reporting share over its prior sd, districts without sensors
 
@@ -998,7 +1038,7 @@ Add a reporting-rate term with an audit-based prior for districts without sensor
 
 *Next*
 
-Tomorrow's first lab is AI-off: you write the negative binomial version of today's model. Reread Lab 2.4's model before you come.
+Tomorrow's first lab is AI-off: you write a version of today's model that lets one district's years vary more. Reread Lab 2.4's model before you come.
 
 ## Day 3: Is the model good enough
 
@@ -1046,37 +1086,41 @@ Course map: Day 3 of 4, session 1 of 4
 
 #### [day3#ppc-idea] A model that fits should be able to produce data like yours
 
-*Posterior predictive checks*
+*Ask the model for data*
 
 1. **1 · Draw** parameters from the posterior
 2. **2 · Replicate** 700 district-years from the model with those parameters
 3. **3 · Compare** a statistic of the replicates with the same statistic of the data
 
+This is a posterior predictive check: Day 1's check of the prior, now with the posterior.
+
 > **Choose the statistic for the decision.** The total number of bursts fits almost any model; the variation from year to year decides how sure Day 4 can be.
 
-#### [day3#two-statistics] The Poisson model cannot produce the year-to-year variation in the burst records
+#### [day3#two-statistics] Two statistics of the records, against the model's replicates
 
-*Lab 3.1, task 2*
+*The Poisson model of Day 2, checked*
 
-| Districts over 10 km | Observed | Poisson replicates, 90% | p |
+| Districts over 10 km | Observed | Poisson replicates, 90% | Replicates as extreme |
 | --- | --- | --- | --- |
 | Dispersion: variance of the five yearly counts over their mean | 2.32 | 0.87 to 1.13 | 0.000 |
 | Share of district-years with no burst | 0.048 | 0.021 to 0.050 | 0.12 |
 
-The dispersion fails outright. The quiet years sit at the edge of the Poisson range without leaving it: not every statistic exposes a misfit.
+The records are overdispersed: they vary more than a Poisson, whose variance equals its mean. The quiet years sit at the edge of the range without leaving it: **not every statistic exposes a misfit.**
 
-#### [day3#ppc-pvalue] A posterior predictive p-value says where the data sit among the replicates
+#### [day3#ppc-pvalue] Where do the data sit among the replicates?
 
-*Reading the p-value of a check*
+*Reading the last column*
 
-- p is the share of replicates at least as extreme as the observed statistic.
+- The share of replicates at least as extreme as the data is the posterior predictive p-value, p.
 - Near 0 or 1: the model rarely produces data like these. The dispersion's p of 0.000 is that case.
 - Near 0.5: no evidence against the model on this statistic. It is not proof that the model is right.
 - The data are used twice, to fit and to check, so these p-values are cautious: a misfit has to be clear to show.
 
-#### [day3#negbin] A negative binomial lets each year vary more than a Poisson
+#### [day3#negbin] Let each year vary more than a Poisson allows
 
-*Lab 3.1, task 3*
+*Room for good and bad years*
+
+> **Recap.** A negative binomial is a count distribution with one parameter more than the Poisson: the shape φ. Its variance is mean + mean² / φ.
 
 ```python
 # file: Lab 3.1
@@ -1085,15 +1129,17 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
 # variance = mean + mean**2 / phi
 ```
 
+- Weather, pressure surges and repair campaigns move a district's year; the Poisson has no room for them.
 - φ = 7.0, 90% interval 5.6 to 9.0 (the generating value was 6).
 - Both statistics now sit inside the replicates: p = 0.34 and 0.48.
-- Weather, pressure surges and repair campaigns move a district's year; the Poisson has no room for them.
 
-#### [day3#rootogram] A histogram of all district-years cannot tell the two models apart
+#### [day3#rootogram] Both models against all 700 district-years
 
-*Lab 3.1, stretch*
+*One more statistic*
 
-Figure: Square root of the frequencies, from the course's quick run. The dispersion within each district, 2.32 against Poisson replicates of 0.87 to 1.13, separates the same two models at once.
+Figure: Square root of the frequencies (a rootogram), from the course's quick run.
+
+**This histogram cannot tell the two models apart.** The dispersion within each district, 2.32 against Poisson replicates of 0.87 to 1.13, separates them at once.
 
 #### [day3#statistics-for-decision] Choose the statistics before looking, from what the decision needs
 
@@ -1146,15 +1192,15 @@ Expose the Poisson model’s misfit on district-years without a burst and on dis
 
 Course map: Day 3 of 4, session 2 of 4
 
-#### [day3#loo-idea] Score each model on the district-years it did not see
+#### [day3#loo-idea] Which model should we use?
 
-*Comparing models by predictive accuracy*
+*Three models of the same 700 district-years*
 
-- **elpd**: the expected log predictive density of a new district-year; higher is better.
-- Leave-one-out refits 700 times; PSIS-LOO approximates all of them from one fit by importance sampling.
-- **Pareto k** says, for each point, whether the approximation can be trusted (below about 0.7).
+A colleague proposes the one that fits the data best.
 
-- **Why not R² or the fit to the data.** Any model with more parameters fits the data it saw better. Predicting what it did not see is the fair contest.
+- Adding parameters usually improves the fit to the data already seen. Predicting unseen data is the fair contest.
+- Leave one district-year out, refit, predict it; repeat for all 700. This is leave-one-out cross-validation.
+- The score is the expected log predictive density of a new district-year, elpd; higher is better.
 
 #### [day3#elpd-meaning] elpd adds up the log probability given to each held-out district-year
 
@@ -1164,53 +1210,55 @@ Course map: Day 3 of 4, session 2 of 4
 elpd_loo = sum over i of log p(y_i | all data except i)
 ```
 
-- Lab 3.2's difference of 110 over 700 district-years is 0.16 per district-year.
-- e0.16 = 1.17: the negative binomial gives each held-out count about 17% more probability, as a geometric mean, than the hierarchical Poisson.
+- In Lab 3.2 the negative binomial leads the hierarchical Poisson by 110 over 700 district-years: 0.16 per district-year.
+- e0.16 = 1.17: it gives each held-out count about 17% more probability, as a geometric mean.
 - The log score punishes a model that is too sure of a wrong count, which is the Poisson's failing here.
 
 #### [day3#psis-how] Reweight the draws of one fit as if each point had been left out
 
-*How PSIS-LOO avoids 700 refits*
+*Avoiding 700 refits*
 
 1. **1 · Weight** each draw by 1 / p(y_i | draw): draws that predicted point i badly count more
 2. **2 · Smooth** replace the largest weights by a fitted Pareto tail
-3. **3 · Check** k, the shape of that tail, says whether the weights can be trusted
+3. **3 · Check** Pareto k, the shape of that tail, says whether the weights can be trusted
+
+Reweighting draws is importance sampling; with the smoothing, the method is PSIS-LOO.
 
 > **Above 0.7**, leaving the point out would move the posterior too far for reweighting to follow.
 
-#### [day3#loo-table] The negative binomial hierarchy predicts best, by far more than its error
+#### [day3#loo-table] Three models, scored on district-years they did not see
 
-*Lab 3.2, tasks 2 and 3*
+*Reading the comparison*
 
-| Model | elpd | p_loo | Difference from best | SE of difference |
+| Model | elpd | Effective parameters (p_loo) | Difference from best | SE of difference |
 | --- | --- | --- | --- | --- |
 | Hierarchical negative binomial | -1,393 | 66 | 0 | – |
 | Hierarchical Poisson | -1,503 | 158 | -110 | 23 |
 | Complete pooling, Poisson | -1,710 | 22 | -317 | 54 |
 
-Read the difference against its own standard error, not against the elpd's: about 5 standard errors here.
+**The negative binomial hierarchy predicts best, by far more than its error:** about 5 standard errors. Read the difference against its own standard error, not against the elpd's.
 
-#### [day3#pareto-k] D017's 2023 is the year a trunk main failed: keep it, choose a model it does not overturn
+#### [day3#pareto-k] D017 had 54 bursts in 2023, against 18 to 27 in its other years
 
-*Lab 3.2, task 4*
+*A point that sways the comparison*
 
-- The Poisson hierarchy flags six district-years above 0.7, D017 in 2023 among them: 54 bursts against 18 to 27 in its other years.
-- The negative binomial expects some unusual years: it flags one, at 0.71.
-- The pipe network engineer confirms the failure. The year is real; deleting it would understate risk.
+- The Poisson hierarchy flags six district-years with k above 0.7, this one among them.
+- The pipe network engineer confirms that a trunk main failed. The year is real; deleting it would understate risk.
+- The negative binomial expects some unusual years: it flags one, at 0.71. Choose a model that one year does not overturn.
 
 - **A flagged point is a question.** Ask what happened before deciding what to do. An error is corrected; an event is modelled.
 
-#### [day3#when-k-high] Leave out what the decision will meet next
+#### [day3#when-k-high] Three questions about the same model
 
-*When k is high, or the question is different*
+*Choosing the cross-validation*
 
 | The question | Leave out | Tool |
 | --- | --- | --- |
 | Next year of a known district | one district-year | PSIS-LOO; refit the few points above 0.7 |
-| A district the model has not seen | a whole district | K-fold by district: under PSIS, dozens of districts exceed 0.7 |
+| A district the model has not seen | a whole district | K-fold by district: split the districts into K parts, refit without each. Under PSIS, dozens exceed 0.7 |
 | A region added next year | a group of districts | K-fold by group |
 
-Day 4 decides for known districts, so leaving out district-years is the right contest here.
+**Leave out what the decision will meet next.** Day 4 decides for known districts, so leaving out district-years is the right contest here.
 
 #### [day3#check-loo] Reading a model comparison
 
@@ -1250,51 +1298,39 @@ Compare three candidate models by approximate leave-one-out, inspect the influen
 
 Course map: Day 3 of 4, session 3 of 4
 
-#### [day3#one-run-proves-little] One successful recovery proves little
+#### [day3#one-run-proves-little] One simulated dataset, and both parameters recovered
 
-*Is the code right*
+*A colleague tested the model*
 
-- A colleague simulated one dataset and recovered both parameters: α and β inside their 90% intervals.
-- The model still has an error. One run passes by luck as easily as by being right.
+- Simulate from known values, fit, and look for them in the posterior: parameter recovery. Here α and β fall inside their 90% intervals.
+- **One successful recovery proves little.** The model still has an error; one run can pass by luck.
 - A correct model misses the truth 10% of the time; a wrong one can cover it often.
 
 - **Lab 3.3's starting point.** 20 northern districts, 445 km, a Poisson rate with an age effect. The simulator is right; one line of the model is not.
 
-#### [day3#recovery-vs-sbc] Recovery tests one truth; calibration tests the whole prior's range
+#### [day3#recovery-vs-sbc] How would you make luck less likely?
 
-*Two ways to test model code*
+*Testing model code*
+
+Repeat the recovery with many truths drawn from the prior: simulation-based calibration.
 
 |  | Parameter recovery | Simulation-based calibration |
 | --- | --- | --- |
 | Truths tested | one, chosen by you | 100, drawn from the prior |
 | Fits | 1 | 100 |
 | Passes by luck | often | rarely |
-| Finds a prior five times too narrow | only if the chosen truth is far from the prior's centre | yes |
+| Finds an error that shows only for some true values | only if you chose such a value | usually: the truths cover the prior |
 
-#### [day3#sbc-steps] If the code is right, the truth's rank among the draws is uniform
+#### [day3#sbc-steps] Where does the truth rank among the draws?
 
-*Simulation-based calibration*
+*Calibration, step by step*
 
 1. **1 · Simulate** parameters from the prior, then data
 2. **2 · Fit** the model to those data: 99 draws
 3. **3 · Rank** count draws below the true value: 0 to 99
 4. **4 · Repeat** 100 times; plot each parameter's ranks
 
-> **Shapes to read.** Flat: right. U: posterior too narrow. Hump: too wide. Slope: biased.
-
-#### [day3#sbc-result] β's ranks pile up at both ends: its prior is five times too narrow
-
-*Lab 3.3, tasks 3 to 5*
-
-| Share of ranks in the outer fifth (expected 20%) | α | β |
-| --- | --- | --- |
-| Colleague's model | 33% (p = 0.09) | 69% (p < 0.001) |
-| Fixed model | 23% (p = 0.44) | 25% (p = 0.66) |
-
-```python
-# file: the line
-beta = numpyro.sample("beta", dist.Normal(0.3, 0.2 ** 2))   # a variance where the scale belongs
-```
+> **If the code is right, every rank is equally likely.** The rank histogram is flat.
 
 #### [day3#rank-shapes] Each shape points to a different mismatch
 
@@ -1303,18 +1339,18 @@ beta = numpyro.sample("beta", dist.Normal(0.3, 0.2 ** 2))   # a variance where t
 | Shape | The posterior is | A typical cause |
 | --- | --- | --- |
 | Flat | right | – |
-| U: piles at both ends | too narrow | a prior in the model narrower than the simulator's, as today |
+| U: piles at both ends | too narrow | a prior in the model narrower than the simulator's |
 | Hump in the middle | too wide | a prior in the model wider than the simulator's |
 | Slope to one side | biased | a wrong sign, offset or exposure |
 
 Read the shape, not single bars: with 100 simulations, a bin of a tenth expects 10 ranks, give or take 3.
 
-#### [day3#sbc-limits] Calibration tests the code against the simulator, not the model against the world
+#### [day3#sbc-limits] What a flat histogram tells you, and what it does not
 
-*What calibration does not do*
+*After a passed calibration*
 
 - **It finds.** Coding errors, wrong parameterisations, a sampler that cannot fit the model.
-- **It misses.** The same mistake in both the simulator and the model; a model that is wrong about the case organisation, the water authority.
+- **It misses.** The same mistake in both the simulator and the model; a model that is wrong about the water authority. **It tests the code against the simulator, not the model against the world.**
 - **It costs.** 100 fits per calibration. Small models and short chains make it a few minutes on a laptop.
 
 #### [day3#check-sbc] Reading rank histograms
@@ -1343,6 +1379,24 @@ Run a short simulation-based calibration of a supplied model, locate its seeded 
 - [ ] Calibrate again (3 min)
 - [ ] ✱ Stretch: Calibrate a derived quantity: the rate of a district whose pipes average 40 years
 
+#### [day3#sbc-result] The ranks before and after the fix
+
+*What the calibration found*
+
+| Share of ranks in the outer fifth (expected 20%) | α | β |
+| --- | --- | --- |
+| Colleague's model | 33% (p = 0.09) | 69% (p < 0.001) |
+| Fixed model | 23% (p = 0.44) | 25% (p = 0.66) |
+
+p, from a chi-square test: how often flat ranks would give ten bins at least this uneven. It tests all ten bins, not the share.
+
+**β's ranks pile up at both ends: its prior is five times too narrow.**
+
+```python
+# file: the line
+beta = numpyro.sample("beta", dist.Normal(0.3, 0.2 ** 2))   # a variance where the scale belongs
+```
+
 ### Session 4: How much the priors matter
 
 #### [day3#s4] How much the priors matter
@@ -1359,7 +1413,7 @@ Course map: Day 3 of 4, session 4 of 4
 
 *How much the priors matter*
 
-- Raise the prior density to a power: 0.8 weakens it, 1.25 strengthens it.
+- Power-scaling raises the prior density to a power: 0.8 weakens it, 1.25 strengthens it.
 - Reweight the existing draws by importance sampling: no refit needed.
 - Report the shift of each decision quantity in posterior standard deviations.
 
@@ -1375,9 +1429,9 @@ Course map: Day 3 of 4, session 4 of 4
 | yes | no | the data say little; the prior carries the answer, as the reporting share did in Lab 2.4 |
 | yes | yes | prior and data disagree: a conflict to explain, not to hide |
 
-#### [day3#three-priors] Three priors on the spread, one list of districts
+#### [day3#three-priors] Refit with three priors on the spread between districts
 
-*Lab 3.4, tasks 2 and 3*
+*Priors someone could defend*
 
 | Prior on τ | τ (median) | Rural, no sensors, rate | Top 15 shared with base |
 | --- | --- | --- | --- |
@@ -1385,14 +1439,14 @@ Course map: Day 3 of 4, session 4 of 4
 | HalfNormal(0.5), base | 0.32 | 0.232 | 15 |
 | HalfNormal(2.0) | 0.32 | 0.229 | 15 |
 
-With 140 districts, the data pin τ; the prior on the spread does not change the plan.
+**Three priors, one list of districts.** With 140 districts, the data pin τ; the prior on the spread does not change the plan.
 
-#### [day3#which-prior-matters] The prior that matters is the one on reporting, and it rests on one audit
+#### [day3#which-prior-matters] Three sentences about the priors
 
 *The summary for the director*
 
 1. The priors on spread and shape barely move the decision quantities.
-2. The reporting prior moves the rural no-sensor rates almost one for one (Lab 2.4's stretch).
+2. **The prior that matters is the one on reporting, and it rests on one audit.** It moves the rural no-sensor rates almost one for one (Lab 2.4's stretch).
 3. So the money for better information goes to reporting, not to refining the model: Day 4, session 3.
 
 #### [day3#sensitivity-in-memo] The memo states the priors tested and the one that carries its answer
@@ -1440,7 +1494,7 @@ Run a power-scaling diagnostic, refit with two other priors on the district spre
 
 *Next*
 
-Tomorrow turns the posterior into decisions: the Bayes action, honest rankings and the price of more data. Read the consultant's report in labs/data/review before you come: Lab 4.4 reviews it.
+Tomorrow turns the posterior into decisions: an action for each district, honest rankings and the price of more data. Read the consultant's report in labs/data/review before you come: Lab 4.4 reviews it.
 
 ## Day 4: Bayesian decisions: expected loss and the value of information
 
@@ -1486,18 +1540,18 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 Course map: Day 4 of 4, session 1 of 4
 
-#### [day4#recall-ev] Expected value over a few scenarios becomes expected loss over the posterior
+#### [day4#recall-ev] What does an action cost when the rate is uncertain?
 
-*Recall from DS-201*
+*From rates to riyals*
 
-- **DS-201.** A handful of scenarios with stated probabilities; each action's payoff weighed by them; the highest expected value wins.
-- **Today.** The scenarios are 2,000 posterior draws, equally likely. The payoff is a loss in riyals. The action with the lowest posterior expected loss is the **Bayes action**.
+> **Recap.** The expected value of an action is the average of its results, each weighted by its probability.
 
-Nothing else is new about the arithmetic. What is new is where the probabilities come from: the model, checked on Day 3.
+- Here the futures are 2,000 posterior draws, equally likely, so the weighted average is a plain mean.
+- The result is a cost in riyals. Its mean over the draws is the action's expected loss: lower is better.
 
 #### [day4#decision-table] Three actions, one loss each, computed for every posterior draw
 
-*Expected loss and the Bayes action*
+*What each action costs*
 
 ```python
 # file: Lab 4.1
@@ -1512,7 +1566,9 @@ loss(action) = cost_per_km * km + rate * km * 80_000 * (20 - years * reduction)
 
 Synthetic planning numbers (data/costs.json); a burst costs SAR 80,000; horizon 20 years.
 
-#### [day4#bayes-action] Each action wins one draw; only the average can choose
+10 km at 0.10 bursts per km-year, SAR million: wait 1.60, repair 1.76, re-pipe 4.16.
+
+#### [day4#bayes-action] Which action would you fund for this district?
 
 *A worked example*
 
@@ -1522,11 +1578,11 @@ Synthetic planning numbers (data/costs.json); a burst costs SAR 80,000; horizon 
 | Repair | 1.76 | 3.12 | 6.52 | 3.80 |
 | Re-pipe | 4.16 | 4.32 | 4.72 | 4.40 |
 
-SAR million over 20 years, from the formula on the previous slide.
+SAR million over 20 years.
 
-> **Average the loss, then choose.** A vote of the best action in each draw is a three-way tie here; the expected loss picks repair.
+> **Average the loss, then choose.** Each action wins one draw, so a vote is a tie. The action with the lowest expected loss is the Bayes action: here, repair.
 
-#### [day4#eu-steps] For 140 districts: average the loss over 2,000 draws, then choose
+#### [day4#eu-steps] The same rule for 140 districts and 2,000 draws
 
 *Step by step*
 
@@ -1536,9 +1592,11 @@ SAR million over 20 years, from the formula on the previous slide.
 
 > **Result.** Wait in 87 districts, repair 38, re-pipe 15.
 
-#### [day4#plug-in] Deciding on the median rate gets three rural districts wrong
+#### [day4#plug-in] What if you decide on the median rate alone?
 
-*Lab 4.1, tasks 4 and 5*
+*Deciding on one number per district*
+
+Putting a single estimate into the loss is a plug-in decision. It agrees with the Bayes action except here:
 
 | District | Kind | Sensors | Median plug-in | Bayes action | Mean / median |
 | --- | --- | --- | --- | --- | --- |
@@ -1546,11 +1604,11 @@ SAR million over 20 years, from the formula on the previous slide.
 | D069 | rural | no | repair | re-pipe | 1.03 |
 | D091 | rural | no | wait | repair | 1.03 |
 
-The mean plug-in agrees everywhere: these losses are straight lines in the rate. The median sits below the mean of a skewed posterior.
+The mean plug-in agrees everywhere: these losses are straight lines in the rate. The median of a skewed posterior sits below its mean.
 
-#### [day4#three-rules] Three rules on one posterior give three different plans
+#### [day4#three-rules] Three rules on one posterior
 
-*Lab 4.1, stretch*
+*A more cautious rule*
 
 | Rule | Districts that differ from the Bayes action | What it costs |
 | --- | --- | --- |
@@ -1558,7 +1616,7 @@ The mean plug-in agrees everywhere: these losses are straight lines in the rate.
 | Lowest loss at the median rate | 3 | under-serves skewed rural districts |
 | Lowest 90th percentile of loss (cautious) | 43 | SAR 11.6 million more expected loss |
 
-> **When the loss bends.** A fine above a threshold or a service target makes the loss curved in the rate; then even the mean plug-in fails, and only the whole posterior gives the Bayes action.
+> **When the loss bends.** A service target makes the loss curved in the rate; then even the mean plug-in fails, and only the whole posterior gives the Bayes action.
 
 #### [day4#check-eu] Expected loss or loss at the estimate
 
@@ -1608,28 +1666,28 @@ ranks = (-rate).argsort(axis=1).argsort(axis=1) + 1   # 2,000 draws × 140 distr
 p_top10 = (ranks <= 10).mean(axis=0)                  # probability of being among the 10 worst
 ```
 
-- Each draw ranks all 140 districts; a district's ranks over the draws are the posterior of its rank.
-- "Among the 10 worst" is then a probability, not a yes or no.
-- The consultant's list is one ranking of raw rates, with no way to show how sure it is.
+- Each draw ranks all 140 districts, so "among the 10 worst" becomes a probability, not a yes or no.
+- Over all districts these probabilities add up to 10: each draw has exactly ten places.
+- The consultant's list is one ranking, with no measure of doubt.
 
-#### [day4#p-worst] No district is surely among the 10 worst
+#### [day4#p-worst] How sure are we that a district is among the 10 worst?
 
-*Lab 4.2, tasks 1 and 2*
+*The 10 worst districts*
 
 | District | Raw rank | Median rank | P(10 worst) |
 | --- | --- | --- | --- |
-| D027, rural | 7 | 4 | 0.80 |
-| D017, suburban | 2 | 7 | 0.75 |
-| D061, rural | 10 | 6 | 0.74 |
 | D010, rural | 1 | 8 | 0.63 |
+| D017, suburban | 2 | 7 | 0.75 |
 | D073, rural | 3 | 26 | 0.09 |
+| D027, rural | 7 | 4 | 0.80 |
+| D061, rural | 10 | 6 | 0.74 |
 
-- **8** districts above 0.5
+- **8** of 140 districts above 0.5
 - **0** districts above 0.9
 
-#### [day4#two-plans] One simple rule, two beliefs about the rates, two plans
+#### [day4#two-plans] One simple rule, two beliefs about the rates
 
-*Lab 4.2, task 3*
+*SAR 40 million to spend*
 
 1. Give each district the action with the largest expected net saving against waiting.
 2. Rank districts by that saving per riyal invested.
@@ -1638,45 +1696,45 @@ p_top10 = (ranks <= 10).mean(axis=0)                  # probability of being amo
 - **26** districts on raw rates: 16 repairs, 10 re-pipings, SAR 39.7 million
 - **44** districts on the posterior: 30 repairs, 14 re-pipings, SAR 40.0 million
 
-#### [day4#promise-vs-delivery] The raw plan promises 17% more bursts avoided than the posterior expects of it
+#### [day4#promise-vs-delivery] What each plan promises, and what to expect of it
 
-*Lab 4.2, task 4*
+*Holding a plan to its word*
 
 | Bursts avoided over 20 years | Promised | Posterior expects (90%) | True rates |
 | --- | --- | --- | --- |
 | Plan on raw rates | 824 | 704 (583 to 845) | 589 |
 | Plan on the posterior | 721 | 721 (598 to 866) | 615 |
 
-In net saving: the raw plan promises SAR 26.2 million, the posterior expects 16.6, the true rates give 7.4.
+> **The raw plan promises 17% more than the posterior expects of it.** The interval is part of the plan.
 
-> **The interval is part of the plan.** The posterior plan says what it expects and how far it could miss.
+#### [day4#optimisers-curse] The errors are random. Why is the shortfall not?
 
-#### [day4#optimisers-curse] Whatever you choose because it looks best was partly luck
-
-*The optimiser's curse*
+*Why the raw plan falls short*
 
 1. **1 · Noise** short records make some raw rates too high, some too low
-2. **2 · Selection** the plan picks the highest, so it picks the lucky-high ones
+2. **2 · Selection** the plan picks the highest, so it picks many that are too high
 3. **3 · Surprise** the chosen districts fall back to their true rates
 
-> **The cure.** Choose on estimates that already allow for the noise. The posterior shrinks short records before the plan sees them, so selecting on it selects much less luck.
+This is the optimiser's curse: what is chosen because it looks best was partly luck.
 
-#### [day4#curse-not-reporting] Correcting the reporting bias does not lift the curse
+> **The cure.** Choose on estimates that already allow for the noise. The posterior shrinks short records before the plan sees them.
 
-*Lab 4.2, stretch*
+#### [day4#curse-not-reporting] Correct the raw rates for under-reporting: is the curse gone?
 
-- **901** bursts avoided promised by a plan on raw rates divided by 0.7 where there are no sensors
+*The same plan, corrected*
+
+- **901** avoided bursts promised, with raw rates divided by 0.7 where there are no sensors
 - **699** what the posterior expects of the same 24 districts
 - **583** what the true rates give
 
-The correction fixes the level of the rates, not their noise: the plan selects on luck as before, and now promises even more.
+**No.** The correction fixes the level of the rates, not their noise: the plan selects on luck as before, and now promises even more.
 
 #### [day4#remaining-risk] Name who carries the risk the plan leaves, and where the model knows least
 
-*Responsible use: Lab 4.2, task 5*
+*What the plan does not fund*
 
-- **Largest unfunded risks.** Large urban districts with sensors (D116, D087, D014): many bursts expected, but each kilometre is cheap to leave. Their residents and crews carry the bursts the plan does not prevent.
-- **Least known.** Rural districts without sensors, with intervals wider than their median: their rates rest on the audit prior. The memo names them, and session 3 prices finding out.
+- **Largest unfunded risks.** Large urban districts with sensors (D116, D087, D014): many bursts expected, few per kilometre. Their residents and crews carry the bursts the plan does not prevent.
+- **Least known.** Rural districts without sensors, with intervals wider than their median: their rates rest on the audit prior. The memo names them.
 
 #### [day4#check-curse] Whose promise falls short
 
@@ -1716,7 +1774,7 @@ Rank districts by their probability of being among the 10 worst, build plans on 
 
 Course map: Day 4 of 4, session 3 of 4
 
-#### [day4#voi-idea] Information is worth what it would change in the decision
+#### [day4#voi-idea] What is a survey worth before you have seen its result?
 
 *What more data is worth*
 
@@ -1724,9 +1782,9 @@ Course map: Day 4 of 4, session 3 of 4
 2. **The real survey** Simulate its result (15% error), update, decide, average
 3. **Against its price** Buy where the value exceeds SAR 45,000 per district
 
-> **No change, no value.** A district whose best action holds across its whole posterior gains nothing from a survey.
+> **No change, no value.** The value of information is the loss it is expected to save by changing the decision.
 
-#### [day4#evpi-by-hand] Perfect information is worth SAR 0.65 million in the 10 km district
+#### [day4#evpi-by-hand] What is it worth to know the true rate of the 10 km district?
 
 *The worked example again*
 
@@ -1735,34 +1793,34 @@ Course map: Day 4 of 4, session 3 of 4
 | Best action | wait | repair | re-pipe | – |
 | Its loss, SAR million | 1.60 | 3.12 | 4.72 | 3.15 |
 
-Deciding now (repair) has an expected loss of 3.80. Knowing first would lower it to 3.15. EVPI = 3.80 − 3.15 = 0.65.
+Deciding now (repair) has an expected loss of 3.80; knowing first, 3.15. The difference, 0.65, is the expected value of perfect information, EVPI.
 
 > **An upper bound.** No survey of this district, however good, is worth more than SAR 0.65 million.
 
-#### [day4#evpi-settles] EVPI settles the full offer before any simulation
+#### [day4#evpi-settles] Could the full offer be worth its price?
 
-*Lab 4.3, task 2*
+*A cheap first screen*
 
-- **2.38** SAR million: perfect information on all 76 districts without sensors
 - **3.42** SAR million: the full survey's price, 76 × 45,000
+- **2.38** SAR million: perfect information on all 76
 - **18** districts whose EVPI exceeds the price per district
 
-Even perfect knowledge of all 76 rates saves less than the offer costs. Only the 18 can be worth surveying; EVSI decides which.
+Even perfect knowledge of all 76 rates saves less than the offer costs. Only the 18 can be worth surveying.
 
 #### [day4#evsi-steps] Simulate the survey before buying it
 
-*Preposterior simulation*
+*A survey with 15% error*
 
 1. **1 · Pretend** take one posterior draw as the truth
 2. **2 · Survey** simulate its result: the log rate plus noise of sd 0.15
 3. **3 · Update** reweight every draw by that result; choose again
 4. **4 · Score** the new choice's loss under the pretended truth, against today's
 
-> **EVSI** is the average saving over many pretended truths: 600 in the course's quick run.
+The average saving over many pretended truths is the expected value of sample information, EVSI. Working it out before the data exist is preposterior simulation.
 
 #### [day4#reweight-code] The updated posterior is the same draws with new weights
 
-*Lab 4.3, task 3*
+*The update step as code*
 
 ```python
 # file: Lab 4.3
@@ -1773,11 +1831,11 @@ w /= w.sum(axis=1, keepdims=True)
 post_cost = w @ C[:, :, j].T                              # expected loss of each action after the survey
 ```
 
-No refit: importance weights turn today's posterior into tomorrow's.
+It fails when the survey is much sharper than the posterior: a few draws would carry all the weight.
 
-#### [day4#survey-numbers] Decline the full survey; propose 16 districts
+#### [day4#survey-numbers] What would you answer to the survey offer?
 
-*Lab 4.3, tasks 2 to 4*
+*Value against price*
 
 |  | Price, SAR million | Value, SAR million |
 | --- | --- | --- |
@@ -1785,11 +1843,11 @@ No refit: importance weights turn today's posterior into tomorrow's.
 | Full survey as offered, 76 districts | 3.42 | 1.81 |
 | Targeted survey, 16 districts | 0.72 | 1.21 |
 
-The 16 are mostly rural districts close to a decision threshold, with uncertain rates.
+**Decline the full survey; propose 16 districts.** Two thirds of the value for a fifth of the price.
 
-#### [day4#where-value-sits] The value sits where a result could change a costly choice
+#### [day4#where-value-sits] Why is a survey worth so much in these four districts?
 
-*Lab 4.3, task 4*
+*Where the value sits*
 
 | District | Kind | km | EVPI, SAR | EVSI, SAR |
 | --- | --- | --- | --- | --- |
@@ -1798,15 +1856,17 @@ The 16 are mostly rural districts close to a decision threshold, with uncertain 
 | D046 | suburban | 20 | 174,000 | 101,000 |
 | D060 | rural | 5 | 127,000 | 98,000 |
 
-Value = how likely the result changes the action × how much is at stake when it does. Uncertainty alone is not enough.
+- D134 is long: a small change in its rate moves millions between actions.
+- D138 is short, but its rate sits where the best action changes.
+- **Value = how likely the result changes the action × how much is at stake.**
 
-#### [day4#voi-budget] Under a fixed budget, information pays only if it moves money
+#### [day4#voi-budget] Does a survey keep its value when the budget is fixed?
 
-*Lab 4.3, stretch*
+*SAR 40 million, again*
 
 - Lab 4.3 values each district's survey as if its action were free to change.
 - Within SAR 40 million, a district that moves up must push another below the funding line.
-- So the per-district values are an upper guide: the targeted survey's expected net value, SAR 0.49 million, is a ceiling to discuss, not a promise.
+- So the targeted survey's expected net value, SAR 0.49 million, is a ceiling to discuss, not a promise.
 
 #### [day4#check-voi] Which district to survey
 
@@ -1863,11 +1923,11 @@ Course map: Day 4 of 4, session 4 of 4
 
 - **Quote.** "All R-hat values were below 1.1, which shows convergence."
 - **Evidence.** Two chains of 500 draws; the threshold is 1.01; 37 divergences were dismissed.
-- **Consequence.** The fit is unproven, yet a sound fit of the same no-pooling model would rank the same districts: a smaller effect than the structure.
+- **Consequence.** The fit is unproven, yet a sound fit of the same no-pooling model would rank the same districts.
 
 #### [day4#consultant-top] The consultant's top six, raw and pooled
 
-*Lab 4.4, task 3*
+*The consultant's list*
 
 | District | Kind | Sensors | Raw rate | Posterior median (90%) |
 | --- | --- | --- | --- | --- |
@@ -1878,18 +1938,20 @@ Course map: Day 4 of 4, session 4 of 4
 | D067 | rural | no | 0.41 | 0.38 (0.23 to 0.60) |
 | D118 | rural | no | 0.40 | 0.41 (0.25 to 0.67) |
 
+D073's short record halves its rate. D118 holds: the reporting term gives back what pooling takes.
+
 #### [day4#rerun-claim] Rerun a claim instead of arguing with it
 
-*Lab 4.4, stretch*
+*When you doubt a sentence*
 
 - **The claim.** 13 districts with no recorded burst "need no action for the foreseeable future".
 - **The rerun.** All 13 are rural without sensors. In 4 of them the posterior gives more than 0.7 probability to a rate above 0.2. The Bayes action of Lab 4.1 is repair in 9 and re-pipe in 1.
 
-A number recomputed from the report's own data ends an argument that opinions cannot.
+A number recomputed from the report's own data ends the argument.
 
 #### [day4#rank-flaws] Rank the flaws by what they do to the decision, not by how wrong they look
 
-*Lab 4.4, task 3*
+*Six flaws, one page of the director's time*
 
 1. **Structure.** No pooling: small districts top the list on noise; 13 zero-burst districts are declared safe.
 2. **Measurement.** Unrecorded bursts read as low risk in 76 districts.
@@ -1899,7 +1961,7 @@ A number recomputed from the report's own data ends an argument that opinions ca
 
 #### [day4#capstone-brief] Every capstone brief is a choice of a few among many, under uncertainty
 
-*Lab 4.4, task 4*
+*Choosing your brief*
 
 | Brief | Choose | The small groups |
 | --- | --- | --- |
@@ -1907,7 +1969,7 @@ A number recomputed from the report's own data ends an argument that opinions ca
 | School inspections | 30 follow-up visits among 200 schools | schools with one visit on record |
 | Clinic waiting times | an extra doctor in 5 of 40 clinics | clinics with few recorded waits |
 
-Bring today's habits: the Bayes action, probabilities of being among the worst, a promise checked against the posterior, and a price on more data.
+Bring today's habits: the Bayes action, probabilities of being among the worst, an honest promise, and a price on more data.
 
 #### [day4#check-review] Writing one finding
 
@@ -1938,8 +2000,8 @@ Review a consultant’s Bayesian analysis of the water authority’s bursts by c
 
 *Day 4 · wrap-up*
 
-- **Average the loss, then choose.** The Bayes action uses the whole posterior; a plug-in is right only when the loss is a straight line.
-- **Rank with probabilities, promise honestly.** Choosing on raw estimates selects luck; check every plan's promise against the posterior.
+- **Average the loss, then choose.** A plug-in of the mean is right only when the loss is a straight line.
+- **Rank with probabilities, promise honestly.** Choosing on raw estimates selects luck; check every promise against the posterior.
 - **Price information by the decision.** Data are worth buying only where they can change what you do.
 - **Review by effect.** Quote, show the evidence, say what changes.
 
@@ -1997,8 +2059,8 @@ Data Science Track · 4 teaching days + capstone day · 8 min talk and demo · 7
 
 *What a strong defence sounds like*
 
-- **Strong.** "Doubling the value of a serious finding raises the stakes in schools with one visit; I expect three or four of them to enter the 30 visits, at the cost of large schools with known moderate rates." Then the rerun.
 - **Weak.** "The results should be robust." Or: rerunning before saying anything, then describing what changed.
+- **Strong.** "Doubling the value of a serious finding raises the stakes in schools with one visit; I expect three or four of them to enter the 30 visits, at the cost of large schools with known moderate rates." Then the rerun.
 
 #### [capstone#running-order] Who presents when, and who reviews whom
 

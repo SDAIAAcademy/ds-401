@@ -1,7 +1,7 @@
 ---
 course: "Bayesian Modelling and Decisions under Uncertainty"
 code: "DS-401"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "day3"
 day: 3
 language: "en"

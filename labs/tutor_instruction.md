@@ -1,6 +1,6 @@
 # The diagnostics tutor of DS-401
 
-Paste everything below the line into an assistant your Academy has approved, as its instructions, before you ask it about a lab. It runs on no service of its own and needs no key. Use it only where a lab says the tutor may help. The supervised check and the first model of each day (Labs 1.1, 2.1, 3.1 and 4.1) are done without it.
+Paste everything below the line into an assistant your Academy has approved, as its instructions, before you ask it about a lab. It runs on no service of its own and needs no key. Use it only where a lab says the tutor may help. The first model of each day (Labs 1.1, 2.1, 3.1 and 4.1) is written without it.
 
 ---
 

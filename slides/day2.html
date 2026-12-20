@@ -86,7 +86,7 @@ numpyro.sample("y", dist.Poisson(jnp.exp(log_km + eta[d])), obs=y)</code></pre>
     <tr><td>Suburban</td><td class="num">20</td><td class="num">0.05</td><td class="num"><span class="frag" data-frag="b">0.86</span></td><td class="num"><span class="frag" data-frag="b">0.14</span></td></tr>
     <tr><td>Urban</td><td class="num">57</td><td class="num">0.018</td><td class="num"><span class="frag" data-frag="b">0.95</span></td><td class="num"><span class="frag" data-frag="b">0.05</span></td></tr>
   </table>
-  <aside class="notes"><p>Ask: work out the weight on its own record for the rural district. One minute. On the board: 0.31 / (0.31 + 0.50) = 0.38.</p><p>Press 1: 0.38, and the rest, 0.62, comes from the population; that is the shrinkage. Press 2: the other two kinds.</p><p>Median recorded bursts by kind from data/bursts.csv; τ = 0.56 from Lab 2.1's quick run. The variance of a log rate estimated from y counts is about 1/y.</p><p>Source: Gelman and Hill (2007), Data Analysis Using Regression and Multilevel/Hierarchical Models, chapter 12, for the precision-weighted average.</p></aside>
+  <aside class="notes"><p>Ask: work out the weight on its own record for the rural district. One minute. On the board: 0.31 / (0.31 + 0.50) = 0.38.</p><p>Press 1: 0.38, and the rest, 0.62, comes from the population; that is the shrinkage. Press 2: the other two kinds.</p><p>Median recorded bursts by kind from data/bursts.csv (the suburban median is 20.5, shown as 20; the weight is 0.86 either way); τ = 0.56 from Lab 2.1's quick run. The variance of a log rate estimated from y counts is about 1/y.</p><p>Source: Gelman and Hill (2007), Data Analysis Using Regression and Multilevel/Hierarchical Models, chapter 12, for the precision-weighted average.</p></aside>
 </section>
 
 <section class="slide" id="shrinkage-by-kind" data-label="Fitted model" data-lo="LO2">
@@ -119,12 +119,12 @@ numpyro.sample("y", dist.Poisson(jnp.exp(log_km + eta[d])), obs=y)</code></pre>
   <div class="kicker">Against the true rates</div>
   <h2>How much of the real rural difference does the pooled model keep?</h2>
   <div class="cols cols-3">
-    <div class="stat"><div class="big">0.73</div><div class="lbl">true gap of rural districts above the common rate (log scale)</div></div>
-    <div class="stat frag" data-frag="a"><div class="big">0.11</div><div class="lbl">the gap the estimates keep</div></div>
+    <div class="stat"><div class="big">0.725</div><div class="lbl">true gap of rural districts above the common rate (log scale)</div></div>
+    <div class="stat frag" data-frag="a"><div class="big">0.113</div><div class="lbl">the gap the estimates keep</div></div>
     <div class="stat frag" data-frag="a"><div class="big">16%</div><div class="lbl">of the real difference survives</div></div>
   </div>
   <div class="callout warn small mt frag" data-frag="b"><b>Pooling towards one rate hides how much riskier the rural districts are.</b> Most kilometres are urban, so the common rate is an urban rate. A plan built on these estimates under-invests where the pipes are oldest.</div>
-  <aside class="notes"><p>Rural districts really burst about twice as often as the common rate: exp(0.73) is 2.1. Ask: what part of that gap is left in the pooled estimates? Take a percentage.</p><p>Press 1: 16%. Ask: what goes wrong in a re-piping plan built on these estimates? Press 2: it spends too little where the pipes are oldest.</p><p>From Lab 2.1 task 4. The true gap uses data/truth.json, which real data never has. On real data the warning sign is the shrinkage table: rural estimates are mostly borrowed, so ask whether they are borrowed from the right population. Make this check whenever groups of very different size are pooled.</p></aside>
+  <aside class="notes"><p>Rural districts really burst about twice as often as the common rate: exp(0.725) is 2.1. Ask: what part of that gap is left in the pooled estimates? Take a percentage.</p><p>Press 1: 0.113 of 0.725, or 16%. Ask: what goes wrong in a re-piping plan built on these estimates? Press 2: it spends too little where the pipes are oldest.</p><p>From Lab 2.1 task 4. The true gap uses data/truth.json, which real data never has. On real data the warning sign is the shrinkage table: rural estimates are mostly borrowed, so ask whether they are borrowed from the right population. Make this check whenever groups of very different size are pooled.</p></aside>
 </section>
 
 <section class="slide" id="defend-pooling" data-label="Defence" data-lo="LO2">
@@ -143,7 +143,7 @@ numpyro.sample("y", dist.Poisson(jnp.exp(log_km + eta[d])), obs=y)</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>A district with no recorded burst</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">D120 is a rural district of 2 km with no burst recorded in five years. What does each model say about its rate?</p>
+    <p class="lead">D120 is a rural district of 2.2 km with no burst recorded in five years. What does each model say about its rate?</p>
     <div class="opts">
       <div class="opt" data-why="Thinks complete pooling responds to the district's own record">No pooling and complete pooling both give it a rate near zero</div>
       <div class="opt" data-why="Confuses shrinkage with ignoring the district's data">Partial pooling gives it exactly the common rate</div>
@@ -401,7 +401,7 @@ eta = deterministic("eta", mu + tau * z)</code></pre>
     <div class="step c-teal frag" data-frag="b"><b>Recorded bursts</b>Poisson(km × rate × p)</div>
   </div>
   <p class="small mt frag" data-frag="c">A record that differs from what happened has a <dfn>measurement error</dfn>; here the model includes it.</p>
-  <pre class="code s frag" data-frag="c" data-file="Lab 2.4"><code class="language-python">p = jnp.where(sensors, 1.0, p_raw)      # p_raw ~ Beta(14, 6)
+  <pre class="code s frag" data-frag="c" data-file="Lab 2.4"><code class="language-python">p = jnp.where(sensors, 1.0, p_raw)      # p_raw: prior from the audit, next slide
 y ~ Poisson(exp(log_km + eta[d] + log(p)[d]))</code></pre>
   <aside class="notes"><p>Press 1: each burst has a chance p of being reported. Press 2: the recorded count is Poisson again, with the mean multiplied by p; the same holds for the wider count model of Day 3.</p><p>Press 3: the name, and in the code a prior on p, because the counts cannot tell us its value. The next slide gives the source of that prior.</p><p>Districts with sensors have p = 1 by assumption: an assumption the memo states.</p></aside>
 </section>

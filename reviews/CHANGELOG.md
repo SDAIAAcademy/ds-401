@@ -1,5 +1,16 @@
 # Changes
 
+## 2027.3.1 (2026-12-20)
+
+Corrections after an audit of the figures and statements against full runs of the labs. No topic, dataset, lab result, checkpoint key or practice-bank key changed.
+
+- Fixed: `pooled-result` shows the full run of Lab 1.3, and its notes say that four of the five generating values fall inside the 90% intervals (they said three).
+- Fixed: the notes of `lab-1-1` give the full run's coverage, 78% (they gave the quick run's 85%); the notes of `four-checks` name the Stan page that holds the E-BFMI threshold.
+- Fixed: the notes of `bias-removed` say that the five rural districts with sensors rise by about 16%; the notes of `rural-bias-table` count the suburban and urban districts without sensors; the notes of `check-ppc` give the right reason why yearly network totals are a weak check.
+- Fixed: the notes of `tau-interval`, `three-priors`, `survey-numbers`, `where-value-sits` and `voi-budget` name the quick run where they did not, and give the full-mode values.
+- Fixed: Lab 1.3 says 500 and 500 draws in quick mode; Lab 3.2 names the hierarchical Poisson model as the one that D017's 2023 influences; Lab 4.4's example finding says 3 to 12 bursts, and its stretch no longer calls 0.2 the rate at which repair starts to pay (that is about 0.17).
+- Fixed: the capstone brief on clinics says 22 to 157 patients each; `q-why-not-r2` says that more parameters usually, not always, raise R².
+
 ## 2027.3.0 (2026-12-20)
 
 Pacing pass: each term is introduced where the course first needs it, and slides reveal their points in the order the trainer speaks them. No topic, dataset, measured number, lab, checkpoint key or practice-bank key changed.

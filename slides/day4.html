@@ -318,7 +318,7 @@ post_cost = w @ C[:, :, j].T                              # expected loss of eac
     <tr><td><span class="frag" data-frag="b">Targeted survey, 16 districts</span></td><td class="num"><span class="frag" data-frag="b">0.72</span></td><td class="num"><span class="frag" data-frag="b">1.21</span></td></tr>
   </table>
   <p class="small mt frag" data-frag="c"><b>Decline the full survey; propose 16 districts.</b> Two thirds of the value for a fifth of the price.</p>
-  <aside class="notes"><p>Ask: perfect information was worth 2.38. How much of that is left with a 15% error?</p><p>Press 1: 1.81, still far below the price. Ask: 18 districts had an EVPI above the price per district. How many still pass with this error? Press 2: 16, the districts where EVSI exceeds 45,000. Press 3: the answer to the offer.</p><p>From Lab 4.3 tasks 2 to 4. 1.21 is two thirds of 1.81, and 0.72 is a fifth of 3.42. Do not say yet what the 16 have in common: the next slide asks.</p></aside>
+  <aside class="notes"><p>Ask: perfect information was worth 2.38. How much of that is left with a 15% error?</p><p>Press 1: 1.81, still far below the price. Ask: 18 districts had an EVPI above the price per district. How many still pass with this error? Press 2: 16, the districts where EVSI exceeds 45,000. Press 3: the answer to the offer.</p><p>From Lab 4.3 tasks 2 to 4, quick run (full mode: 1.80 and 1.18). 1.21 is two thirds of 1.81, and 0.72 is a fifth of 3.42. Do not say yet what the 16 have in common: the next slide asks.</p></aside>
 </section>
 
 <section class="slide" id="where-value-sits" data-label="Four districts" data-lo="LO5">
@@ -336,7 +336,7 @@ post_cost = w @ C[:, :, j].T                              # expected loss of eac
     <li class="frag">D138 is short, but its rate sits where the best action changes.</li>
     <li class="frag"><b>Value = how likely the result changes the action × how much is at stake.</b></li>
   </ul>
-  <aside class="notes"><p>Ask: D134 has 78 km and D138 has 3. Why do they have similar values?</p><p>Press 1: the long one. Press 2: the short one. Press 3: the rule behind both. Uncertainty alone is not enough. Of the 16 districts worth surveying, 12 are rural and 4 suburban, with uncertain rates close to a decision threshold.</p><p>From Lab 4.3 task 4, quick run, rounded to the nearest thousand riyals. D046 loses two fifths of its EVPI to the survey's error: its decision needs a sharper answer than 15% gives.</p></aside>
+  <aside class="notes"><p>Ask: D134 has 78 km and D138 has 3. Why do they have similar values?</p><p>Press 1: the long one. Press 2: the short one. Press 3: the rule behind both. Uncertainty alone is not enough. Of the 16 districts worth surveying, 12 are rural and 4 suburban, with uncertain rates close to a decision threshold.</p><p>From Lab 4.3 task 4, quick run, rounded to the nearest thousand riyals. In full mode D134's EVSI is 117,000, just below D138's 119,000. D046 loses two fifths of its EVPI to the survey's error: its decision needs a sharper answer than 15% gives.</p></aside>
 </section>
 
 <section class="slide" id="voi-budget" data-label="Budget" data-lo="LO5">
@@ -347,7 +347,7 @@ post_cost = w @ C[:, :, j].T                              # expected loss of eac
     <li class="frag">Within SAR 40 million, a district that moves up must push another below the funding line.</li>
     <li class="frag">So the targeted survey's expected net value, SAR 0.49 million, is a ceiling to discuss, not a promise.</li>
   </ul>
-  <aside class="notes"><p>Ask: the survey shows that one more district should be re-piped. What happens to the plan?</p><p>Press 1: something else leaves it. Press 2: what that does to our figure.</p><p>0.49 = 1.21 − 0.72, Lab 4.3 stretch. The full answer would rerun session 2's plan inside the simulation; the capstone may do so for a small problem. A sharper audit of reporting is the other route to the same value: it would shrink what the survey adds.</p></aside>
+  <aside class="notes"><p>Ask: the survey shows that one more district should be re-piped. What happens to the plan?</p><p>Press 1: something else leaves it. Press 2: what that does to our figure.</p><p>0.49 = 1.21 − 0.72, Lab 4.3 stretch, quick run (full mode: 0.46). The full answer would rerun session 2's plan inside the simulation; the capstone may do so for a small problem. A sharper audit of reporting is the other route to the same value: it would shrink what the survey adds.</p></aside>
 </section>
 
 <section class="slide" id="check-voi" data-lo="LO5">

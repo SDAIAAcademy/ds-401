@@ -83,7 +83,7 @@ print("model ready")
 # %% [markdown]
 # ## 2 · Run four chains (4')
 #
-# `U.sample` runs NUTS with four chains, 1,000 warm-up and 1,000 kept draws each (400 and 400 in quick mode), and returns the NumPyro run and an ArviZ object. The first run compiles the model: about half a minute.
+# `U.sample` runs NUTS with four chains, 1,000 warm-up and 1,000 kept draws each (500 and 500 in quick mode), and returns the NumPyro run and an ArviZ object. The first run compiles the model: about half a minute.
 #
 # ✏️ **Exercise** · Call `U.sample(model, y=D["y"], **args)` and keep both results. Then print `U.diagnose(idata)`.
 

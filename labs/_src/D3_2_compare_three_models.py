@@ -219,7 +219,7 @@ except NotImplementedError:
 
 # %%
 U.note("Checked: predictive accuracy by approximate leave-one-out, with the standard error of each difference.",
-       "Found: one real but unusual year (D017, 2023) is influential under the Poisson models.",
+       "Found: one real but unusual year (D017, 2023) is influential under the hierarchical Poisson model.",
        "Carry forward: the chosen model is the one the supplied Day 4 posterior comes from.")
 
 # %% [markdown]

@@ -129,7 +129,7 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
     </div>
     <div class="callout tip why"><b>Why.</b> A statistic the fit already matches cannot fail; choose one that the decision depends on and the fit does not force.</div>
   </div>
-  <aside class="notes"><p>Answer: A. The network total per year also hides the overdispersion within districts because it adds 140 districts together.</p></aside>
+  <aside class="notes"><p>Answer: A. There are also only five yearly totals, too few to show reliably that the counts vary more than a Poisson.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-1" data-auto="lab" data-lab="3.1">
@@ -381,7 +381,7 @@ numpyro.sample("y", dist.NegativeBinomial2(mean, phi), obs=y)
     <tr><td>HalfNormal(2.0)</td><td class="num"><span class="frag" data-frag="a">0.32</span></td><td class="num"><span class="frag" data-frag="a">0.229</span></td><td class="num"><span class="frag" data-frag="a">15</span></td></tr>
   </table>
   <p class="small mt frag" data-frag="b"><b>Three priors, one list of districts.</b> With 140 districts, the data pin τ; the prior on the spread does not change the plan.</p>
-  <aside class="notes"><p>The base is the prior we have used since Day 2; the others are 2.5 times tighter and 4 times wider, far more than the nudge of power-scaling. Ask: how many of the 15 worst districts will change?</p><p>Press 1: none. Press 2: why.</p><p>From Lab 3.4 tasks 2 and 3. Contrast with Lab 2.4: there the counts taught the model almost nothing about reporting, so the audit prior carried the answer. Sensitivity is a property of each prior and each question, not of the model as a whole. The stretch tries a Gamma(2, 1) prior on φ: φ moves from 7.0 to 6.3, the rural rate does not move.</p></aside>
+  <aside class="notes"><p>The base is the prior we have used since Day 2; the others are 2.5 times tighter and 4 times wider, far more than the nudge of power-scaling. Ask: how many of the 15 worst districts will change?</p><p>Press 1: none. Press 2: why.</p><p>From Lab 3.4 tasks 2 and 3, quick run (full mode: rural rates 0.232, 0.228 and 0.228; τ and the shared districts are the same). Contrast with Lab 2.4: there the counts taught the model almost nothing about reporting, so the audit prior carried the answer. Sensitivity is a property of each prior and each question, not of the model as a whole. The stretch tries a Gamma(2, 1) prior on φ: φ moves from 7.0 to 6.3, the rural rate does not move.</p></aside>
 </section>
 
 <section class="slide" id="which-prior-matters" data-label="For the director" data-lo="LO3">

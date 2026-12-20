@@ -10,7 +10,7 @@ Choose one in Lab 4.4. The datasets, in `capstone/data/`, are synthetic, written
 |---|---|---|---|
 | Water losses | The case organisation, a water authority, can fit pressure-reducing valves in 12 of 60 metered zones. Each costs SAR 150,000 and cuts night-flow losses by 20%; water lost costs SAR 4 per cubic metre. Which zones, and with what expected saving and uncertainty? | `data/water_losses.csv`: 60 zones, 3 to 39 nights each, connections, pressure, loss per connection per day | 12 zones, or fewer |
 | School inspections | An inspectorate can make 30 follow-up visits at SAR 9,000 each; a serious finding left unaddressed for a year is valued at SAR 4,000. Which schools, and how sure are you about the small ones with one visit on record? | `data/school_inspections.csv`: 200 schools in 8 regions, 1 to 4 visits each, pupils, serious findings | 30 visits |
-| Clinic waiting times | A health cluster can add one doctor to 5 of 40 clinics. The target is a median wait under 30 minutes. Which clinics, and what is the probability that each meets the target afterwards? | `data/clinic_waits.csv`: 40 clinics in 4 cities, 15 to 159 patients each, doctors, wait in minutes | 5 clinics |
+| Clinic waiting times | A health cluster can add one doctor to 5 of 40 clinics. The target is a median wait under 30 minutes. Which clinics, and what is the probability that each meets the target afterwards? | `data/clinic_waits.csv`: 40 clinics in 4 cities, 22 to 157 patients each, doctors, wait in minutes | 5 clinics |
 
 The costs and values are synthetic planning numbers. State in the memo any assumption you add (a horizon, the effect of an extra doctor, a discount rate).
 

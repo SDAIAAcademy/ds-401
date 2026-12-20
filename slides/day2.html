@@ -200,7 +200,7 @@ eta = mu + tau * z             # district effect around it</code></pre>
   </table>
   <p class="small mt frag" data-frag="b"><b>The predictors remove much of the rural bias, not all of it.</b> Rural estimates are still about 22% below the truth.</p>
   <p class="small frag" data-frag="c">Most rural districts have no sensors: session 4.</p>
-  <aside class="notes"><p>Ask: the rural bias was -0.61. How much of it do you expect to be left?</p><p>Press 1: -0.25. Press 2: exp(-0.25) = 0.78, so 22% too low. Ask for hypotheses: a different pipe mix, a missing predictor, or something about the records?</p><p>Press 3: the lead we follow in session 4. The suburban and urban rows hide the same problem for their few districts without sensors. From Lab 2.2, task 4.</p></aside>
+  <aside class="notes"><p>Ask: the rural bias was -0.61. How much of it do you expect to be left?</p><p>Press 1: -0.25. Press 2: exp(-0.25) = 0.78, so 22% too low. Ask for hypotheses: a different pipe mix, a missing predictor, or something about the records?</p><p>Press 3: the lead we follow in session 4. The suburban and urban rows hide the same problem for their districts without sensors (18 of 40 suburban, 7 of 44 urban). From Lab 2.2, task 4.</p></aside>
 </section>
 
 <section class="slide" id="rural-indicator" data-label="A rural flag" data-lo="LO2">
@@ -316,7 +316,7 @@ eta = deterministic("eta", mu + tau * z)</code></pre>
   </div>
   <p class="caption">90% intervals of τ for the small districts; a bar shows the length of its interval.</p>
   <p class="small frag" data-frag="b"><b>The centred fit missed the small values of τ.</b> So it pools these districts less than the data allow.</p>
-  <aside class="notes"><p>Ask: the non-centred form reaches the neck. Where does its interval of τ start? Take a number.</p><p>Press 1: 0.018. Press 2: what the centred fit had missed, and what that does to the districts.</p><p>From Lab 2.3 task 5. The centred interval starts at 0.095: the neck below it was never reached. A participant who reports the centred τ is overstating how different small districts are.</p></aside>
+  <aside class="notes"><p>Ask: the non-centred form reaches the neck. Where does its interval of τ start? Take a number.</p><p>Press 1: 0.018. Press 2: what the centred fit had missed, and what that does to the districts.</p><p>From Lab 2.3 task 5, quick run (full mode: 0.095 to 0.519 and 0.019 to 0.503). The centred interval starts at 0.095: the neck below it was never reached. A participant who reports the centred τ is overstating how different small districts are.</p></aside>
 </section>
 
 <section class="slide" id="target-accept-trap" data-label="Smaller steps" data-lo="LO1">
@@ -430,7 +430,7 @@ y ~ Poisson(exp(log_km + eta[d] + log(p)[d]))</code></pre>
     <tr><td>Urban</td><td class="num">-0.37</td><td class="num"><span class="frag" data-frag="a">-0.05</span></td></tr>
   </table>
   <p class="small mt frag" data-frag="b"><b>The bias is gone, and the uncertainty shows.</b> Urban districts without sensors had precise counts; their relative interval widens from 0.55 to 0.69. The reporting share is now their main uncertainty.</p>
-  <aside class="notes"><p>Ask: how much of the rural -0.28 is left once the model allows for unreported bursts?</p><p>Press 1: almost nothing, in all three kinds. Press 2: the price, which is honest.</p><p>From Lab 2.4 task 4. Rural districts' intervals were already wide from having few bursts, so the correction moves them up more than it widens them. The districts with sensors are almost unchanged, as they should be.</p></aside>
+  <aside class="notes"><p>Ask: how much of the rural -0.28 is left once the model allows for unreported bursts?</p><p>Press 1: almost nothing, in all three kinds. Press 2: the price, which is honest.</p><p>From Lab 2.4 task 4. Rural districts' intervals were already wide from having few bursts, so the correction moves them up more than it widens them. The urban and suburban districts with sensors are almost unchanged, as they should be (about 1% and 3% higher). The five rural ones rise by about 16%: they have few bursts of their own, and the rate they borrow from has moved up.</p></aside>
 </section>
 
 <section class="slide" id="prior-carries-it" data-label="In the memo" data-lo="LO2">

@@ -687,7 +687,7 @@
       "prompt": "A report justifies a model by an R² of 0.91 between observed and fitted counts. Why is this weak evidence?",
       "options": [
         "R² cannot be computed for counts",
-        "It rewards fitting the data already seen; a model with more parameters always scores higher",
+        "It rewards fitting the data already seen; a model with more parameters usually scores higher",
         "0.91 is too low for count data",
         "R² is a frequentist measure and cannot be used with a Bayesian model"
       ],

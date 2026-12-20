@@ -86,7 +86,7 @@ def review_items():
     return {
         "priors": "Normal(0, 100) on a log rate is called uninformative but puts its weight on absurd rates, and no prior predictive check was run.",
         "computation": "Two short chains, R-hat judged against 1.1 instead of 1.01, and 37 divergences dismissed as a nuisance: the fit is not shown to be trustworthy.",
-        "structure": "Each district is estimated separately: districts with 2 to 7 bursts on 1.5 to 4.7 km top the list on noise, and 13 districts with no recorded burst are declared safe.",
+        "structure": "Each district is estimated separately: districts with 3 to 12 bursts on 1.5 to 4.7 km top the list on noise, and 13 districts with no recorded burst are declared safe.",
         "measurement": "Districts with and without sensors are treated alike, so unrecorded bursts in the 76 districts without sensors are read as low risk.",
         "checking": "R² between observed and fitted counts is offered as fit; no posterior predictive check of zeros or dispersion and no comparison with a pooled or negative binomial model.",
         "decision": "The ranking of posterior means is taken as the decision: no costs, no intervals, no remaining risk, and the survey dismissed because the model 'has converged'.",
@@ -173,7 +173,7 @@ U.check(choice in briefs, "a brief chosen from the three")
 # %% [markdown]
 # ## ✱ Stretch · Rerun a claim
 #
-# The report says the 13 districts with no recorded burst "need no action for the foreseeable future". Take them from `data/bursts.csv` and print the supplied posterior's median rate and the probability that each exceeds 0.2 bursts per km-year (the rate at which repair starts to pay).
+# The report says the 13 districts with no recorded burst "need no action for the foreseeable future". Take them from `data/bursts.csv` and print the supplied posterior's median rate and the probability that each exceeds 0.2 bursts per km-year (repair already pays at that rate).
 
 # %%
 def stretch():

@@ -162,7 +162,7 @@ w = w / w.sum()   # posterior weights on the grid</code></pre>
 </section>
 
 <section class="slide lab" id="lab-1-1" data-auto="lab" data-lab="1.1">
-  <aside class="notes"><p>AI-off lab: no assistant, the tutor included. Walk the room. Usual problems: forgetting the exposure in the Poisson mean; exponentiating without subtracting the maximum (all weights become zero); a grid that starts at 0 (log of zero in the prior). The stretch shows that ignoring year-to-year variation makes intervals too narrow: about 85% coverage in the course's run instead of 90%.</p></aside>
+  <aside class="notes"><p>AI-off lab: no assistant, the tutor included. Walk the room. Usual problems: forgetting the exposure in the Poisson mean; exponentiating without subtracting the maximum (all weights become zero); a grid that starts at 0 (log of zero in the prior). The stretch shows that ignoring year-to-year variation makes intervals too narrow: 78% coverage in the lab's full run instead of 90%.</p></aside>
 </section>
 
 <!-- Session 2 -->
@@ -337,14 +337,14 @@ np.quantile(mu, [0.5, 0.05, 0.95])</code></pre>
   <div class="kicker">Reading the posterior</div>
   <h2>Burst rates of each material against PVC of the same age</h2>
   <div class="bars">
-    <div class="row frag" data-frag="a"><span>Asbestos cement</span><div class="bar c-coral" style="--w:92%"></div><span class="val">1.85 (1.70 to 2.02)</span></div>
-    <div class="row frag" data-frag="a"><span>Cast iron</span><div class="bar c-cyan" style="--w:66%"></div><span class="val">1.33 (1.23 to 1.44)</span></div>
+    <div class="row frag" data-frag="a"><span>Asbestos cement</span><div class="bar c-coral" style="--w:92%"></div><span class="val">1.85 (1.71 to 2.02)</span></div>
+    <div class="row frag" data-frag="a"><span>Cast iron</span><div class="bar c-cyan" style="--w:66%"></div><span class="val">1.33 (1.23 to 1.43)</span></div>
     <div class="row frag" data-frag="a"><span>Ductile iron</span><div class="bar c-teal" style="--w:61%"></div><span class="val">1.22 (1.13 to 1.31)</span></div>
-    <div class="row frag" data-frag="b"><span>Age, per 10 years</span><div class="bar c-amber" style="--w:67%"></div><span class="val">1.35 (1.30 to 1.39)</span></div>
+    <div class="row frag" data-frag="b"><span>Age, per 10 years</span><div class="bar c-amber" style="--w:67%"></div><span class="val">1.35 (1.30 to 1.40)</span></div>
   </div>
-  <p class="caption">Rate ratios, posterior medians with 90% intervals; one Poisson rate per material and age (quick run).</p>
+  <p class="caption">Rate ratios, posterior medians with 90% intervals; one Poisson rate per material and age (full run).</p>
   <p class="small frag"><b>Asbestos cement bursts nearly twice as often as PVC of the same age.</b></p>
-  <aside class="notes"><p>Ask: the network also has asbestos cement, cast iron and ductile iron. Which bursts most, and how many times as often as PVC? Take a number.</p><p>Press 1: the three materials. Press 2: ten more years of age. Press 3: the sentence for the director.</p><p>From Lab 1.3 task 3. The generating values were exp(0.70) = 2.01 for asbestos cement, exp(0.30) = 1.35 per 10 years, exp(0.45) = 1.57 for cast iron, exp(0.15) = 1.16 for ductile iron. Three of the five generating values fall inside the 90% intervals. The intervals are too narrow: this model has no district effects and no extra variation. Days 2 and 3 add them.</p></aside>
+  <aside class="notes"><p>Ask: the network also has asbestos cement, cast iron and ductile iron. Which bursts most, and how many times as often as PVC? Take a number.</p><p>Press 1: the three materials. Press 2: ten more years of age. Press 3: the sentence for the director.</p><p>From Lab 1.3 task 3. The generating values were exp(0.70) = 2.01 for asbestos cement, exp(0.30) = 1.35 per 10 years, exp(0.45) = 1.57 for cast iron, exp(0.15) = 1.16 for ductile iron. Four of the five generating values fall inside the 90% intervals; cast iron's 1.57 does not. The intervals are too narrow: this model has no district effects and no extra variation. Days 2 and 3 add them.</p></aside>
 </section>
 
 <section class="slide" id="check-offset" data-lo="LO1">
@@ -382,7 +382,7 @@ np.quantile(mu, [0.5, 0.05, 0.95])</code></pre>
     <tr><td><span class="frag" data-frag="c">a path the leapfrog steps could not follow</span></td><td><span class="frag" data-frag="c"><dfn data-term="divergence">divergences</dfn></span></td><td><span class="frag" data-frag="c">zero, or explained</span></td></tr>
     <tr><td><span class="frag" data-frag="d">a push too weak to reach every region</span></td><td><span class="frag" data-frag="d"><dfn>E-BFMI</dfn></span></td><td><span class="frag" data-frag="d">above 0.3</span></td></tr>
   </table>
-  <aside class="notes"><p>Ask: you have four runs from four different starts. What would make you distrust them?</p><p>Press 1: they disagree; R-hat measures it. Press 2: draws that repeat each other. Press 3: broken paths. Press 4: momentum that cannot cross the energy levels; E-BFMI is the energy Bayesian fraction of missing information.</p><p>Thresholds from Vehtari et al. (2019) for R-hat and ESS, and the Stan User's Guide for the others. They are conventions, not laws: check the defaults of the ArviZ release you use. Sources: Vehtari et al. (2019), Rank-normalization, folding, and localization.</p></aside>
+  <aside class="notes"><p>Ask: you have four runs from four different starts. What would make you distrust them?</p><p>Press 1: they disagree; R-hat measures it. Press 2: draws that repeat each other. Press 3: broken paths. Press 4: momentum that cannot cross the energy levels; E-BFMI is the energy Bayesian fraction of missing information.</p><p>Thresholds from Vehtari et al. (2019) for R-hat and ESS, and Stan's page on convergence problems for the others. They are conventions, not laws: check the defaults of the ArviZ release you use. Sources: Vehtari et al. (2019), Rank-normalization, folding, and localization; Stan, How to Diagnose and Resolve Convergence Problems.</p></aside>
 </section>
 
 <section class="slide" id="rhat-story" data-label="First fit" data-lo="LO1">

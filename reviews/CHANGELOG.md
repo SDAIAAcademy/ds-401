@@ -5,7 +5,7 @@
 The course now promises only what it holds.
 
 - Assessment: the supervised check is no longer promised, because the course holds no items for it. Its 20% is shared between the other two parts: the capstone counts for 75% and the oral with the peer-model review for 25%. Passing is 70% overall and at least 60% on the capstone rubric; the second 60%, on the check, goes with it. Changed in the README, the labs' README, the tutor instruction, the capstone brief and the notes of `rubric` (capstone day) and of one checkpoint on day 1.
-- Pre-work: the notebook stays. The entry quiz it announced did not exist and is no longer promised; Day 1 starts from the answers to task B1.
+- Pre-work: the notebook stays. The entry quiz it announced did not exist and is no longer promised; Day 1 starts from the answers to task B1, and the notebook no longer mentions an "entry session" with the data protection officer.
 - AI policy: the first model of each day is still written without AI.
 - No slide id, checkpoint key, outcome, practice question, data file or lab code changed.
 

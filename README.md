@@ -47,17 +47,17 @@ Planted in the data, each found by a named lab: an implausible prior (Lab 1.2), 
 
 ## How the course runs
 
-- **Pre-work (three hours):** likelihoods and simulation, and a decision on whether real asset and customer records may enter a hosted notebook under the data classification levels and the Personal Data Protection Law (`labs/P0_prework_likelihood_simulation.ipynb`); an entry quiz checks it.
+- **Pre-work (three hours):** likelihoods and simulation, and a decision on whether real asset and customer records may enter a hosted notebook under the data classification levels and the Personal Data Protection Law (`labs/P0_prework_likelihood_simulation.ipynb`). Bring your answers to task B1: Day 1 starts from them.
 - **Four teaching days** of four sessions; each session ends with a 25-minute lab that starts from supplied files, so no lab depends on another. Day 4 starts from a supplied posterior.
-- **AI policy:** the supervised check and the first model of each day (Labs 1.1, 2.1, 3.1, 4.1) are done without AI. In the other labs the tutor (`labs/tutor_instruction.md`) explains diagnostics and errors and writes no model code. The capstone may use AI fully and is defended orally.
+- **AI policy:** the first model of each day (Labs 1.1, 2.1, 3.1, 4.1) is written without AI. In the other labs the tutor (`labs/tutor_instruction.md`) explains diagnostics and errors and writes no model code. The capstone may use AI fully and is defended orally.
 - **Follow-up (within three weeks):** a review of one workplace or public uncertainty analysis with the Day 4 checklist (`labs/followup/README.md`).
 
 ## Assessment
 
-- A supervised check without AI: read diagnostics, choose a pooling structure, compute an expected loss by hand (20%).
-- The capstone, graded on the rubric: model and priors 20, computation 20, checking 25, decision 25, reproducibility 10 (60%).
-- The oral with a peer-model review (20%): the assessor changes a prior or a cost and you predict the effect on the decision before re-running.
-- Passing: 70% overall, with at least 60% on the capstone rubric and on the supervised check. Run logs and commit history are part of the evidence. Certificate: completion with assessed work.
+- The capstone, graded on the rubric: model and priors 20, computation 20, checking 25, decision 25, reproducibility 10 (75%).
+- The oral with a peer-model review (25%): the assessor changes a prior or a cost and you predict the effect on the decision before re-running.
+- The practice questions on the course page are a self-check on diagnostics, pooling and expected loss. They carry no marks.
+- Passing: 70% overall, with at least 60% on the capstone rubric. Run logs and commit history are part of the evidence. Certificate: completion with assessed work.
 
 <!-- academy:labs -->
 ## Labs

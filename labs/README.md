@@ -71,7 +71,7 @@ All data are synthetic, written with a fixed seed (401) by `prepare_data.py`. No
 
 ## AI tutor
 
-Where a lab allows it, the tutor explains diagnostics and errors; it writes no model code. `tutor_instruction.md` holds its instructions, to paste into an assistant your Academy has approved. The first lab of each day, the pre-work entry quiz and the supervised check are done without it.
+Where a lab allows it, the tutor explains diagnostics and errors; it writes no model code. `tutor_instruction.md` holds its instructions, to paste into an assistant your Academy has approved. The first lab of each day is done without it.
 
 ## After the course
 

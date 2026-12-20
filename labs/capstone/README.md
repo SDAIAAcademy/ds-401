@@ -37,4 +37,4 @@ The costs and values are synthetic planning numbers. State in the memo any assum
 | Decision | 25 | Expected loss over posterior draws; uncertainty, remaining risk and the value of further data stated |
 | Reproducibility | 10 | A fresh clone reruns from the raw data to the same numbers |
 
-The capstone is 60% of the course grade, the supervised check 20% and the oral with the peer-model review 20%. Passing is 70% overall with at least 60% on the capstone rubric and on the supervised check. AI assistance is allowed in the capstone; you must be able to defend every line in the oral.
+The capstone is 75% of the course grade and the oral with the peer-model review 25%. Passing is 70% overall with at least 60% on the capstone rubric. AI assistance is allowed in the capstone; you must be able to defend every line in the oral.

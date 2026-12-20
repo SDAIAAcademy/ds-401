@@ -5,7 +5,7 @@
 # %% [markdown]
 # # Pre-work · Likelihoods, simulation and where data may go
 #
-# About three hours before Day 1, at your own pace. An entry quiz at the start of Day 1 checks it.
+# About three hours before Day 1, at your own pace. It carries no marks; Day 1 starts from your answers to B1.
 #
 # Part A refreshes what the course assumes: simulating from a distribution, computing a likelihood and finding its maximum. Part B asks a data-handling question you will meet at work: may the real burst and customer records of a water authority (the case organisation) be analysed in a hosted notebook?
 #

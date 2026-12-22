@@ -2,16 +2,16 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:48:07Z",
-    "version": "2027.4.0",
-    "commit": "5d32afb"
+    "at": "2026-12-22T13:03:12Z",
+    "version": "2027.5.0",
+    "commit": "e26567f"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
     "slides": 181,
-    "words": 12855,
+    "words": 12865,
     "notes": 160,
     "notes_ratio": 0.88,
     "activities": 19,
@@ -53,7 +53,7 @@
       "label": "Day 1",
       "title": "From priors to posteriors",
       "slides": 44,
-      "words": 3166,
+      "words": 3176,
       "notes": 39,
       "notes_ratio": 0.89,
       "activities": 4,

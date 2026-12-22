@@ -1,7 +1,7 @@
 ---
 course: "Bayesian Modelling and Decisions under Uncertainty"
 code: "DS-401"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -50,8 +50,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 The pre-work asked you to classify them under the national data classification levels.
 
-- **Burst counts per district:** an internal record.
-- **Burst tickets with customers' addresses:** personal data under the Personal Data Protection Law.
+- **Burst counts per district:** propose Restricted, or Public if the data owner finds no impact.
+- **Burst tickets with customers' addresses:** Restricted, and personal data under the Personal Data Protection Law.
 - **So not before they are classified.** The classification decides where a notebook may run, and the data protection officer signs off before a real extract leaves the authority's systems. This course's files are synthetic, so Colab is allowed here.
 
 #### [day1#setup-check] One notebook proves your setup: run it now

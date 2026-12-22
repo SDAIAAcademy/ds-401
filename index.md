@@ -1,7 +1,7 @@
 ---
 course: "Bayesian Modelling and Decisions under Uncertainty"
 code: "DS-401"
-version: "2027.4.0"
+version: "2027.5.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-401/index.html"
@@ -207,4 +207,4 @@ A Bayesian model and decision memo for one of three synthetic briefs (water loss
 
 SDAIA Academy · Data Science Track · Bayesian Modelling and Decisions under Uncertainty
 
-Course version 2027.4.0 · engine 1.1.2 · built 2026-12-20 · commit 5d32afb
+Course version 2027.5.0 · engine 1.1.2 · built 2026-12-22 · commit e26567f

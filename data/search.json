@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:48:07Z",
-    "version": "2027.4.0",
-    "commit": "5d32afb"
+    "at": "2026-12-22T13:03:12Z",
+    "version": "2027.5.0",
+    "commit": "e26567f"
   },
   "lang": "en",
   "dir": "ltr",
@@ -51,7 +51,7 @@
       "n": 5,
       "session": 0,
       "title": "May the authority's real files go into a hosted notebook?",
-      "text": "From the pre-work May the authority's real files go into a hosted notebook? The pre-work asked you to classify them under the national data classification levels. Burst counts per district: an internal record. Burst tickets with customers' addresses: personal data under the Personal Data Protection Law. So not before they are classified. The classification decides where a notebook may run, and the data protection officer signs off before a real extract leaves the authority's systems. This course's files are synthetic, so Colab is allowed here.",
+      "text": "From the pre-work May the authority's real files go into a hosted notebook? The pre-work asked you to classify them under the national data classification levels. Burst counts per district: propose Restricted, or Public if the data owner finds no impact. Burst tickets with customers' addresses: Restricted, and personal data under the Personal Data Protection Law. So not before they are classified. The classification decides where a notebook may run, and the data protection officer signs off before a real extract leaves the authority's systems. This course's files are synthetic, so Colab is allowed here.",
       "href": "../slides/day1.html#prework-classification"
     },
     {

@@ -1,5 +1,12 @@
 # Changes
 
+## 2027.5.0 (2026-12-22)
+
+Source: SDAIA's official texts, read on 22 December 2026. No outcome, figure, data file, checkpoint key or practice question changed.
+
+- Corrected: "internal" is not a level of the national Data Classification Policy, whose four levels are Top Secret, Secret, Restricted and Public. For the burst counts per district, the day 1 slide `prework-classification` and the model answer to pre-work task B1 now propose Restricted, or Public if the data owner finds that disclosure has no impact.
+- Completed: the model answer to B1 now names a level for all four files, as the task asks: the tickets are Restricted, the capital plan is Restricted (proposed) until the board decides, and the course's synthetic files are Public.
+
 ## 2027.4.0 (2026-12-20)
 
 The course now promises only what it holds.

@@ -125,10 +125,10 @@ U.check(abs(num - closed) < 1e-3, "the numerical maximum matches total bursts ov
 def classify():
     # BEGIN SOLUTION
     return {
-        "burst counts per district": "internal operational data: process inside the water authority's approved environment unless the data owner approves release",
-        "burst tickets with callers": "contains personal data (names, phones, addresses): personal data law applies; never to a hosted notebook outside the water authority without a lawful basis and approval",
-        "capital plan before approval": "restricted until the board decides: inside the water authority only",
-        "course synthetic files": "invented data with no real person or asset: may be used in Colab",
+        "burst counts per district": "Restricted (proposed), or Public if the data owner finds that disclosure has no impact: until then, process inside the water authority's approved environment",
+        "burst tickets with callers": "Restricted: contains personal data (names, phones, addresses), so the personal data law applies; never to a hosted notebook outside the water authority without a lawful basis and approval",
+        "capital plan before approval": "Restricted (proposed) until the board decides: inside the water authority only",
+        "course synthetic files": "Public: invented data with no real person or asset, already published; may be used in Colab",
     }
     # END SOLUTION
 

@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-22T13:03:12Z",
-    "version": "2027.5.0",
-    "commit": "e26567f"
+    "at": "2026-12-24T03:03:20Z",
+    "version": "2027.5.1",
+    "commit": "8ddcd90"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-401",
     "code": "DS-401",
-    "version": "2027.5.0",
+    "version": "2027.5.1",
     "title": "Bayesian Modelling and Decisions under Uncertainty",
     "tagline": "Build Bayesian models of uneven data, prove the computation and the code are sound, and turn the posterior into a decision with a price on further data",
     "description": "Participants build Bayesian models that support decisions and judge models built by others. On synthetic burst records from 140 districts of a fictional water utility, they test priors by simulation, fit and diagnose Hamiltonian Monte Carlo, pool small districts hierarchically, check and compare models by predictive accuracy, and verify code by simulation-based calibration. The last day turns posteriors into a replacement plan by its expected loss, the Bayes action, and prices a proposed leak survey by its value of information.",
@@ -26,7 +26,7 @@
       "name": "Data Science",
       "level": "Expert"
     },
-    "audience": "Specialists. Data scientists who have completed the level 300 core or can show equivalent work: a defended analysis with a validated model or a causal estimate that they can explain.",
+    "audience": "Practitioners. Data scientists who have completed the level 300 core or can show equivalent work: a defended analysis with a validated model or a causal estimate that they can explain.",
     "prerequisites": [
       "DS-301 Regression and Generalised Linear Modelling",
       "Fits and interprets generalised linear models in code",
